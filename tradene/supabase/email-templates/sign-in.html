@@ -1,0 +1,19 @@
+<!-- Supabase -> Authentication -> Emails -> Templates.
+     Paste this into BOTH "Magic Link" and "Confirm signup".
+     Subject for both: Your Tradene sign-in code: {{ .Token }} -->
+<div style="margin:0;padding:24px 12px;background:#f5f5f3;font-family:Arial,Helvetica,sans-serif;color:#111111">
+  <div style="max-width:440px;margin:0 auto;background:#ffffff;border:1px solid #e4e4e0;border-radius:16px;padding:28px">
+    <p style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.5px">Tradene</p>
+    <p style="margin:2px 0 0;font-size:13px;color:#1d4f9c">from Friends Chemicals</p>
+
+    <p style="margin:24px 0 8px;font-size:15px">Your sign-in code:</p>
+    <p style="margin:0;font-size:34px;font-weight:700;letter-spacing:8px">{{ .Token }}</p>
+    <p style="margin:8px 0 0;font-size:13px;color:#6b6b6b">Type it on the Tradene sign-in page. It works once and expires in one hour.</p>
+
+    <p style="margin:24px 0 12px;font-size:15px">Or sign in with one tap:</p>
+    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/account"
+       style="display:inline-block;background:#111111;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px">Sign in to Tradene</a>
+
+    <p style="margin:28px 0 0;font-size:12px;color:#6b6b6b">If you did not ask to sign in, ignore this email; nobody can sign in without the code. Questions: info@tradene.pk</p>
+  </div>
+</div>

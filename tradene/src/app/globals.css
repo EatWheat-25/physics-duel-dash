@@ -1,0 +1,546 @@
+@import "tailwindcss";
+
+/* Tradene design tokens — every colour, shadow and motion used in the app
+   comes from here. */
+@theme inline {
+  /* Colours point at the palette below, which swaps for dark mode. "white"
+     and "black" swap too, so black buttons turn white in the dark. */
+  --color-white: var(--c-white);
+  --color-black: var(--c-black);
+  --color-ink: var(--c-ink);
+  --color-body: var(--c-body);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-surface: var(--c-surface);
+  --color-surface-hover: var(--c-surface-hover);
+  --color-brand: var(--c-ink);
+  --color-brand-dark: var(--c-brand-dark);
+  --color-brand-deep: var(--c-ink);
+  --color-brand-bright: var(--c-brand-bright);
+  --color-brand-tint: var(--c-tint);
+  --color-notice: var(--c-notice);
+  --color-notice-tint: var(--c-notice-tint);
+  --color-tint-sand: var(--c-surface);
+  --color-tint-sand-ink: var(--c-ink);
+  --color-tint-sky: var(--c-surface);
+  --color-tint-sky-ink: var(--c-ink);
+  --color-chart: var(--c-ink);
+  --color-danger: var(--c-danger);
+  --color-danger-tint: var(--c-danger-tint);
+  --color-verified: var(--c-verified);
+  --color-verified-tint: var(--c-verified-tint);
+  --color-fpi: var(--c-fpi);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-logo: var(--font-inter-tight), var(--font-jakarta), system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-lift: 0 6px 20px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 4px 14px rgba(0, 0, 0, 0.15);
+
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite reverse;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-drift: drift 16s ease-in-out infinite alternate;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate(-6%, -4%) scale(1);
+    }
+    to {
+      transform: translate(8%, 6%) scale(1.15);
+    }
+  }
+}
+
+
+/* Light palette (the default). */
+:root {
+  --c-white: #ffffff;
+  --c-black: #000000;
+  --c-ink: #000000;
+  --c-body: #222222;
+  --c-muted: #767676;
+  --c-line: #ebebeb;
+  --c-line-strong: #d4d4d4;
+  --c-surface: #f4f4f4;
+  --c-surface-hover: #e8e8e8;
+  --c-tint: #f2f2f2;
+  --c-brand-dark: #333333;
+  --c-brand-bright: #444444;
+  --c-notice: #8a5a00;
+  --c-notice-tint: #fdf4e0;
+  --c-danger: #d4380d;
+  --c-danger-tint: #fff1ec;
+  --c-verified: #1877f2;
+  --c-verified-tint: #e8f1fe;
+  --c-block: #000000;
+  /* Friends Chemicals blue; lighter on dark backgrounds. */
+  --c-fpi: #2a6ba0;
+  color-scheme: light;
+}
+
+/* Dark palette: chosen in Settings, or following the device. */
+:root[data-theme="dark"] {
+  --c-white: #111111;
+  --c-black: #f2f2f2;
+  --c-ink: #f2f2f2;
+  --c-body: #d4d4d4;
+  --c-muted: #9b9b9b;
+  --c-line: #262626;
+  --c-line-strong: #3b3b3b;
+  --c-surface: #1c1c1c;
+  --c-surface-hover: #2a2a2a;
+  --c-tint: #232323;
+  --c-brand-dark: #cfcfcf;
+  --c-brand-bright: #bdbdbd;
+  --c-notice: #f0b74a;
+  --c-notice-tint: #2b2312;
+  --c-danger: #ff7a52;
+  --c-danger-tint: #2d1a14;
+  --c-verified: #4c9dff;
+  --c-verified-tint: #12233d;
+  --c-block: #1a1a1a;
+  --c-fpi: #6fa8dc;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --c-white: #111111;
+    --c-black: #f2f2f2;
+    --c-ink: #f2f2f2;
+    --c-body: #d4d4d4;
+    --c-muted: #9b9b9b;
+    --c-line: #262626;
+    --c-line-strong: #3b3b3b;
+    --c-surface: #1c1c1c;
+    --c-surface-hover: #2a2a2a;
+    --c-tint: #232323;
+    --c-brand-dark: #cfcfcf;
+    --c-brand-bright: #bdbdbd;
+    --c-notice: #f0b74a;
+    --c-notice-tint: #2b2312;
+    --c-danger: #ff7a52;
+    --c-danger-tint: #2d1a14;
+    --c-verified: #4c9dff;
+    --c-verified-tint: #12233d;
+    --c-block: #1a1a1a;
+    --c-fpi: #6fa8dc;
+    color-scheme: dark;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c-white);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* In the base layer, so a component can turn it off with outline-none. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-dark);
+}
+
+/* Every link and button eases between states instead of snapping. */
+a,
+button {
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* The orange promo banner used on the home page and call-to-action. */
+.bg-hero {
+  /* Large dark blocks (footer, banners) stay dark in both themes rather
+     than flipping to white; only a touch lighter than the dark page. Inside
+     them white stays white. */
+  background: var(--c-block);
+  --c-white: #ffffff;
+  --c-black: #000000;
+  --c-fpi: #6fa8dc;
+}
+
+/* Frosted panel for cards floating over the gradient. */
+.glass {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Sections fade and slide up as they scroll into view (see Reveal). */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* A number that counts up from zero when the page loads. The real value is
+   also in the page as text for screen readers. */
+@property --count {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.count-up {
+  animation: count-up 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+  counter-reset: count var(--count);
+}
+
+.count-up::after {
+  content: counter(count);
+}
+
+@keyframes count-up {
+  from {
+    --count: 0;
+  }
+  to {
+    --count: var(--count-to);
+  }
+}
+
+/* Without scripting nothing would reveal, so show everything. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respect people who ask their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The new-message pop-up slides down into place. */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Loading screen (see SplashScreen and SplashController) -------------
+   Phases, set on the screen as data-phase:
+   intro  0.0s  the two halves slide in from either side and click together
+          0.85s the logo gives a small bounce, like a part snapping into place
+          1.05s "Tradene" flips up from underneath, standing out in 3D
+          1.8s  "from Friends Chemicals" pops in under it
+   wait   the page is still loading: the halves keep coming apart and
+          clicking back together. With data-quick (a slow page change) the
+          screen fades in straight into this loop, without the intro.
+   out    the screen fades away and the page is underneath
+   off    hidden
+
+   Everything here moves with transform and opacity only, on elements of
+   their own (will-change), so the graphics card animates them by itself.
+   That keeps it smooth while the page underneath is still loading and the
+   browser is busy. Nothing animates a shadow or the inside of an SVG,
+   which would have to be redrawn on every frame. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-white);
+}
+.splash[data-phase="off"] {
+  display: none;
+}
+.splash[data-phase="out"] {
+  pointer-events: none;
+  animation: splash-out 0.4s ease-in forwards;
+}
+.splash[data-quick] {
+  animation: splash-in 0.2s ease-out both;
+}
+/* Safety net: if the page's scripts never start, don't cover it for ever. */
+.splash[data-phase="intro"] {
+  animation: splash-out 0.45s ease-in 11s forwards;
+}
+.splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.splash[data-phase="out"] .splash-inner {
+  animation: splash-zoom 0.4s ease-in forwards;
+}
+/* The mark is two separate pictures, one per half, so each moves as a
+   whole layer. */
+.splash-mark {
+  position: relative;
+  width: 92px;
+  height: 105px;
+  will-change: transform;
+}
+.splash-half {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+/* Turn each half about its own middle. */
+.splash-half-left {
+  transform-origin: 27% 46%;
+}
+.splash-half-right {
+  transform-origin: 73% 54%;
+}
+.splash-word-wrap {
+  perspective: 500px;
+}
+.splash-word {
+  position: relative;
+  display: block;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+/* The 3D edge: a copy of the word behind it with a layered shadow drawn
+   once. Only its opacity changes, so it is never redrawn. */
+.splash-word-depth {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  color: transparent;
+  text-shadow:
+    0 1px 0 var(--c-muted), 0 2px 0 var(--c-muted),
+    0 3px 0 var(--c-muted), 0 4px 0 var(--c-line-strong),
+    0 5px 0 var(--c-line-strong), 0 6px 0 var(--c-line-strong),
+    0 7px 0 var(--c-line-strong), 0 16px 20px rgb(0 0 0 / 0.3);
+  will-change: opacity;
+}
+
+/* Intro. */
+.splash[data-phase="intro"] .splash-mark {
+  animation: splash-click 0.45s cubic-bezier(0.3, 0, 0.3, 1) 0.85s both;
+}
+.splash[data-phase="intro"] .splash-half-left {
+  animation: splash-from-left 0.85s cubic-bezier(0.5, 0, 0.2, 1.25) both;
+}
+.splash[data-phase="intro"] .splash-half-right {
+  animation: splash-from-right 0.85s cubic-bezier(0.5, 0, 0.2, 1.25) both;
+}
+.splash[data-phase="intro"] .splash-word {
+  animation: splash-pop 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.15) 1.05s both;
+}
+.splash[data-phase="intro"] .splash-word-depth {
+  animation: splash-depth 1.1s ease-out 1.05s both;
+}
+.splash[data-phase="intro"] .splash-from {
+  animation: splash-from-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15) 1.8s both;
+}
+
+/* Still loading: the halves part and click back together, over and over. */
+.splash[data-phase="wait"] .splash-half-left {
+  animation: splash-part-left 1.4s cubic-bezier(0.5, 0, 0.2, 1.25) infinite;
+}
+.splash[data-phase="wait"] .splash-half-right {
+  animation: splash-part-right 1.4s cubic-bezier(0.5, 0, 0.2, 1.25) infinite;
+}
+.splash[data-phase="wait"] .splash-mark {
+  animation: splash-click-loop 1.4s linear infinite;
+}
+
+/* Distances are shares of the whole mark (each half is about 40% of its
+   width and 80% of its height). */
+@keyframes splash-from-left {
+  from { opacity: 0; transform: translate3d(-56%, -15%, 0) rotate(-14deg); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes splash-from-right {
+  from { opacity: 0; transform: translate3d(56%, 15%, 0) rotate(14deg); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes splash-part-left {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  35% { transform: translate3d(-9%, -5%, 0) rotate(-6deg); }
+  55% { transform: translate3d(0, 0, 0); }
+}
+@keyframes splash-part-right {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  35% { transform: translate3d(9%, 5%, 0) rotate(6deg); }
+  55% { transform: translate3d(0, 0, 0); }
+}
+@keyframes splash-click {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.9, 0.94); }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+/* The same click, timed to land as the halves meet in the waiting loop. */
+@keyframes splash-click-loop {
+  0%, 52% { transform: scale(1); }
+  58% { transform: scale(0.92, 0.95); }
+  66% { transform: scale(1.04); }
+  74%, 100% { transform: scale(1); }
+}
+@keyframes splash-pop {
+  /* Lies flat, then stands up towards you and settles. */
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) rotateX(-88deg) scale(0.9);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(0, -6px, 0) rotateX(18deg) scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+/* The deep edge shows while the word stands up, then flattens away. */
+@keyframes splash-depth {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  100% { opacity: 0; }
+}
+/* "from Friends Chemicals" right under "Tradene", in their brand blue
+   (lighter in dark mode so it can be read). */
+.splash-from {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  will-change: transform, opacity;
+}
+.splash-from-label {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: var(--c-muted);
+}
+.splash-from-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--c-fpi);
+}
+.splash-from-logo {
+  height: 34px;
+  width: 67px;
+}
+@keyframes splash-from-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes splash-zoom {
+  to { transform: scale(1.08); }
+}
+@keyframes splash-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+/* People who ask for less motion go straight to the site. */
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}
+
+/* Text on the legal pages (see LegalPage). */
+.legal > * + * {
+  margin-top: 0.85rem;
+}
+.legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal li + li {
+  margin-top: 0.35rem;
+}
+.legal strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.legal a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
