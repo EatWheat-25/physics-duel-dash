@@ -32,3 +32,6 @@ scraped/
 
 # Past-paper PDFs and extracted records (copyrighted Cambridge content; private reference only)
 papers/
+
+# is_enabled snapshots from scripts/enable-latest-questions.ts
+scripts/question-backups/

@@ -3,6 +3,14 @@ import { supabase, SUPABASE_URL } from '@/integrations/supabase/client'
 import type { MatchRow } from '@/types/schema'
 import { mapRawToQuestion } from '@/utils/questionMapper'
 
+// How the server ended a match early, read from a matches row (null = still normal).
+function endedEarlyFromRow(row: any): 'abandoned' | 'forfeit' | null {
+  if (!row) return null
+  if (row.status === 'abandoned') return 'abandoned'
+  if (row.status === 'finished' && row.ranked_payload?.reason === 'forfeit') return 'forfeit'
+  return null
+}
+
 const NEXT_ROUND_DELAY_MS = 10_000
 
 interface ConnectionState {
@@ -85,6 +93,9 @@ interface ConnectionState {
   playerRoundWins: { [playerId: string]: number }
   matchOver: boolean
   matchWinnerId: string | null
+  // Set when the server ends the match before it plays out: 'abandoned' (opponent never
+  // joined / both left) or 'forfeit' (a player left mid-match and the other was awarded it).
+  endedEarly: 'abandoned' | 'forfeit' | null
   // Players who asked to skip the main question early (both must agree)
   earlyAnswerRequestedBy: string[]
 }
@@ -159,6 +170,7 @@ export function useGame(match: MatchRow | null) {
     playerRoundWins: {},
     matchOver: false,
     matchWinnerId: null,
+    endedEarly: null,
     earlyAnswerRequestedBy: []
   })
 
@@ -1131,6 +1143,25 @@ export function useGame(match: MatchRow | null) {
     checkExistingResults()
   }, [match?.id, applyResults])
 
+  // The match may already have been ended before this screen subscribed (e.g. the
+  // opponent cancelled while our door animation was playing). Check once on load.
+  useEffect(() => {
+    if (!match?.id) return
+    let cancelled = false
+    void (async () => {
+      const { data } = await supabase
+        .from('matches')
+        .select('status, ranked_payload')
+        .eq('id', match.id)
+        .maybeSingle()
+      const endedEarly = endedEarlyFromRow(data)
+      if (!cancelled && endedEarly) {
+        setState(prev => (prev.endedEarly ? prev : { ...prev, endedEarly }))
+      }
+    })()
+    return () => { cancelled = true }
+  }, [match?.id])
+
   // Realtime subscription for matches table (primary results delivery mechanism)
   useEffect(() => {
     if (!match?.id) return
@@ -1154,6 +1185,12 @@ export function useGame(match: MatchRow | null) {
 
         // Handle results updates (handles both NULL → NOT NULL and out-of-order events)
         const newPayload = payload.new
+
+        // Server ended the match early (join time limit, or a player left).
+        const endedEarly = endedEarlyFromRow(newPayload)
+        if (endedEarly) {
+          setState(prev => (prev.endedEarly ? prev : { ...prev, endedEarly }))
+        }
 
         // Track canonical current round identity for match_rounds Realtime sync
         if (newPayload?.current_round_id && newPayload.current_round_id !== currentRoundIdRef.current) {
@@ -1296,6 +1333,46 @@ export function useGame(match: MatchRow | null) {
         : prev.earlyAnswerRequestedBy
       if (status === 'main') {
         const nextEndsAt = roundRow.main_question_ends_at ?? prev.mainQuestionEndsAt
+
+        // A new round reached us through the database instead of a ROUND_START message
+        // (the opponent's socket lives on another game-ws instance, so the broadcast never
+        // got here). Without this the screen stays on the previous round's results forever.
+        if (questionPayload) {
+          try {
+            const mappedQuestion = mapRawToQuestion(questionPayload)
+            const isNewQuestion = prev.question?.id !== mappedQuestion.id
+            if (prev.status === 'results' || isNewQuestion) {
+              const steps = Array.isArray(mappedQuestion.steps) ? mappedQuestion.steps : []
+              return {
+                ...prev,
+                status: 'playing',
+                phase: 'main_question',
+                question: mappedQuestion,
+                mainQuestionEndsAt: nextEndsAt,
+                totalSteps: steps.length || prev.totalSteps,
+                currentStepIndex: 0,
+                currentStep: null,
+                currentSegment: 'main',
+                stepEndsAt: null,
+                stepTimeLeft: null,
+                answerSubmitted: false,
+                waitingForOpponent: false,
+                resultsAcknowledged: false,
+                waitingForOpponentToAcknowledge: false,
+                allStepsComplete: false,
+                waitingForOpponentToCompleteSteps: false,
+                results: null,
+                nextRoundEndsAt: null,
+                nextRoundTimeLeft: null,
+                earlyAnswerRequestedBy: nextEarlyAnswerRequestedBy,
+                errorMessage: null
+              }
+            }
+          } catch (error) {
+            console.error('[useGame] Error mapping question_payload for new round:', error)
+          }
+        }
+
         return {
           ...prev,
           phase: 'main_question',
@@ -1815,6 +1892,7 @@ export function useGame(match: MatchRow | null) {
     playerRoundWins: state.playerRoundWins,
     matchOver: state.matchOver,
     matchWinnerId: state.matchWinnerId,
+    endedEarly: state.endedEarly,
     // WebSocket connection status
     isWebSocketConnected,
     manualRetry

@@ -552,7 +552,11 @@ async function runAsyncProgressSweepTick(
   const matchSockets = sockets.get(matchId)
 
   // Stop sweep if match no longer active on this instance
-  if (!matchSockets || matchSockets.size === 0 || !gameState || gameState.progressMode !== 'async' || gameState.currentPhase !== 'steps') {
+  // 'main_question' too: a player who answered early is doing steps while the other is not.
+  if (
+    !matchSockets || matchSockets.size === 0 || !gameState || gameState.progressMode !== 'async' ||
+    (gameState.currentPhase !== 'steps' && gameState.currentPhase !== 'main_question')
+  ) {
     clearAsyncProgressSweep(matchId)
     return
   }
@@ -2383,8 +2387,11 @@ async function transitionToSteps(
       if (!initError) {
         // If init placed players in main-question sentinel (-1), advance them into step 0 now.
         const playerIds = [matchRowData.player1_id, matchRowData.player2_id].filter(Boolean) as string[]
+        // Players who already answered early are past step 0 - only move the ones still on
+        // the main question, and only send step 1 to them (never pull an early player back).
+        let movedRows: any[] = []
         if (playerIds.length > 0) {
-          const { error: progressUpdateError } = await (supabase
+          const { data: movedData, error: progressUpdateError } = await (supabase
             .from('match_round_player_progress_v1')
             .update({
               current_step_index: 0,
@@ -2395,10 +2402,13 @@ async function transitionToSteps(
             .eq('match_id', matchId)
             .eq('round_id', roundId)
             .in('player_id', playerIds)
-            .lt('current_step_index', 0) as any)
+            .lt('current_step_index', 0)
+            .select('*') as any)
 
           if (progressUpdateError) {
             console.warn(`[${matchId}] ⚠️ Failed to advance progress from main-question sentinel:`, progressUpdateError)
+          } else if (Array.isArray(movedData)) {
+            movedRows = movedData
           }
         }
 
@@ -2423,14 +2433,16 @@ async function transitionToSteps(
           }
         }
 
-        // Step 0 is shared at the start; broadcast is fine. Subsequent segments are per-player.
-        broadcastToMatch(matchId, asyncPhaseChangeEvent)
-
-        // Prime dedupe keys (avoid immediate sweep re-sending step 0)
-        const initialKey = `0|main|0|${new Date(stepEndsAt).toISOString()}|`
-        if (matchRowData.player1_id) setLastAsyncProgressKey(matchId, matchRowData.player1_id, initialKey)
-        if (matchRowData.player2_id) setLastAsyncProgressKey(matchId, matchRowData.player2_id, initialKey)
-        setLastAsyncProgressKey(matchId, '__completion__', 'false|false')
+        // Send step 1 only to players this call moved (players on another server instance
+        // are picked up by that instance's sweep from the same DB rows).
+        for (const row of movedRows) {
+          const pid = row.player_id as string
+          sendToPlayer(matchId, pid, asyncPhaseChangeEvent)
+          setLastAsyncProgressKey(matchId, pid, progressKeyFromRow(row))
+        }
+        if (!lastAsyncProgressKeys.get(matchId)?.has('__completion__')) {
+          setLastAsyncProgressKey(matchId, '__completion__', 'false|false')
+        }
 
         // Kick off bot progression for step segments.
         startBotStepLoop(matchId, matchRowData, state.currentQuestion, supabase)
@@ -2933,6 +2945,14 @@ async function handleEarlyAnswer(
   const participants = [state.p1Id, state.p2Id].filter(Boolean) as string[]
   const humanParticipants = participants.filter((pid) => pid !== BOT_PLAYER_ID)
 
+  // Individual early answer: move ONLY this player from the main question into step 1.
+  // Steps already run per player (match_round_player_progress_v1), so the opponent keeps
+  // their main question until they press early too or their main timer runs out.
+  if (await advancePlayerIntoStepsEarly(matchId, playerId, humanParticipants, supabase)) {
+    return
+  }
+  console.warn(`[${matchId}] ⚠️ Individual early answer unavailable; falling back to mutual early answer`)
+
   // In-memory view (works when both sockets share this instance, and as a
   // fallback if the RPC/migration is unavailable).
   let requestedBy = [...state.earlyAnswerRequests]
@@ -2990,6 +3010,106 @@ async function handleEarlyAnswer(
   console.log(`[${matchId}] ⚡ All players ready - transitioning to steps early`)
   stopEarlyAnswerPoll(matchId)
   await transitionToSteps(matchId, supabase)
+}
+
+/**
+ * Move one player from the main question (progress sentinel -1) into step 0 right now,
+ * send them their first step, and start the per-player progress sweep. If every human is
+ * now past the main question, finish the shared main phase (moves the bot, starts its loop).
+ * Returns false if the per-player progress system is unavailable (caller falls back).
+ */
+async function advancePlayerIntoStepsEarly(
+  matchId: string,
+  playerId: string,
+  humanParticipants: string[],
+  supabase: ReturnType<typeof createClient>
+): Promise<boolean> {
+  const state = gameStates.get(matchId)
+  if (!state) return false
+
+  const { data: matchRow, error: matchError } = await (supabase
+    .from('matches')
+    .select('current_round_id')
+    .eq('id', matchId)
+    .single() as any)
+  const roundId = matchRow?.current_round_id as string | undefined
+  if (matchError || !roundId) return false
+
+  const { error: initError } = await (supabase.rpc('init_round_progress_v1', {
+    p_match_id: matchId,
+    p_round_id: roundId
+  } as any) as any)
+  if (initError) {
+    console.warn(`[${matchId}] ⚠️ init_round_progress_v1 failed for early answer:`, initError)
+    return false
+  }
+
+  const steps = normalizeSteps(state.currentQuestion?.steps)
+  if (steps.length === 0) return false
+
+  const stepEndsAt = new Date(Date.now() + 15 * 1000).toISOString()
+  const { data: movedRows, error: moveError } = await (supabase
+    .from('match_round_player_progress_v1')
+    .update({
+      current_step_index: 0,
+      current_segment: 'main',
+      current_sub_step_index: 0,
+      segment_ends_at: stepEndsAt,
+      updated_at: new Date().toISOString()
+    } as any)
+    .eq('match_id', matchId)
+    .eq('round_id', roundId)
+    .eq('player_id', playerId)
+    .lt('current_step_index', 0)
+    .select('*') as any)
+  if (moveError) {
+    console.warn(`[${matchId}] ⚠️ Failed to move ${playerId} into steps early:`, moveError)
+    return false
+  }
+
+  state.progressMode = 'async'
+
+  const moved = Array.isArray(movedRows) && movedRows.length > 0 ? movedRows[0] : null
+  if (moved) {
+    const firstStep = steps[0]
+    sendToPlayer(matchId, playerId, {
+      type: 'PHASE_CHANGE',
+      matchId,
+      phase: 'steps',
+      stepIndex: 0,
+      segment: 'main',
+      subStepIndex: 0,
+      totalSteps: steps.length,
+      stepEndsAt,
+      progressMode: 'async',
+      currentStep: {
+        id: firstStep?.id || '',
+        prompt: coercePrompt(firstStep),
+        options: coerceOptions(firstStep),
+        marks: firstStep?.marks || 0
+      }
+    } as PhaseChangeEvent)
+    // So the sweep doesn't send the same step again.
+    setLastAsyncProgressKey(matchId, playerId, progressKeyFromRow(moved))
+    console.log(`[${matchId}] ⚡ ${playerId} answered early - moved into steps alone`)
+  }
+
+  ensureAsyncProgressSweep(matchId, supabase)
+
+  // Everyone (human) past the main question? Then end the shared main phase now.
+  const { data: rows } = await (supabase
+    .from('match_round_player_progress_v1')
+    .select('player_id, current_step_index')
+    .eq('match_id', matchId)
+    .eq('round_id', roundId) as any)
+  const stillOnMain = new Set(
+    (rows || []).filter((r: any) => Number(r.current_step_index) < 0).map((r: any) => r.player_id as string)
+  )
+  if (humanParticipants.every((pid) => !stillOnMain.has(pid))) {
+    console.log(`[${matchId}] ⚡ All players are past the main question - ending main phase`)
+    await transitionToSteps(matchId, supabase)
+  }
+  return true
 }
 
 function stopEarlyAnswerPoll(matchId: string): void {
@@ -3061,7 +3181,10 @@ async function handleStepAnswer(
   supabase: ReturnType<typeof createClient>
 ): Promise<void> {
   const state = gameStates.get(matchId)
-  if (!state || state.currentPhase !== 'steps') {
+  // An early player answers steps while the round (and opponent) is still on the main question;
+  // in async mode the per-player progress row is the source of truth, checked below.
+  const earlyStepsAllowed = state?.progressMode === 'async' && state.currentPhase === 'main_question'
+  if (!state || (state.currentPhase !== 'steps' && !earlyStepsAllowed)) {
     socket.send(JSON.stringify({
       type: 'GAME_ERROR',
       message: 'Invalid step answer submission'

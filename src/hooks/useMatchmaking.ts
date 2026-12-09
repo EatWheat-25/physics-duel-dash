@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase, SUPABASE_URL, SUPABASE_ANON_KEY } from '@/integrations/supabase/client';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import type { MatchRow } from '@/types/schema';
@@ -39,6 +39,13 @@ export function useMatchmaking(): {
   const currentUserIdRef = useRef<string | null>(null);
   const matchmakingParamsRef = useRef<{ subject: string; level: string } | null>(null);
   const pollCountRef = useRef(0);
+  // When the server put us in the queue, in SERVER time (ms). Used to tell a new match from
+  // an old one without comparing against this device's clock, which can be off by seconds.
+  const serverQueuedAtRef = useRef<number | null>(null);
+  const rememberQueuedAt = (data: any) => {
+    const parsed = data?.queued_at ? Date.parse(data.queued_at) : NaN;
+    if (Number.isFinite(parsed)) serverQueuedAtRef.current = parsed;
+  };
 
   const buildPlaceholderPlayers = useCallback((): MatchDoorPlayers => {
     return {
@@ -129,7 +136,8 @@ export function useMatchmaking(): {
       void startMatch({
         message: 'MATCH FOUND',
         // Timeout fallback so we never hang forever if the battle page fails to signal readiness.
-        loadingMs: 15000,
+        // Kept short: if the opponent is slow to join, the battle page shows that instead.
+        loadingMs: 6000,
         waitForReady: true,
         players: placeholderPlayers,
         onClosed: () => {
@@ -176,11 +184,20 @@ export function useMatchmaking(): {
 
         pollCountRef.current += 1;
 
+        // Presence heartbeat: the server only pairs players whose queue row was refreshed in
+        // the last 12 s, so a tab that stopped searching drops out of the queue on its own.
+        // false = our row is gone (e.g. this tab was throttled in the background); re-queue now.
+        let mustRequeue = false;
+        if (matchmakingParamsRef.current && pollCountRef.current % 3 !== 0) {
+          const { data: stillQueued, error: hbError } = await (supabase as any).rpc('queue_heartbeat_v1');
+          if (!hbError && stillQueued === false) mustRequeue = true;
+        }
+
         // Re-invoke the matchmaker RPC every 3rd tick (~9s) so the
         // server-side bot fallback (>= 60s wait) can trigger. The RPC is
         // idempotent: it checks for a human opponent first, preserves
         // queue position, and reuses any existing match.
-        if (matchmakingParamsRef.current && pollCountRef.current % 3 === 0) {
+        if (matchmakingParamsRef.current && (mustRequeue || pollCountRef.current % 3 === 0)) {
           const { subject, level } = matchmakingParamsRef.current;
           console.log('[MATCHMAKING] Poll: Re-invoking matchmake-simple (tick', pollCountRef.current, ')');
           try {
@@ -193,17 +210,19 @@ export function useMatchmaking(): {
               handleMatchFound(match);
               return;
             }
+            if (!rpcError) rememberQueuedAt(rpcData);
           } catch (err) {
             console.warn('[MATCHMAKING] Poll: Re-invoke matchmake-simple failed (non-fatal):', err);
           }
         }
 
-        // Normal poll: check the matches table
+        // Normal poll: check the matches table. Include 'in_progress': if the opponent's
+        // socket connects first the match can leave 'pending' before our next poll.
         const { data: matches, error } = await supabase
           .from('matches')
           .select('*')
           .or(`player1_id.eq.${user.id},player2_id.eq.${user.id}`)
-          .eq('status', 'pending')
+          .in('status', ['pending', 'in_progress'])
           .order('created_at', { ascending: false })
           .limit(1);
 
@@ -214,18 +233,18 @@ export function useMatchmaking(): {
 
         if (matches && matches.length > 0) {
           const match = matches[0] as MatchRow;
-          
-          // Only navigate if match was created after we started searching
-          if (queueStartTimeRef.current) {
-            const matchCreatedAtMs = new Date(match.created_at).getTime();
-            if (matchCreatedAtMs < queueStartTimeRef.current) {
-              console.log('[MATCHMAKING] Poll: Found old match, ignoring...', {
-                matchId: match.id,
-                matchCreatedAt: match.created_at,
-                startedSearchingAt: new Date(queueStartTimeRef.current).toISOString(),
-              });
-              return;
-            }
+
+          // Only take a match created after the server queued us. Both timestamps are
+          // server time, so a wrong device clock can't make a new match look old.
+          // (Old matches are ended by the server's reaper, so this is only a safety net.)
+          const queuedAt = serverQueuedAtRef.current;
+          if (queuedAt !== null && Date.parse(match.created_at) < queuedAt - 5000) {
+            console.log('[MATCHMAKING] Poll: Found old match, ignoring...', {
+              matchId: match.id,
+              matchCreatedAt: match.created_at,
+              serverQueuedAt: new Date(queuedAt).toISOString(),
+            });
+            return;
           }
           
           console.log(`[MATCHMAKING] ✅ Poll detected fresh match, navigating...`, match.id);
@@ -249,6 +268,52 @@ export function useMatchmaking(): {
       }
     };
   }, [state.status, runMatchFoundTransition]);
+
+  // Leave the queue when this page goes away while still searching (navigating elsewhere in
+  // the app, closing the tab, reloading). Otherwise the queue row lingers and someone else
+  // gets paired with a player who isn't there.
+  const accessTokenRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (state.status !== 'searching') return;
+    let cancelled = false;
+    void supabase.auth.getSession().then(({ data }) => {
+      if (!cancelled) accessTokenRef.current = data.session?.access_token ?? null;
+    });
+
+    const leaveWithKeepalive = () => {
+      const token = accessTokenRef.current;
+      if (!token) return;
+      // keepalive lets the request finish after the page is gone.
+      void fetch(`${SUPABASE_URL}/rest/v1/rpc/leave_queue_v1`, {
+        method: 'POST',
+        keepalive: true,
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: '{}',
+      }).catch(() => {});
+    };
+
+    window.addEventListener('pagehide', leaveWithKeepalive);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('pagehide', leaveWithKeepalive);
+    };
+  }, [state.status]);
+
+  const statusRef = useRef(state.status);
+  statusRef.current = state.status;
+  useEffect(() => {
+    return () => {
+      // Unmounted while searching (left the lobby without pressing cancel).
+      if (statusRef.current === 'searching') {
+        requestIdRef.current += 1;
+        void (supabase as any).rpc('leave_queue_v1');
+      }
+    };
+  }, []);
 
   const startMatchmaking = useCallback(async (subject: string, level: string) => {
     if (isSearchingRef.current) {
@@ -280,6 +345,7 @@ export function useMatchmaking(): {
       currentUserIdRef.current = user.id;
       matchmakingParamsRef.current = { subject, level };
       pollCountRef.current = 0;
+      serverQueuedAtRef.current = null;
       console.log(`[MATCHMAKING] Starting matchmaking for user ${user.id} (subject: ${subject}, level: ${level})`);
 
       // Call matchmaker edge function with subject and level
@@ -336,6 +402,7 @@ export function useMatchmaking(): {
         runMatchFoundTransition(match);
       } else if (data?.matched === false && data?.queued === true) {
         // Queued - stay in searching state and let polling handle match detection
+        rememberQueuedAt(data);
         console.log('[MATCHMAKING] Queued, will poll for match...');
         toast.info('Searching for opponent...');
         // Polling effect will handle match detection
@@ -475,13 +542,15 @@ export function useMatchmaking(): {
     }
 
     try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user) {
-        // Remove from matchmaking_queue
-        await supabase
-          .from('matchmaking_queue')
-          .delete()
-          .eq('player_id', user.id);
+      // Leaves the queue AND ends a match that was created for us at this exact moment but
+      // that we never joined, so the opponent is released instead of waiting alone.
+      const { error: leaveError } = await (supabase as any).rpc('leave_queue_v1');
+      if (leaveError) {
+        console.warn('[MATCHMAKING] leave_queue_v1 failed, falling back to queue delete:', leaveError);
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          await supabase.from('matchmaking_queue').delete().eq('player_id', user.id);
+        }
       }
       toast.info('Left queue');
     } catch (error) {
@@ -498,6 +567,7 @@ export function useMatchmaking(): {
     queueStartTimeRef.current = null;
     matchmakingParamsRef.current = null;
     pollCountRef.current = 0;
+    serverQueuedAtRef.current = null;
   }, []);
 
   return {

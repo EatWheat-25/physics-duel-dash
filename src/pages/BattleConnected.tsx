@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Loader2, ArrowLeft, Check, X, Trophy, Clock, Zap } from 'lucide-react';
 import { useGame } from '@/hooks/useGame';
+import { useElevatorShutter } from '@/components/transitions/ElevatorShutterTransition';
 import type { MatchRow } from '@/types/schema';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MatchPatternBackground } from '@/components/battle/MatchPatternBackground';
@@ -16,7 +17,34 @@ import { ScienceText } from '@/components/chem/ScienceText';
 import { normalizeInlineMathOption } from '@/lib/optionMath';
 import type { GraphConfig } from '@/types/question-contract';
 
+// The battle screen is laid out for a window at least this big (CSS px). On a shorter or
+// narrower window - or with browser zoom turned up, which shrinks the CSS viewport - the whole
+// screen is scaled down to fit, so every player sees the question, options and buttons
+// without scrolling. Phones (< 768px wide) keep their own responsive layout.
+const BATTLE_DESIGN_HEIGHT = 880;
+const BATTLE_DESIGN_WIDTH = 1180;
+const BATTLE_MIN_ZOOM = 0.6;
+
+function computeBattleZoom(): number {
+  if (typeof window === 'undefined') return 1;
+  const { innerWidth: w, innerHeight: h } = window;
+  if (w < 768) return 1;
+  const fit = Math.min(1, h / BATTLE_DESIGN_HEIGHT, w / BATTLE_DESIGN_WIDTH);
+  return Math.max(BATTLE_MIN_ZOOM, Math.round(fit * 100) / 100);
+}
+
+function useBattleZoom(): number {
+  const [zoom, setZoom] = useState(computeBattleZoom);
+  useEffect(() => {
+    const update = () => setZoom(computeBattleZoom());
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+  return zoom;
+}
+
 export default function BattleConnected() {
+  const battleZoom = useBattleZoom();
   const { matchId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -182,8 +210,41 @@ export default function BattleConnected() {
     hasRequestedEarlyAnswer, opponentRequestedEarlyAnswer,
     currentRoundNumber, targetRoundsToWin, playerRoundWins, matchOver, matchWinnerId,
     isWebSocketConnected, waitingForOpponent, waitingForOpponentToAcknowledge,
-    allStepsComplete, waitingForOpponentToCompleteSteps, manualRetry
+    allStepsComplete, waitingForOpponentToCompleteSteps, manualRetry, endedEarly
   } = useGame(match);
+
+  // Open the match-found doors as soon as there is something to show: the first question, or
+  // the "match cancelled" screen. (Without this they always stayed shut for the full fallback.)
+  const { signalReady } = useElevatorShutter();
+  useEffect(() => {
+    if (status === 'playing' || endedEarly) signalReady();
+  }, [status, endedEarly, signalReady]);
+
+  // Opponent never connected: end the match after ~15 s so we aren't left waiting.
+  // The server only cancels it if the opponent really never joined; once the match has
+  // started (or ended) it answers with the current status and we stop asking.
+  useEffect(() => {
+    if (!matchId || status === 'playing' || endedEarly) return;
+    let stopped = false;
+    const tryCancel = async () => {
+      const { data, error } = await (supabase as any).rpc('cancel_unjoined_match_v1', { p_match_id: matchId });
+      if (error || !data?.success) return;
+      if (data.status && data.status !== 'pending') stopped = true;
+    };
+    // Calls before the 15 s mark are no-ops on the server.
+    const interval = window.setInterval(() => {
+      if (!stopped) void tryCancel();
+    }, 5000);
+    return () => window.clearInterval(interval);
+  }, [matchId, status, endedEarly]);
+
+  // Opponent left mid-match and the server awarded it to us: show the normal results screen.
+  useEffect(() => {
+    if (endedEarly !== 'forfeit' || !matchId || hasNavigatedToResults.current) return;
+    hasNavigatedToResults.current = true;
+    toast.info('Your opponent left the match.');
+    navigate(`/match-results/${matchId}`);
+  }, [endedEarly, matchId, navigate]);
 
   useEffect(() => {
     if (!matchOver || !match?.player1_id || !match?.player2_id || !currentUser) return;
@@ -330,6 +391,26 @@ export default function BattleConnected() {
     );
   }
 
+  if (endedEarly === 'abandoned') {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+        <MatchPatternBackground />
+        <div className="max-w-md w-full bg-slate-950/40 border border-white/10 p-8 rounded-2xl text-center relative z-10 backdrop-blur-sm">
+          <h2 className="text-xl font-bold text-white mb-2">MATCH CANCELLED</h2>
+          <p className="text-white/60 mb-6 text-sm">
+            Your opponent didn't join in time. No rank points were changed.
+          </p>
+          <button
+            onClick={() => navigate('/matchmaking-new')}
+            className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-medium transition-colors"
+          >
+            FIND ANOTHER MATCH
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (status === 'error') {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
@@ -362,7 +443,11 @@ export default function BattleConnected() {
   }
 
   return (
-    <div className="min-h-screen text-white font-sans selection:bg-blue-500/30 overflow-hidden relative">
+    <div
+      className="text-white font-sans selection:bg-blue-500/30 overflow-hidden relative flex flex-col"
+      // zoom scales everything inside, so the height is divided by it to still fill the window.
+      style={{ zoom: battleZoom, height: `calc(100dvh / ${battleZoom})` }}
+    >
       <MatchPatternBackground />
       
       {/* Background Elements */}
@@ -402,7 +487,7 @@ export default function BattleConnected() {
       </AnimatePresence>
 
       {/* Header */}
-      <header className="relative z-20 w-full max-w-7xl mx-auto p-4 md:p-6 flex justify-between items-center">
+      <header className="relative z-20 w-full max-w-7xl mx-auto px-4 py-2 md:px-6 md:py-3 flex justify-between items-center shrink-0">
         <button 
           onClick={() => navigate('/matchmaking-new')}
           className="flex items-center gap-2 text-white/40 hover:text-white transition-colors group"
@@ -422,14 +507,14 @@ export default function BattleConnected() {
       </header>
 
       {/* Main Arena */}
-      <main className="relative z-10 w-full max-w-5xl mx-auto px-4 md:px-6 flex flex-col h-[calc(100vh-100px)]">
-        
+      <main className="relative z-10 w-full max-w-5xl mx-auto px-4 md:px-6 flex flex-col flex-1 min-h-0">
+
         {/* Score/Status Bar */}
-        <div className="grid grid-cols-3 gap-4 mb-8 items-end">
+        <div className="grid grid-cols-3 gap-4 mb-4 items-end shrink-0">
           {/* Player Stats */}
           <div className="flex flex-col items-start">
             {/* Round Win Counter - Large and Prominent */}
-            <div className="mb-3">
+            <div className="mb-1">
               <motion.div
                 key={`my-wins-${playerRoundWins?.[currentUser || ''] || 0}`}
                 initial={{ scale: 0.5, opacity: 0 }}
@@ -445,7 +530,7 @@ export default function BattleConnected() {
                     duration: 0.6
                   } : { duration: 0.3 }
                 }}
-                className="text-6xl md:text-7xl font-black text-blue-400 drop-shadow-[0_0_20px_rgba(96,165,250,0.6)]"
+                className="text-5xl md:text-6xl font-black text-blue-400 drop-shadow-[0_0_20px_rgba(96,165,250,0.6)]"
               >
                 {playerRoundWins?.[currentUser || ''] || 0}
               </motion.div>
@@ -487,7 +572,7 @@ export default function BattleConnected() {
           {/* Opponent Stats */}
           <div className="flex flex-col items-end">
             {/* Round Win Counter - Large and Prominent */}
-            <div className="mb-3">
+            <div className="mb-1">
               <motion.div
                 key={`opp-wins-${playerRoundWins?.[opponentId || ''] || 0}`}
                 initial={{ scale: 0.5, opacity: 0 }}
@@ -503,7 +588,7 @@ export default function BattleConnected() {
                     duration: 0.6
                   } : { duration: 0.3 }
                 }}
-                className="text-6xl md:text-7xl font-black text-red-400 drop-shadow-[0_0_20px_rgba(248,113,113,0.6)]"
+                className="text-5xl md:text-6xl font-black text-red-400 drop-shadow-[0_0_20px_rgba(248,113,113,0.6)]"
               >
                 {playerRoundWins?.[opponentId || ''] || 0}
               </motion.div>
@@ -526,7 +611,7 @@ export default function BattleConnected() {
         </div>
 
         {/* Game Content */}
-        <div className="flex-1 relative overflow-y-auto flex items-start justify-center pb-10">
+        <div className="flex-1 min-h-0 relative overflow-y-auto flex items-start justify-center pb-4">
           <AnimatePresence mode="wait">
             {/* CONNECTING STATE */}
             {(status === 'connecting' || status === 'connected' || status === 'both_connected') && (
@@ -547,10 +632,12 @@ export default function BattleConnected() {
                   )}
                 </div>
                 <h2 className="text-3xl font-bold mb-3 tracking-tight">
-                  {status === 'both_connected' ? 'OPPONENT LOCKED' : 'SEARCHING FOR TARGET'}
+                  {status === 'both_connected' ? 'OPPONENT LOCKED' : 'WAITING FOR OPPONENT TO JOIN'}
                 </h2>
                 <p className="text-white/40 font-mono text-sm">
-                  {status === 'both_connected' ? 'INITIATING COMBAT SEQUENCE...' : 'SCANNING FREQUENCIES...'}
+                  {status === 'both_connected'
+                    ? 'INITIATING COMBAT SEQUENCE...'
+                    : "THE MATCH IS CANCELLED IF THEY DON'T JOIN WITHIN 15 SECONDS"}
                 </p>
               </motion.div>
             )}
@@ -570,7 +657,7 @@ export default function BattleConnected() {
                   transition={questionMotionTransition}
                   className="match-paper w-full max-w-[96rem] mx-auto px-4 md:px-8 lg:px-12"
                 >
-                  <div className="paper-card sticky top-3 z-10 mb-8">
+                  <div className="paper-card mb-4">
                     <div className="paper-meta mb-4">
                       Main Question
                     </div>
@@ -598,7 +685,9 @@ export default function BattleConnected() {
                         transition={{ duration: 0.2 }}
                         className="w-full"
                       >
-                        <div className="w-full mt-6">
+                        {/* Pinned to the bottom of the scroll area so it is always on screen,
+                            however long the question is. */}
+                        <div className="w-full sticky bottom-0 z-10 pt-3 pb-1 bg-gradient-to-t from-black/80 via-black/60 to-transparent">
                           <button
                             onClick={() => {
                               if (!isWebSocketConnected) {
@@ -609,7 +698,7 @@ export default function BattleConnected() {
                               submitEarlyAnswer();
                             }}
                             disabled={!isWebSocketConnected || hasRequestedEarlyAnswer}
-                            className={`w-full py-6 px-8 rounded-md text-xl transition-colors border ${
+                            className={`w-full py-4 px-8 rounded-md text-xl transition-colors border ${
                               !isWebSocketConnected
                                 ? 'bg-white text-black/50 border-slate-300 cursor-not-allowed opacity-70'
                                 : hasRequestedEarlyAnswer
@@ -620,19 +709,9 @@ export default function BattleConnected() {
                             {!isWebSocketConnected
                               ? 'Connecting...'
                               : hasRequestedEarlyAnswer
-                                ? 'Waiting for opponent...'
+                                ? 'Starting the steps...'
                                 : 'Submit Answer Early'}
                           </button>
-                          {!hasRequestedEarlyAnswer && opponentRequestedEarlyAnswer && (
-                            <div className="mt-3 text-center text-sm text-white/70">
-                              Your opponent is ready to start the steps — submit early to skip ahead.
-                            </div>
-                          )}
-                          {hasRequestedEarlyAnswer && (
-                            <div className="mt-3 text-center text-sm text-white/70">
-                              The steps begin once your opponent submits early too (or the timer runs out).
-                            </div>
-                          )}
                         </div>
                       </motion.div>
                     ) : (

@@ -92,6 +92,11 @@ function DoorEdge({ side }: { side: 'left' | 'right' }) {
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, Math.max(0, ms)));
 
+// Browsers pause animation frames in background tabs, so an awaited framer-motion animation
+// never finishes there. Every awaited step is capped with a timer (timers still run, just
+// throttled), so the transition - and the navigation to the match - can't stall.
+const bounded = (p: Promise<unknown>, ms = 1500) => Promise.race([p, sleep(ms)]);
+
 export function ElevatorShutterProvider({ children }: { children: React.ReactNode }) {
   const [active, setActive] = useState(false);
   const [message, setMessage] = useState('MATCH FOUND');
@@ -159,6 +164,21 @@ export function ElevatorShutterProvider({ children }: { children: React.ReactNod
       setMatchPlayers(players);
       setActive(true);
 
+      // Navigate behind the shutter exactly once: normally when the doors are shut, but
+      // immediately if this tab is (or becomes) hidden, and in any case after a fallback delay.
+      let closedCalled = false;
+      const callClosed = () => {
+        if (closedCalled) return;
+        closedCalled = true;
+        onClosed?.();
+      };
+      const onVisibility = () => {
+        if (document.hidden) callClosed();
+      };
+      document.addEventListener('visibilitychange', onVisibility);
+      const closedFallback = window.setTimeout(callClosed, (CLOSE_SECONDS + 1.5) * 1000);
+      if (document.hidden) callClosed();
+
       // Hold closed:
       // - If waitForReady: open as soon as signalReady() is called, with a timeout fallback (loadingMs).
       // - Otherwise: fixed delay (loadingMs).
@@ -173,6 +193,9 @@ export function ElevatorShutterProvider({ children }: { children: React.ReactNod
       };
 
       const finish = () => {
+        document.removeEventListener('visibilitychange', onVisibility);
+        window.clearTimeout(closedFallback);
+        callClosed();
         setActive(false);
         setMatchPlayers(null);
         setIsRunning(false);
@@ -191,10 +214,10 @@ export function ElevatorShutterProvider({ children }: { children: React.ReactNod
         shakeControls.set({ x: 0, y: 0, scale: 1 });
         overlayControls.set({ opacity: 0 });
 
-        await overlayControls.start({ opacity: 1, transition: { duration: 0.3, ease: 'easeOut' } });
+        await bounded(overlayControls.start({ opacity: 1, transition: { duration: 0.3, ease: 'easeOut' } }));
         playDoorsLatch(0);
         // Mounted after the fade; reveal content without motion.
-        await Promise.all([
+        await bounded(Promise.all([
           vsControls.start({ opacity: 1, scale: 1, transition: { duration: 0.2 } }),
           textControls.start({
             opacity: 1,
@@ -202,12 +225,12 @@ export function ElevatorShutterProvider({ children }: { children: React.ReactNod
             filter: 'blur(0px)',
             transition: { duration: 0.2 },
           }),
-        ]);
+        ]));
 
-        onClosed?.();
+        callClosed();
         await holdClosed();
 
-        await overlayControls.start({ opacity: 0, transition: { duration: 0.3, ease: 'easeIn' } });
+        await bounded(overlayControls.start({ opacity: 0, transition: { duration: 0.3, ease: 'easeIn' } }));
         overlayControls.set({ opacity: 1 });
         backdropControls.set({ opacity: 0 });
         leftControls.set({ x: '-100%' });
@@ -230,11 +253,11 @@ export function ElevatorShutterProvider({ children }: { children: React.ReactNod
 
       // 1. Close: motor-driven doors slide in; the room darkens as they cut off the light.
       playDoorsClosing(CLOSE_SECONDS);
-      await Promise.all([
+      await bounded(Promise.all([
         backdropControls.start({ opacity: 0.6, transition: { duration: CLOSE_SECONDS, ease: 'easeIn' } }),
         leftControls.start({ x: '0%', transition: { duration: CLOSE_SECONDS, ease: CLOSE_EASE } }),
         rightControls.start({ x: '0%', transition: { duration: CLOSE_SECONDS, ease: CLOSE_EASE } }),
-      ]);
+      ]));
 
       // 2. Impact: doors bounce back a little and settle, the frame jolts once, a few sparks fly.
       playDoorsImpact();
@@ -270,11 +293,11 @@ export function ElevatorShutterProvider({ children }: { children: React.ReactNod
       const reveal = (async () => {
         await sleep(160);
         playVersusSting();
-        await Promise.all([
+        await bounded(Promise.all([
           cardLeftControls.start({ opacity: 1, x: 0, transition: cardSpring }),
           (async () => {
             await sleep(120);
-            await cardRightControls.start({ opacity: 1, x: 0, transition: cardSpring });
+            await bounded(cardRightControls.start({ opacity: 1, x: 0, transition: cardSpring }));
           })(),
           vsControls.start({
             opacity: 1,
@@ -287,10 +310,10 @@ export function ElevatorShutterProvider({ children }: { children: React.ReactNod
             filter: 'blur(0px)',
             transition: { duration: 0.45, ease: PREMIUM_EASE, delay: 0.1 },
           }),
-        ]);
+        ]));
       })();
 
-      await Promise.all([impact, reveal]);
+      await bounded(Promise.all([impact, reveal]), 2500);
 
       // 4. Sheen pass across the closed doors (fire and forget during the hold).
       sheenControls.start({
@@ -299,28 +322,28 @@ export function ElevatorShutterProvider({ children }: { children: React.ReactNod
       });
 
       // Navigate behind the shutter while fully closed
-      onClosed?.();
+      callClosed();
       await holdClosed();
 
       // Hide content before opening
-      await Promise.all([
+      await bounded(Promise.all([
         textControls.start({ opacity: 0, transition: { duration: 0.15, ease: 'easeIn' } }),
         vsControls.start({ opacity: 0, transition: { duration: 0.15, ease: 'easeIn' } }),
-      ]);
+      ]));
 
       // 5. Open: bolts release with a small jolt, a beat, then the motor slides the doors apart.
       playDoorsOpening(OPEN_RELEASE_SECONDS + 0.06, OPEN_SECONDS);
-      await Promise.all([
+      await bounded(Promise.all([
         leftControls.start({ x: '-0.5%', transition: { duration: OPEN_RELEASE_SECONDS, ease: 'easeOut' } }),
         rightControls.start({ x: '0.5%', transition: { duration: OPEN_RELEASE_SECONDS, ease: 'easeOut' } }),
         shakeControls.start({ y: [0, 1.5, 0], transition: { duration: OPEN_RELEASE_SECONDS * 2 } }),
-      ]);
+      ]));
       await sleep(60);
-      await Promise.all([
+      await bounded(Promise.all([
         backdropControls.start({ opacity: 0, transition: { duration: OPEN_SECONDS, ease: 'easeOut' } }),
         leftControls.start({ x: '-100%', transition: { duration: OPEN_SECONDS, ease: OPEN_EASE } }),
         rightControls.start({ x: '100%', transition: { duration: OPEN_SECONDS, ease: OPEN_EASE } }),
-      ]);
+      ]));
 
       finish();
     },
