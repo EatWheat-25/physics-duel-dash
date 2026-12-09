@@ -24,6 +24,8 @@ import type { GraphConfig } from '@/types/question-contract';
 const BATTLE_DESIGN_HEIGHT = 880;
 const BATTLE_DESIGN_WIDTH = 1180;
 const BATTLE_MIN_ZOOM = 0.6;
+// Steps: 5 s to read the step question, then 15 s with the options (20 s on the server).
+const STEP_ANSWER_SECONDS = 15;
 
 function computeBattleZoom(): number {
   if (typeof window === 'undefined') return 1;
@@ -355,6 +357,12 @@ export default function BattleConnected() {
   const oppRank = getRankByPoints(oppMeta?.rank_points ?? 0);
   const questionKeyBase = question?.id ? String(question.id) : 'question';
   const multiStepQuestionKey = `multi-step-${questionKeyBase}`;
+  // Each step lasts 20 s on the server: the step question shows alone for the first
+  // STEP_READING_SECONDS, then the options appear for the last STEP_ANSWER_SECONDS.
+  const stepReadingLeft =
+    phase === 'steps' && stepTimeLeft !== null ? Math.max(0, stepTimeLeft - STEP_ANSWER_SECONDS) : 0;
+  const stepOptionsVisible = stepReadingLeft <= 0;
+  const stepAnswerTimeLeft = stepTimeLeft === null ? null : Math.min(stepTimeLeft, STEP_ANSWER_SECONDS);
   const stepsBodyKey = `steps-body-${questionKeyBase}-${currentStepIndex}-${currentSubStepIndex}-${currentSegment}`;
   const singleQuestionKey = `playing-${questionKeyBase}`;
   const paperGraph: GraphConfig | null | undefined = (question as any)?.graph
@@ -555,15 +563,15 @@ export default function BattleConnected() {
             </div>
             <div className={`text-5xl font-black font-mono tracking-tighter tabular-nums transition-colors duration-300 ${
               ((phase === 'main_question' && (mainQuestionTimeLeft ?? 60) <= 10) ||
-               (phase === 'steps' && (stepTimeLeft ?? 15) <= (currentSegment === 'sub' ? 2 : 5)) ||
+               (phase === 'steps' && stepOptionsVisible && (stepAnswerTimeLeft ?? 15) <= (currentSegment === 'sub' ? 2 : 5)) ||
                (phase === 'question' && (timeRemaining ?? 60) <= 10))
                 ? 'text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]' 
                 : 'text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]'
             }`}>
               {phase === 'main_question' && mainQuestionTimeLeft !== null
                 ? `${Math.floor(mainQuestionTimeLeft / 60)}:${String(mainQuestionTimeLeft % 60).padStart(2, '0')}`
-                : phase === 'steps' && stepTimeLeft !== null
-                ? `${stepTimeLeft}s`
+                : phase === 'steps' && stepAnswerTimeLeft !== null
+                ? `${stepAnswerTimeLeft}s`
                 : `${Math.floor((timeRemaining ?? 0) / 60)}:${String((timeRemaining ?? 0) % 60).padStart(2, '0')}`
               }
             </div>
@@ -740,6 +748,14 @@ export default function BattleConnected() {
                             )}
                           </div>
 
+                          {!stepOptionsVisible && (
+                            <div className="mt-6 rounded-md border border-dashed border-slate-400 py-8 text-center text-black/70">
+                              <div className="text-sm uppercase tracking-widest">Read the question</div>
+                              <div className="mt-1 text-lg font-semibold tabular-nums">Options in {stepReadingLeft}s</div>
+                            </div>
+                          )}
+
+                          {stepOptionsVisible && (
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
                             {currentStep?.options?.filter((o: string) => String(o).trim()).map((option: string, idx: number) => (
                               <button
@@ -761,6 +777,7 @@ export default function BattleConnected() {
                               </button>
                             ))}
                           </div>
+                          )}
 
                           {answerSubmitted && (
                             <motion.div

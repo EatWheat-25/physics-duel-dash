@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase, TEST_SLOT } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -124,7 +124,11 @@ export default function Auth() {
   const handleGuestLogin = async () => {
     setLoading(true);
     try {
-      const guestEmail = `guest_${Date.now()}@temp.com`;
+      // Guests made inside the admin two-player test page are test accounts: they only
+      // get matched with each other (see is_test_account_v1).
+      const guestEmail = TEST_SLOT
+        ? `guest_test${TEST_SLOT.toLowerCase()}_${Date.now()}@temp.com`
+        : `guest_${Date.now()}@temp.com`;
       const guestPassword = Math.random().toString(36).slice(-8);
       
       const { error: signUpError } = await supabase.auth.signUp({
@@ -132,7 +136,7 @@ export default function Auth() {
         password: guestPassword,
         options: {
           emailRedirectTo: `${window.location.origin}/onboarding`,
-          data: { is_guest: true },
+          data: TEST_SLOT ? { is_guest: true, is_test: true } : { is_guest: true },
         },
       });
 
