@@ -268,6 +268,13 @@ export default function AdminDashboard() {
               Refresh
             </Button>
             <Button
+              onClick={() => navigate('/admin/test-match')}
+              variant="ghost"
+              className="text-white/70 hover:text-white hover:bg-white/10"
+            >
+              Two-player test
+            </Button>
+            <Button
               onClick={() => navigate('/admin/diagrams')}
               variant="ghost"
               className="text-white/70 hover:text-white hover:bg-white/10"

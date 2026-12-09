@@ -1997,6 +1997,11 @@ function isIdleBotMatch(matchRow: { bot_behavior?: string | null } | null | unde
   return matchRow?.bot_behavior === 'idle'
 }
 
+// Each step lasts STEP_SECONDS: the step question shows alone for STEP_READING_SECONDS,
+// then the options appear for the rest (15 s). The database functions use the same 20 s.
+const STEP_SECONDS = 20
+const STEP_READING_SECONDS = 5
+
 function randomBotDelayMs(): number {
   const min = Math.max(0, BOT_ANSWER_MIN_DELAY_MS)
   const max = Math.max(min, BOT_ANSWER_MAX_DELAY_MS)
@@ -2299,7 +2304,7 @@ function scheduleBotStepLoop(
     runBotStepOnce(matchId, questionDb, supabase, attempt).catch((error) => {
       console.warn(`[${matchId}] ⚠️ Bot step loop failed:`, error)
     })
-  }, randomBotDelayMs()) as unknown as number
+  }, STEP_READING_SECONDS * 1000 + randomBotDelayMs()) as unknown as number
   botStepAnswerTimeouts.set(matchId, timeoutId)
 }
 
@@ -2360,7 +2365,7 @@ async function transitionToSteps(
   }
 
   const currentStep = steps[0]
-    const stepSeconds = 15
+  const stepSeconds = STEP_SECONDS
   const stepEndsAt = new Date(Date.now() + stepSeconds * 1000).toISOString()
   state.stepEndsAt = stepEndsAt
 
@@ -2662,7 +2667,7 @@ async function moveToNextStep(
   const subSteps = normalizeSubSteps(mainStep)
   const segmentStep = nextSegment === 'main' ? mainStep : subSteps[nextSubStepIndex]
 
-  const seconds = 15
+  const seconds = STEP_SECONDS
 
   const stepEndsAt = new Date(Date.now() + seconds * 1000).toISOString()
   state.stepEndsAt = stepEndsAt
@@ -3047,7 +3052,7 @@ async function advancePlayerIntoStepsEarly(
   const steps = normalizeSteps(state.currentQuestion?.steps)
   if (steps.length === 0) return false
 
-  const stepEndsAt = new Date(Date.now() + 15 * 1000).toISOString()
+  const stepEndsAt = new Date(Date.now() + STEP_SECONDS * 1000).toISOString()
   const { data: movedRows, error: moveError } = await (supabase
     .from('match_round_player_progress_v1')
     .update({

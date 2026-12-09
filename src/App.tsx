@@ -38,6 +38,7 @@ const AdminQuestions = lazy(() => import("./pages/AdminQuestions"));
 const AdminDiagrams = lazy(() => import("./pages/AdminDiagrams"));
 const AdminEndgamePreview = lazy(() => import("./pages/AdminEndgamePreview"));
 const AdminChemPreview = lazy(() => import("./pages/AdminChemPreview"));
+const AdminTestMatch = lazy(() => import("./pages/AdminTestMatch"));
 
 // Dev/debug tooling: routed only on a local dev server.
 const DebugQuestions = lazy(() => import("./pages/DebugQuestions"));
@@ -121,6 +122,14 @@ const App = () => {
                         />
                         <Route path="/admin/questions" element={<AdminQuestions />} />
                         <Route
+                          path="/admin/test-match"
+                          element={
+                            <ProtectedAdminRoute>
+                              <AdminTestMatch />
+                            </ProtectedAdminRoute>
+                          }
+                        />
+                        <Route
                           path="/admin/diagrams"
                           element={
                             <ProtectedAdminRoute>
@@ -154,6 +163,8 @@ const App = () => {
                           <>
                             <Route path="/debug/questions" element={<DebugQuestions />} />
                             <Route path="/dev/match-sandbox" element={<MatchSandbox />} />
+                            {/* Same two-player test page without the admin check, for local dev only. */}
+                            <Route path="/dev/test-match" element={<AdminTestMatch />} />
                             <Route path="/dev/contract-test" element={<DevContractTest />} />
                             <Route path="/dev/db-test" element={<DevDatabaseTest />} />
                             <Route path="/dev/mapper-test" element={<DevMapperTest />} />
