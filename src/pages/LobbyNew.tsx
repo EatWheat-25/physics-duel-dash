@@ -425,7 +425,7 @@ export default function LobbyNew() {
                   
                   {/* Animated border glow */}
                   <motion.div
-                    className="absolute inset-0 rounded-lg border-2 border-blue-400"
+                    className="pointer-events-none absolute inset-0 rounded-lg border-2 border-blue-400"
                     animate={{
                       opacity: [0.3, 0.6, 0.3],
                     }}
@@ -648,7 +648,7 @@ export default function LobbyNew() {
                   
                   {/* Animated border glow */}
                   <motion.div
-                    className="absolute inset-0 rounded-lg border-2 border-blue-400"
+                    className="pointer-events-none absolute inset-0 rounded-lg border-2 border-blue-400"
                     animate={{
                       opacity: [0.3, 0.6, 0.3],
                     }}
