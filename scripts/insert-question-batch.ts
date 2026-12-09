@@ -59,12 +59,16 @@ const rows = drafts.map((q) => ({
   is_done: false,
 }));
 
-const { data: existing, error: readError } = await supabase
-  .from('questions_v2')
-  .select('title')
-  .in('title', rows.map((r) => r.title));
-if (readError) throw readError;
-const taken = new Set((existing ?? []).map((r) => r.title));
+// Look titles up in chunks: one request with hundreds of titles makes the URL too long.
+const taken = new Set<string>();
+for (let i = 0; i < rows.length; i += 40) {
+  const { data: existing, error: readError } = await supabase
+    .from('questions_v2')
+    .select('title')
+    .in('title', rows.slice(i, i + 40).map((r) => r.title));
+  if (readError) throw readError;
+  for (const r of existing ?? []) taken.add(r.title);
+}
 const toInsert = rows.filter((r) => !taken.has(r.title));
 
 for (const r of rows) {
@@ -80,10 +84,15 @@ if (toInsert.length === 0) {
   process.exit(0);
 }
 
-const { data, error } = await supabase.from('questions_v2').insert(toInsert).select('id,title');
-if (error) {
-  console.error('Insert failed:', error.message);
-  process.exit(1);
+// Insert in chunks so a big batch doesn't hit request-size limits.
+const data: { id: string; title: string }[] = [];
+for (let i = 0; i < toInsert.length; i += 50) {
+  const { data: part, error } = await supabase.from('questions_v2').insert(toInsert.slice(i, i + 50)).select('id,title');
+  if (error) {
+    console.error(`Insert failed after ${data.length} rows:`, error.message);
+    process.exit(1);
+  }
+  data.push(...(part ?? []));
 }
 console.log(`\nInserted ${data.length} questions:`);
 for (const r of data) console.log(`  ${r.id}  ${r.title}`);
