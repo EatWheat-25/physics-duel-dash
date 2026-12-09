@@ -1,0 +1,2198 @@
+[
+ {
+  "title": "P1: Comparing two coefficients",
+  "subject": "math",
+  "chapter": "P1: Binomial expansion",
+  "level": "A1",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "The coefficient of $x^2$ in the expansion of $(1 + ax)^6$ is 3 times the coefficient of $x^2$ in the expansion of $(2 + x)^5$. Find the value of the positive constant $a$.",
+  "total_marks": 4,
+  "topic_tags": [
+   "p1",
+   "binomial_expansion",
+   "math_test_01",
+   "archetype_p1_binomial_expansion"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p1-01-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Coefficient in (2 + x)^5",
+    "prompt": "What is the coefficient of $x^2$ in $(2 + x)^5$?",
+    "options": [
+     "$160$",
+     "$10$",
+     "$80$",
+     "$40$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\binom{5}{2}\\times 2^3 = 10\\times 8 = 80$.",
+    "mistakes": {
+     "$40$": "used 2^2 instead of 2^3",
+     "$10$": "left out the power of 2",
+     "$160$": "used 2^4"
+    }
+   },
+   {
+    "id": "mt1-p1-01-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Coefficient in (1 + ax)^6",
+    "prompt": "What is the coefficient of $x^2$ in $(1 + ax)^6$?",
+    "options": [
+     "$15a^2$",
+     "$30a^2$",
+     "$6a^2$",
+     "$15a$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\binom{6}{2}a^2 = 15a^2$.",
+    "mistakes": {
+     "$15a$": "forgot to square a",
+     "$6a^2$": "used 6 instead of 6C2",
+     "$30a^2$": "used 2 x 6C2"
+    }
+   },
+   {
+    "id": "mt1-p1-01-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Equation",
+    "prompt": "Which equation gives $a$?",
+    "options": [
+     "$45a^2 = 80$",
+     "$15a = 240$",
+     "$15a^2 = 80$",
+     "$15a^2 = 240$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$15a^2 = 3 \\times 80 = 240$.",
+    "mistakes": {
+     "$45a^2 = 80$": "put the factor 3 on the wrong side",
+     "$15a = 240$": "forgot to square a",
+     "$15a^2 = 80$": "left out the factor 3"
+    }
+   },
+   {
+    "id": "mt1-p1-01-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Value of a",
+    "prompt": "What is the value of $a$?",
+    "options": [
+     "$16$",
+     "$\\frac{4}{\\sqrt{3}}$",
+     "$4$",
+     "$8$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$15a^2 = 3\\times 80 = 240$, so $a^2 = 16$ and $a = 4$.",
+    "mistakes": {
+     "$16$": "forgot to take the square root",
+     "$\\frac{4}{\\sqrt{3}}$": "solved 15a^2 = 80, leaving out the factor 3",
+     "$8$": "halved 16 instead of rooting"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "P1: Arithmetic progression from two facts",
+  "subject": "math",
+  "chapter": "P1: Series",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "The fourth term of an arithmetic progression is $17$ and the sum of the first $10$ terms is $185$. Find the first term and the common difference, and hence find the sum of the first $20$ terms.",
+  "total_marks": 4,
+  "topic_tags": [
+   "p1",
+   "series",
+   "math_test_01",
+   "archetype_p1_series"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p1-02-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Equations",
+    "prompt": "Which pair of equations is correct, with first term $a$ and common difference $d$?",
+    "options": [
+     "$a + 3d = 17$ and $5(2a + 9d) = 185$",
+     "$a + 3d = 17$ and $10(2a + 9d) = 185$",
+     "$a + 4d = 17$ and $5(2a + 9d) = 185$",
+     "$a + 3d = 17$ and $5(2a + 10d) = 185$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$u_4 = a + 3d$ and $S_{10} = \\frac{10}{2}(2a + 9d)$.",
+    "mistakes": {
+     "$a + 4d = 17$ and $5(2a + 9d) = 185$": "used a + 4d for the 4th term",
+     "$a + 3d = 17$ and $10(2a + 9d) = 185$": "forgot the 1/2 in the sum formula",
+     "$a + 3d = 17$ and $5(2a + 10d) = 185$": "used nd instead of (n - 1)d"
+    }
+   },
+   {
+    "id": "mt1-p1-02-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Common difference",
+    "prompt": "What is the common difference $d$?",
+    "options": [
+     "$1$",
+     "$-1$",
+     "$3$",
+     "$0.75$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$a + 3d = 17$ and $5(2a + 9d) = 185 \\Rightarrow 2a + 9d = 37$. Subtracting $2(a + 3d) = 34$ gives $3d = 3$, $d = 1$.",
+    "mistakes": {
+     "$3$": "used a + 4d for the 4th term",
+     "$-1$": "sign error when subtracting",
+     "$0.75$": "used nd instead of (n - 1)d in the sum formula"
+    }
+   },
+   {
+    "id": "mt1-p1-02-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "First term",
+    "prompt": "What is the first term $a$?",
+    "options": [
+     "$14$",
+     "$17$",
+     "$15$",
+     "$11$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$a = 17 - 3d = 14$.",
+    "mistakes": {
+     "$17$": "took the 4th term as the first term",
+     "$11$": "used a + 6d = 17",
+     "$15$": "used a + 2d = 17"
+    }
+   },
+   {
+    "id": "mt1-p1-02-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Sum of 20 terms",
+    "prompt": "What is the sum of the first $20$ terms?",
+    "options": [
+     "$480$",
+     "$470$",
+     "$940$",
+     "$437$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$S_{20} = \\frac{20}{2}\\left(2\\times14 + 19\\times1\\right) = 10\\times47 = 470$.",
+    "mistakes": {
+     "$480$": "used 20d instead of 19d",
+     "$940$": "forgot to halve",
+     "$437$": "found the sum of 19 terms"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "P1: Completing the square and the inverse",
+  "subject": "math",
+  "chapter": "P1: Functions",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "The function f is defined by $f(x) = 2x^2 - 12x + 23$ for $x \\geq 3$.\n\n(a) Express $f(x)$ in the form $2(x + b)^2 + c$.\n\n(b) State the range of f.\n\n(c) Find an expression for $f^{-1}(x)$.",
+  "total_marks": 4,
+  "topic_tags": [
+   "p1",
+   "functions",
+   "math_test_01",
+   "archetype_p1_functions"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p1-03-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Value of b",
+    "prompt": "What is the value of $b$?",
+    "options": [
+     "$3$",
+     "$-12$",
+     "$-3$",
+     "$-6$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$2x^2 - 12x = 2(x^2 - 6x) = 2\\left[(x - 3)^2 - 9\\right]$, so $b = -3$.",
+    "mistakes": {
+     "$3$": "sign error inside the bracket",
+     "$-6$": "did not halve the coefficient -6",
+     "$-12$": "used the x coefficient directly"
+    }
+   },
+   {
+    "id": "mt1-p1-03-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Value of c",
+    "prompt": "What is the value of $c$?",
+    "options": [
+     "$14$",
+     "$5$",
+     "$-13$",
+     "$41$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$2(x - 3)^2 - 18 + 23 = 2(x - 3)^2 + 5$.",
+    "mistakes": {
+     "$14$": "subtracted 9 instead of 2 x 9",
+     "$41$": "added 18 instead of subtracting",
+     "$-13$": "subtracted 36"
+    }
+   },
+   {
+    "id": "mt1-p1-03-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Range of f",
+    "prompt": "What is the range of f?",
+    "options": [
+     "$f(x) \\leq 5$",
+     "$f(x) \\geq 3$",
+     "$f(x) \\geq 5$",
+     "$f(x) \\geq 23$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "The minimum value is $5$ at $x = 3$, so $f(x) \\geq 5$.",
+    "mistakes": {
+     "$f(x) \\geq 3$": "used the domain boundary",
+     "$f(x) \\leq 5$": "inequality the wrong way",
+     "$f(x) \\geq 23$": "used the constant term"
+    }
+   },
+   {
+    "id": "mt1-p1-03-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Inverse",
+    "prompt": "What is $f^{-1}(x)$?",
+    "options": [
+     "$-3 + \\sqrt{\\frac{x - 5}{2}}$",
+     "$3 - \\sqrt{\\frac{x - 5}{2}}$",
+     "$3 + \\sqrt{\\frac{x - 5}{2}}$",
+     "$3 + \\sqrt{\\frac{x}{2} - 5}$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$y = 2(x - 3)^2 + 5 \\Rightarrow x = 3 + \\sqrt{\\frac{y - 5}{2}}$ (positive root since $x \\geq 3$).",
+    "mistakes": {
+     "$3 - \\sqrt{\\frac{x - 5}{2}}$": "took the negative root; domain is x >= 3",
+     "$-3 + \\sqrt{\\frac{x - 5}{2}}$": "sign error on b",
+     "$3 + \\sqrt{\\frac{x}{2} - 5}$": "divided only x by 2"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "P1: Curve from its gradient function",
+  "subject": "math",
+  "chapter": "P1: Integration",
+  "level": "A1",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A curve has gradient $\\frac{dy}{dx} = 6x^2 - 4x + 1$ and passes through the point $(1, 5)$. Find the equation of the curve, and hence find the $y$-coordinate of the point on the curve where $x = 2$.",
+  "total_marks": 3,
+  "topic_tags": [
+   "p1",
+   "integration",
+   "math_test_01",
+   "archetype_p1_integration"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p1-04-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Equation without the constant",
+    "prompt": "Before using the point $(1, 5)$, what is $y$ (leaving out the constant)?",
+    "options": [
+     "$12x - 4$",
+     "$6x^3 - 4x^2 + x$",
+     "$2x^3 - 4x^2 + x$",
+     "$2x^3 - 2x^2 + x$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\frac{6x^3}{3} - \\frac{4x^2}{2} + x = 2x^3 - 2x^2 + x$.",
+    "mistakes": {
+     "$12x - 4$": "differentiated instead of integrating",
+     "$6x^3 - 4x^2 + x$": "raised the power but did not divide",
+     "$2x^3 - 4x^2 + x$": "did not divide the x term by 2"
+    }
+   },
+   {
+    "id": "mt1-p1-04-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Constant",
+    "prompt": "What is the constant in the equation of the curve?",
+    "options": [
+     "$1$",
+     "$6$",
+     "$5$",
+     "$4$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$5 = 2 - 2 + 1 + c \\Rightarrow c = 4$.",
+    "mistakes": {
+     "$5$": "used y = c at the point",
+     "$1$": "subtracted 4 from 5",
+     "$6$": "added 1 to 5"
+    }
+   },
+   {
+    "id": "mt1-p1-04-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "y when x = 2",
+    "prompt": "What is $y$ when $x = 2$?",
+    "options": [
+     "$17$",
+     "$14$",
+     "$15$",
+     "$10$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$y = 16 - 8 + 2 + 4 = 14$.",
+    "mistakes": {
+     "$10$": "forgot the constant c",
+     "$15$": "used c = 5",
+     "$17$": "gave the gradient at x = 2 instead of y"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "P1: Stationary points and their nature",
+  "subject": "math",
+  "chapter": "P1: Differentiation",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A curve has equation $y = x^3 - 6x^2 + 9x + 2$. Find the coordinates of the stationary points and determine the nature of each.",
+  "total_marks": 4,
+  "topic_tags": [
+   "p1",
+   "differentiation",
+   "math_test_01",
+   "archetype_p1_differentiation"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p1-05-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Derivative",
+    "prompt": "What is $\\frac{dy}{dx}$?",
+    "options": [
+     "$3x^2 - 12x + 9$",
+     "$3x^2 - 6x + 9$",
+     "$3x^2 - 12x + 11$",
+     "$x^2 - 12x + 9$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\frac{dy}{dx} = 3x^2 - 12x + 9$.",
+    "mistakes": {
+     "$3x^2 - 6x + 9$": "did not multiply 6x^2 by 2",
+     "$x^2 - 12x + 9$": "did not multiply x^3 by 3",
+     "$3x^2 - 12x + 11$": "differentiated the constant as 2"
+    }
+   },
+   {
+    "id": "mt1-p1-05-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "x-coordinates",
+    "prompt": "What are the $x$-coordinates of the stationary points?",
+    "options": [
+     "$x = 1$ and $x = 3$",
+     "$x = 1$ and $x = -3$",
+     "$x = 0$ and $x = 4$",
+     "$x = -1$ and $x = -3$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$3(x^2 - 4x + 3) = 3(x - 1)(x - 3) = 0$.",
+    "mistakes": {
+     "$x = -1$ and $x = -3$": "sign error when factorising",
+     "$x = 1$ and $x = -3$": "factorised as (x - 1)(x + 3)",
+     "$x = 0$ and $x = 4$": "set y = 2 instead of dy/dx = 0"
+    }
+   },
+   {
+    "id": "mt1-p1-05-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Coordinates",
+    "prompt": "What are the stationary points?",
+    "options": [
+     "$(1,\\ 6)$ and $(3,\\ 56)$",
+     "$(1,\\ 0)$ and $(3,\\ 0)$",
+     "$(1,\\ 4)$ and $(3,\\ 0)$",
+     "$(1,\\ 6)$ and $(3,\\ 2)$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$y(1) = 1 - 6 + 9 + 2 = 6$ and $y(3) = 27 - 54 + 27 + 2 = 2$.",
+    "mistakes": {
+     "$(1,\\ 4)$ and $(3,\\ 0)$": "left out the +2",
+     "$(1,\\ 0)$ and $(3,\\ 0)$": "gave dy/dx instead of y",
+     "$(1,\\ 6)$ and $(3,\\ 56)$": "found y at x = 3 using +6x^2 and -9x"
+    }
+   },
+   {
+    "id": "mt1-p1-05-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Nature",
+    "prompt": "Which statement is correct?",
+    "options": [
+     "Both are maxima",
+     "$(1,\\ 6)$ is a maximum and $(3,\\ 2)$ is a minimum",
+     "Both are points of inflexion",
+     "$(1,\\ 6)$ is a minimum and $(3,\\ 2)$ is a maximum"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\frac{d^2y}{dx^2} = 6x - 12 = -6 < 0$ at $x = 1$, so $(1, 6)$ is a maximum; $(3, 2)$ is a minimum.",
+    "mistakes": {
+     "$(1,\\ 6)$ is a minimum and $(3,\\ 2)$ is a maximum": "read the sign of the second derivative the wrong way",
+     "Both are maxima": "only checked one point",
+     "Both are points of inflexion": "thought dy/dx = 0 means inflexion"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "P3: Tangent to an implicit curve",
+  "subject": "math",
+  "chapter": "P3: Implicit differentiation",
+  "level": "A2",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "The equation of a curve is $x^2 + 3xy + y^2 = 11$. Find the equation of the tangent to the curve at the point $(1, 2)$, giving your answer in the form $ax + by = c$, where $a$, $b$ and $c$ are integers.",
+  "total_marks": 3,
+  "topic_tags": [
+   "p3",
+   "implicit_differentiation",
+   "math_test_01",
+   "archetype_p3_implicit_differentiation"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p3-06-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Differentiated equation",
+    "prompt": "Which is the correct result of differentiating the equation of the curve?",
+    "options": [
+     "$2x + 3y + 3x\\frac{dy}{dx} + 2y = 0$",
+     "$2x + 3x\\frac{dy}{dx} + 2y\\frac{dy}{dx} = 0$",
+     "$2x + 3\\frac{dy}{dx} + 2y\\frac{dy}{dx} = 0$",
+     "$2x + 3y + 3x\\frac{dy}{dx} + 2y\\frac{dy}{dx} = 0$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\frac{d}{dx}(3xy) = 3y + 3x\\frac{dy}{dx}$ and $\\frac{d}{dx}(y^2) = 2y\\frac{dy}{dx}$.",
+    "mistakes": {
+     "$2x + 3x\\frac{dy}{dx} + 2y\\frac{dy}{dx} = 0$": "missed the 3y from the product rule",
+     "$2x + 3y + 3x\\frac{dy}{dx} + 2y = 0$": "differentiated y^2 as 2y",
+     "$2x + 3\\frac{dy}{dx} + 2y\\frac{dy}{dx} = 0$": "treated 3xy as 3 times one variable"
+    }
+   },
+   {
+    "id": "mt1-p3-06-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Gradient at (1, 2)",
+    "prompt": "What is $\\frac{dy}{dx}$ at $(1, 2)$?",
+    "options": [
+     "$-\\frac{8}{7}$",
+     "$-\\frac{7}{8}$",
+     "$-\\frac{2}{7}$",
+     "$\\frac{8}{7}$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$2x + 3y + (3x + 2y)\\frac{dy}{dx} = 0 \\Rightarrow \\frac{dy}{dx} = -\\frac{2 + 6}{3 + 4} = -\\frac{8}{7}$.",
+    "mistakes": {
+     "$\\frac{8}{7}$": "sign error moving terms across",
+     "$-\\frac{7}{8}$": "fraction upside down",
+     "$-\\frac{2}{7}$": "missed the 3y term"
+    }
+   },
+   {
+    "id": "mt1-p3-06-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Tangent",
+    "prompt": "What is the equation of the tangent?",
+    "options": [
+     "$8x + 7y = 22$",
+     "$7x - 8y = -9$",
+     "$8x - 7y = -6$",
+     "$7x + 8y = 23$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$y - 2 = -\\frac{8}{7}(x - 1) \\Rightarrow 7y - 14 = -8x + 8 \\Rightarrow 8x + 7y = 22$.",
+    "mistakes": {
+     "$7x + 8y = 23$": "used gradient -7/8",
+     "$8x - 7y = -6$": "used gradient +8/7",
+     "$7x - 8y = -9$": "used the normal's gradient 7/8"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "P3: Partial fractions then integrate",
+  "subject": "math",
+  "chapter": "P3: Integration",
+  "level": "A2",
+  "difficulty": "hard",
+  "rank_tier": null,
+  "stem": "Let $f(x) = \\dfrac{7x - 1}{(x - 1)(2x + 1)}$.\n\n(a) Express $f(x)$ in partial fractions.\n\n(b) Hence find the exact value of $\\displaystyle\\int_2^5 f(x)\\,dx$, giving your answer in the form $\\ln p + q\\ln r$.",
+  "total_marks": 5,
+  "topic_tags": [
+   "p3",
+   "integration",
+   "math_test_01",
+   "archetype_p3_integration"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p3-07-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Form",
+    "prompt": "Which form should the partial fractions of $f(x)$ take?",
+    "options": [
+     "$\\frac{Ax + B}{(x - 1)(2x + 1)}$",
+     "$\\frac{A}{x - 1} + \\frac{Bx + C}{2x + 1}$",
+     "$\\frac{A}{x - 1} + \\frac{B}{2x + 1}$",
+     "$\\frac{A}{x - 1} + \\frac{B}{(2x + 1)^2}$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "Two distinct linear factors, so $\\frac{A}{x - 1} + \\frac{B}{2x + 1}$.",
+    "mistakes": {
+     "$\\frac{A}{x - 1} + \\frac{Bx + C}{2x + 1}$": "used a linear numerator over a linear factor",
+     "$\\frac{A}{x - 1} + \\frac{B}{(2x + 1)^2}$": "treated 2x + 1 as a repeated factor",
+     "$\\frac{Ax + B}{(x - 1)(2x + 1)}$": "did not split into separate fractions"
+    }
+   },
+   {
+    "id": "mt1-p3-07-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "First fraction",
+    "prompt": "What is the partial fraction with denominator $x - 1$?",
+    "options": [
+     "$\\frac{6}{x - 1}$",
+     "$\\frac{-2}{x - 1}$",
+     "$\\frac{2}{x - 1}$",
+     "$\\frac{3}{x - 1}$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$7x - 1 = A(2x + 1) + B(x - 1)$. At $x = 1$: $6 = 3A \\Rightarrow A = 2$.",
+    "mistakes": {
+     "$\\frac{3}{x - 1}$": "swapped the two numerators",
+     "$\\frac{-2}{x - 1}$": "sign error when substituting x = 1",
+     "$\\frac{6}{x - 1}$": "did not divide by 3"
+    }
+   },
+   {
+    "id": "mt1-p3-07-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Second fraction",
+    "prompt": "What is the partial fraction with denominator $2x + 1$?",
+    "options": [
+     "$\\frac{-3}{2x + 1}$",
+     "$\\frac{3}{2x + 1}$",
+     "$\\frac{3}{2(2x + 1)}$",
+     "$\\frac{2}{2x + 1}$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "At $x = -\\frac{1}{2}$: $-\\frac{9}{2} = B\\left(-\\frac{3}{2}\\right) \\Rightarrow B = 3$.",
+    "mistakes": {
+     "$\\frac{3}{2(2x + 1)}$": "divided by 2 again",
+     "$\\frac{-3}{2x + 1}$": "sign error when substituting x = -1/2",
+     "$\\frac{2}{2x + 1}$": "swapped the two numerators"
+    }
+   },
+   {
+    "id": "mt1-p3-07-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Integrated terms",
+    "prompt": "What do you get after integrating, before using the limits?",
+    "options": [
+     "$2\\ln(x - 1) + 3\\ln(2x + 1)$",
+     "$2\\ln(x - 1) + 6\\ln(2x + 1)$",
+     "$-\\frac{2}{(x - 1)^2} - \\frac{6}{(2x + 1)^2}$",
+     "$2\\ln(x - 1) + \\frac{3}{2}\\ln(2x + 1)$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\int \\frac{2}{x - 1}\\,dx = 2\\ln(x - 1)$ and $\\int \\frac{3}{2x + 1}\\,dx = \\frac{3}{2}\\ln(2x + 1)$.",
+    "mistakes": {
+     "$2\\ln(x - 1) + 3\\ln(2x + 1)$": "forgot to divide by 2 for the 2x + 1 term",
+     "$2\\ln(x - 1) + 6\\ln(2x + 1)$": "multiplied by 2 instead of dividing",
+     "$-\\frac{2}{(x - 1)^2} - \\frac{6}{(2x + 1)^2}$": "differentiated instead of integrating"
+    }
+   },
+   {
+    "id": "mt1-p3-07-step-5",
+    "type": "mcq",
+    "index": 4,
+    "marks": 1,
+    "title": "Exact value",
+    "prompt": "What is $\\int_2^5 f(x)\\,dx$?",
+    "options": [
+     "$\\ln 4 + \\frac{3}{2}\\ln\\frac{11}{5}$",
+     "$\\ln 16 + \\frac{3}{2}\\ln\\frac{11}{5}$",
+     "$\\ln 16 + 3\\ln\\frac{11}{5}$",
+     "$\\ln 16 + \\frac{3}{2}\\ln 11$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\left[2\\ln(x - 1) + \\frac{3}{2}\\ln(2x + 1)\\right]_2^5 = 2\\ln 4 + \\frac{3}{2}\\ln 11 - \\frac{3}{2}\\ln 5 = \\ln 16 + \\frac{3}{2}\\ln\\frac{11}{5}$.",
+    "mistakes": {
+     "$\\ln 16 + 3\\ln\\frac{11}{5}$": "forgot the 1/2 from 2x + 1",
+     "$\\ln 4 + \\frac{3}{2}\\ln\\frac{11}{5}$": "forgot A = 2 multiplies ln 4",
+     "$\\ln 16 + \\frac{3}{2}\\ln 11$": "did not subtract the lower limit"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 360,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "P3: Integration by parts with an exponential",
+  "subject": "math",
+  "chapter": "P3: Integration",
+  "level": "A2",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "Find the exact value of $\\displaystyle\\int_0^1 x\\,e^{2x}\\,dx$.",
+  "total_marks": 3,
+  "topic_tags": [
+   "p3",
+   "integration",
+   "math_test_01",
+   "archetype_p3_integration"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p3-08-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "First stage",
+    "prompt": "Which is a correct first stage of the working?",
+    "options": [
+     "$\\frac{1}{2}xe^{2x} - \\int \\frac{1}{2}e^{2x}\\,dx$",
+     "$2xe^{2x} - \\int 2e^{2x}\\,dx$",
+     "$\\frac{1}{2}x^2e^{2x} - \\int x^2e^{2x}\\,dx$",
+     "$\\frac{1}{2}xe^{2x} + \\int \\frac{1}{2}e^{2x}\\,dx$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "By parts with $u = x$, $\\frac{dv}{dx} = e^{2x}$: $v = \\frac{1}{2}e^{2x}$, so $\\frac{1}{2}xe^{2x} - \\int \\frac{1}{2}e^{2x}\\,dx$.",
+    "mistakes": {
+     "$2xe^{2x} - \\int 2e^{2x}\\,dx$": "differentiated e^{2x} instead of integrating it",
+     "$\\frac{1}{2}xe^{2x} + \\int \\frac{1}{2}e^{2x}\\,dx$": "sign error in the by-parts formula",
+     "$\\frac{1}{2}x^2e^{2x} - \\int x^2e^{2x}\\,dx$": "chose u = e^{2x}, which makes it harder"
+    }
+   },
+   {
+    "id": "mt1-p3-08-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Integrated",
+    "prompt": "What do you get after integrating, before using the limits?",
+    "options": [
+     "$\\frac{1}{2}xe^{2x} - \\frac{1}{4}e^{2x}$",
+     "$\\frac{1}{2}xe^{2x} - \\frac{1}{2}e^{2x}$",
+     "$\\frac{1}{2}x^2e^{2x}$",
+     "$\\frac{1}{2}xe^{2x} + \\frac{1}{4}e^{2x}$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$uv - \\int v\\,du = \\frac{1}{2}xe^{2x} - \\int \\frac{1}{2}e^{2x}\\,dx = \\frac{1}{2}xe^{2x} - \\frac{1}{4}e^{2x}$.",
+    "mistakes": {
+     "$\\frac{1}{2}xe^{2x} + \\frac{1}{4}e^{2x}$": "sign error in uv - integral of v du",
+     "$\\frac{1}{2}xe^{2x} - \\frac{1}{2}e^{2x}$": "did not integrate the second e^{2x}",
+     "$\\frac{1}{2}x^2e^{2x}$": "integrated each factor separately"
+    }
+   },
+   {
+    "id": "mt1-p3-08-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Exact value",
+    "prompt": "What is the exact value of the integral?",
+    "options": [
+     "$\\frac{1}{4}e^2$",
+     "$\\frac{1}{4}\\left(e^2 + 1\\right)$",
+     "$\\frac{1}{4}\\left(e^2 - 1\\right)$",
+     "$\\frac{1}{2}e^2$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\left(\\frac{1}{2}e^2 - \\frac{1}{4}e^2\\right) - \\left(0 - \\frac{1}{4}\\right) = \\frac{1}{4}e^2 + \\frac{1}{4}$.",
+    "mistakes": {
+     "$\\frac{1}{4}\\left(e^2 - 1\\right)$": "lower limit sign error",
+     "$\\frac{1}{4}e^2$": "forgot the lower limit",
+     "$\\frac{1}{2}e^2$": "evaluated only the uv term at the limits"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "P3: R cos form and solving",
+  "subject": "math",
+  "chapter": "P3: Trigonometry",
+  "level": "A2",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "(a) Express $3\\cos\\theta + 4\\sin\\theta$ in the form $R\\cos(\\theta - \\alpha)$, where $R > 0$ and $0^\\circ < \\alpha < 90^\\circ$. Give $\\alpha$ correct to 2 decimal places.\n\n(b) Hence solve $3\\cos\\theta + 4\\sin\\theta = 2$ for $0^\\circ < \\theta < 360^\\circ$.",
+  "total_marks": 4,
+  "topic_tags": [
+   "p3",
+   "trigonometry",
+   "math_test_01",
+   "archetype_p3_trigonometry"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p3-09-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "R",
+    "prompt": "What is $R$?",
+    "options": [
+     "$25$",
+     "$\\sqrt{7}$",
+     "$5$",
+     "$7$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$R = \\sqrt{3^2 + 4^2} = 5$.",
+    "mistakes": {
+     "$7$": "added 3 and 4",
+     "$25$": "forgot the square root",
+     "$\\sqrt{7}$": "used 3 + 4 under the root"
+    }
+   },
+   {
+    "id": "mt1-p3-09-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "alpha",
+    "prompt": "What is $\\alpha$?",
+    "options": [
+     "$41.41^\\circ$",
+     "$53.13^\\circ$",
+     "$36.87^\\circ$",
+     "$0.93^\\circ$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$R\\sin\\alpha = 4$, $R\\cos\\alpha = 3 \\Rightarrow \\tan\\alpha = \\frac{4}{3}$, $\\alpha = 53.13^\\circ$.",
+    "mistakes": {
+     "$36.87^\\circ$": "used tan(alpha) = 3/4",
+     "$0.93^\\circ$": "gave radians as degrees",
+     "$41.41^\\circ$": "used cos(alpha) = 3/4"
+    }
+   },
+   {
+    "id": "mt1-p3-09-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Equation for (b)",
+    "prompt": "Which equation do you solve in part (b)?",
+    "options": [
+     "$\\cos\\theta = 0.4 + 53.13^\\circ$",
+     "$\\cos(\\theta - 53.13^\\circ) = 2$",
+     "$\\cos(\\theta + 53.13^\\circ) = 0.4$",
+     "$\\cos(\\theta - 53.13^\\circ) = 0.4$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$5\\cos(\\theta - 53.13^\\circ) = 2 \\Rightarrow \\cos(\\theta - 53.13^\\circ) = 0.4$.",
+    "mistakes": {
+     "$\\cos(\\theta - 53.13^\\circ) = 2$": "forgot to divide by R",
+     "$\\cos(\\theta + 53.13^\\circ) = 0.4$": "wrong sign inside the bracket",
+     "$\\cos\\theta = 0.4 + 53.13^\\circ$": "moved alpha outside the cosine"
+    }
+   },
+   {
+    "id": "mt1-p3-09-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Solutions",
+    "prompt": "What are the solutions?",
+    "options": [
+     "$\\theta = 13.3^\\circ,\\ 240.4^\\circ$",
+     "$\\theta = 66.4^\\circ,\\ 293.6^\\circ$",
+     "$\\theta = 119.6^\\circ$ only",
+     "$\\theta = 119.6^\\circ,\\ 346.7^\\circ$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\cos(\\theta - 53.13^\\circ) = 0.4 \\Rightarrow \\theta - 53.13^\\circ = 66.42^\\circ$ or $293.58^\\circ$.",
+    "mistakes": {
+     "$\\theta = 119.6^\\circ$ only": "missed the second solution",
+     "$\\theta = 66.4^\\circ,\\ 293.6^\\circ$": "forgot to add alpha",
+     "$\\theta = 13.3^\\circ,\\ 240.4^\\circ$": "subtracted alpha instead of adding"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "P3: Division, modulus and argument",
+  "subject": "math",
+  "chapter": "P3: Complex numbers",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "The complex number $z$ is given by $z = \\dfrac{7 + i}{1 - i}$.\n\n(a) Express $z$ in the form $x + iy$.\n\n(b) Find $|z|$ and $\\arg z$, giving the argument in radians correct to 3 significant figures.",
+  "total_marks": 4,
+  "topic_tags": [
+   "p3",
+   "complex_numbers",
+   "math_test_01",
+   "archetype_p3_complex_numbers"
+  ],
+  "steps": [
+   {
+    "id": "mt1-p3-10-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "First stage",
+    "prompt": "Which is a correct step towards writing $z$ as $x + iy$?",
+    "options": [
+     "$\\frac{8 - 6i}{2}$",
+     "$\\frac{6 + 8i}{2}$",
+     "$\\frac{8 + 8i}{2}$",
+     "$\\frac{7 + i}{2}$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "Multiply top and bottom by $1 + i$: $\\frac{(7 + i)(1 + i)}{(1 - i)(1 + i)} = \\frac{6 + 8i}{2}$.",
+    "mistakes": {
+     "$\\frac{8 + 8i}{2}$": "used i^2 = +1 in the numerator",
+     "$\\frac{8 - 6i}{2}$": "multiplied by 1 - i instead of 1 + i",
+     "$\\frac{7 + i}{2}$": "multiplied only the denominator"
+    }
+   },
+   {
+    "id": "mt1-p3-10-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "z",
+    "prompt": "What is $z$ in the form $x + iy$?",
+    "options": [
+     "$3 - 4i$",
+     "$6 + 8i$",
+     "$4 + 3i$",
+     "$3 + 4i$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\frac{6 + 8i}{2} = 3 + 4i$.",
+    "mistakes": {
+     "$6 + 8i$": "did not divide by (1 - i)(1 + i) = 2",
+     "$4 + 3i$": "swapped real and imaginary parts",
+     "$3 - 4i$": "sign error"
+    }
+   },
+   {
+    "id": "mt1-p3-10-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Modulus",
+    "prompt": "What is $|z|$?",
+    "options": [
+     "$\\sqrt{7}$",
+     "$25$",
+     "$7$",
+     "$5$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\sqrt{3^2 + 4^2} = 5$.",
+    "mistakes": {
+     "$7$": "added 3 and 4",
+     "$25$": "forgot the square root",
+     "$\\sqrt{7}$": "used 3 + 4 under the root"
+    }
+   },
+   {
+    "id": "mt1-p3-10-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Argument",
+    "prompt": "What is $\\arg z$?",
+    "options": [
+     "$2.21$",
+     "$0.644$",
+     "$53.1$",
+     "$0.927$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\arg z = \\tan^{-1}\\frac{4}{3} = 0.927$ radians.",
+    "mistakes": {
+     "$0.644$": "used tan^-1(3/4)",
+     "$53.1$": "gave degrees, not radians",
+     "$2.21$": "put z in the second quadrant"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "M1: Car up a hill, then on the level",
+  "subject": "math",
+  "chapter": "M1: Work, energy and power",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A car of mass $1200\\,\\mathrm{kg}$ experiences a resistance of magnitude $kv^2\\,\\mathrm{N}$ when its speed is $v\\,\\mathrm{m\\,s^{-1}}$, where $k$ is a constant. The car moves at a constant speed of $20\\,\\mathrm{m\\,s^{-1}}$ up a hill inclined at an angle $\\alpha$ to the horizontal, where $\\sin\\alpha = 0.1$. At this speed the resistance is $600\\,\\mathrm{N}$.\n\n(a) Find $k$ and the power of the car's engine.\n\n(b) With the engine working at the same power, the car moves at constant speed on a level road. Find this speed.",
+  "total_marks": 4,
+  "topic_tags": [
+   "m1",
+   "work,_energy_and_power",
+   "math_test_01",
+   "archetype_m1_work,_energy_and_power"
+  ],
+  "steps": [
+   {
+    "id": "mt1-m1-11-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "k",
+    "prompt": "What is the value of $k$?",
+    "options": [
+     "$15.0$",
+     "$1.50$",
+     "$0.667$",
+     "$30.0$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$k \\times 20^2 = 600 \\Rightarrow k = 1.5$.",
+    "mistakes": {
+     "$30.0$": "divided 600 by 20, not 20^2",
+     "$0.667$": "divided 400 by 600",
+     "$15.0$": "divided 600 by 2v instead of v^2"
+    }
+   },
+   {
+    "id": "mt1-m1-11-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Equation on the hill",
+    "prompt": "Which equation is correct for the car on the hill, where $D\\,\\mathrm{N}$ is the driving force?",
+    "options": [
+     "$D - 600 = 0$",
+     "$D - 600 - 1200 \\times 10 \\times 0.1 = 1200 \\times 20$",
+     "$D - 600 - 1200 \\times 10 = 0$",
+     "$D - 600 - 1200 \\times 10 \\times 0.1 = 0$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "Constant speed, so the forces along the slope balance: $D = 600 + 1200 = 1800\\,\\mathrm{N}$.",
+    "mistakes": {
+     "$D - 600 = 0$": "forgot the weight component",
+     "$D - 600 - 1200 \\times 10 = 0$": "used the whole weight, not mg sin(alpha)",
+     "$D - 600 - 1200 \\times 10 \\times 0.1 = 1200 \\times 20$": "put mv on the right, but the speed is constant so a = 0"
+    }
+   },
+   {
+    "id": "mt1-m1-11-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Power",
+    "prompt": "What is the power of the engine?",
+    "options": [
+     "$12\\,\\mathrm{kW}$",
+     "$36\\,\\mathrm{kW}$",
+     "$24\\,\\mathrm{kW}$",
+     "$252\\,\\mathrm{kW}$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$P = 1800 \\times 20 = 36\\,000\\,\\mathrm{W}$.",
+    "mistakes": {
+     "$12\\,\\mathrm{kW}$": "used the resistance only",
+     "$24\\,\\mathrm{kW}$": "used the weight component only",
+     "$252\\,\\mathrm{kW}$": "used the whole weight in the driving force"
+    }
+   },
+   {
+    "id": "mt1-m1-11-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Speed on the level",
+    "prompt": "What is the constant speed on the level road?",
+    "options": [
+     "$20.0\\,\\mathrm{m\\,s^{-1}}$",
+     "$60.0\\,\\mathrm{m\\,s^{-1}}$",
+     "$28.8\\,\\mathrm{m\\,s^{-1}}$",
+     "$155\\,\\mathrm{m\\,s^{-1}}$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "On the level $\\frac{36\\,000}{v} = 1.5v^2 \\Rightarrow v^3 = 24\\,000 \\Rightarrow v = 28.8$.",
+    "mistakes": {
+     "$155\\,\\mathrm{m\\,s^{-1}}$": "solved kv^2 = P instead of kv^3 = P",
+     "$20.0\\,\\mathrm{m\\,s^{-1}}$": "assumed the speed does not change",
+     "$60.0\\,\\mathrm{m\\,s^{-1}}$": "kept the resistance at 600 N"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "M1: Ball thrown up from a cliff",
+  "subject": "math",
+  "chapter": "M1: Kinematics",
+  "level": "A1",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A ball is projected vertically upwards with speed $15\\,\\mathrm{m\\,s^{-1}}$ from a point $20\\,\\mathrm{m}$ above horizontal ground. Find the greatest height of the ball above the ground, the time taken for the ball to reach the ground, and its speed just before it hits the ground.",
+  "total_marks": 5,
+  "topic_tags": [
+   "m1",
+   "kinematics",
+   "math_test_01",
+   "archetype_m1_kinematics"
+  ],
+  "steps": [
+   {
+    "id": "mt1-m1-12-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Height gained",
+    "prompt": "How far above the point of projection does the ball rise?",
+    "options": [
+     "$31.25\\,\\mathrm{m}$",
+     "$22.5\\,\\mathrm{m}$",
+     "$11.25\\,\\mathrm{m}$",
+     "$1.5\\,\\mathrm{m}$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$0 = 15^2 - 2 \\times 10 \\times s \\Rightarrow s = 11.25\\,\\mathrm{m}$.",
+    "mistakes": {
+     "$22.5\\,\\mathrm{m}$": "forgot the 2 in v^2 = u^2 - 2as",
+     "$1.5\\,\\mathrm{m}$": "used u/g",
+     "$31.25\\,\\mathrm{m}$": "added the cliff height already"
+    }
+   },
+   {
+    "id": "mt1-m1-12-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Greatest height above ground",
+    "prompt": "What is the greatest height above the ground?",
+    "options": [
+     "$8.75\\,\\mathrm{m}$",
+     "$42.5\\,\\mathrm{m}$",
+     "$11.25\\,\\mathrm{m}$",
+     "$31.25\\,\\mathrm{m}$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$20 + 11.25 = 31.25\\,\\mathrm{m}$.",
+    "mistakes": {
+     "$11.25\\,\\mathrm{m}$": "forgot the 20 m",
+     "$42.5\\,\\mathrm{m}$": "used 22.5 m",
+     "$8.75\\,\\mathrm{m}$": "subtracted from 20 m"
+    }
+   },
+   {
+    "id": "mt1-m1-12-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Equation for the time",
+    "prompt": "Taking upwards as positive, which equation gives the time $t\\,\\mathrm{s}$ to reach the ground?",
+    "options": [
+     "$20 = 15t + 5t^2$",
+     "$-20 = 15t - 10t^2$",
+     "$20 = 15t - 5t^2$",
+     "$-20 = 15t - 5t^2$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$s = ut + \\frac{1}{2}at^2$ with $s = -20$, $u = 15$, $a = -10$.",
+    "mistakes": {
+     "$20 = 15t - 5t^2$": "took the displacement as +20 m",
+     "$-20 = 15t - 10t^2$": "forgot the 1/2 in s = ut + at^2/2",
+     "$20 = 15t + 5t^2$": "took g as acting upwards"
+    }
+   },
+   {
+    "id": "mt1-m1-12-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Time to reach the ground",
+    "prompt": "How long does the ball take to reach the ground?",
+    "options": [
+     "$2.5\\,\\mathrm{s}$",
+     "$4\\,\\mathrm{s}$",
+     "$1\\,\\mathrm{s}$",
+     "$3\\,\\mathrm{s}$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$-20 = 15t - 5t^2 \\Rightarrow t^2 - 3t - 4 = 0 \\Rightarrow t = 4\\,\\mathrm{s}$.",
+    "mistakes": {
+     "$1\\,\\mathrm{s}$": "took the other root's magnitude",
+     "$3\\,\\mathrm{s}$": "time to return to the point of projection",
+     "$2.5\\,\\mathrm{s}$": "time to fall 31.25 m only"
+    }
+   },
+   {
+    "id": "mt1-m1-12-step-5",
+    "type": "mcq",
+    "index": 4,
+    "marks": 1,
+    "title": "Impact speed",
+    "prompt": "What is the speed just before it hits the ground?",
+    "options": [
+     "$25\\,\\mathrm{m\\,s^{-1}}$",
+     "$35\\,\\mathrm{m\\,s^{-1}}$",
+     "$5\\,\\mathrm{m\\,s^{-1}}$",
+     "$20\\,\\mathrm{m\\,s^{-1}}$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$v = 15 - 10 \\times 4 = -25$, so the speed is $25\\,\\mathrm{m\\,s^{-1}}$.",
+    "mistakes": {
+     "$5\\,\\mathrm{m\\,s^{-1}}$": "used 15 - 10 x 1",
+     "$35\\,\\mathrm{m\\,s^{-1}}$": "added 15 + 20",
+     "$20\\,\\mathrm{m\\,s^{-1}}$": "used sqrt(2 x 10 x 20)"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 360,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "M1: Particle on a rough table and a hanging particle",
+  "subject": "math",
+  "chapter": "M1: Forces and Newton's laws",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "Particle $A$ of mass $3\\,\\mathrm{kg}$ lies on a rough horizontal table, where the coefficient of friction is $0.2$. It is attached by a light inextensible string, passing over a smooth pulley at the edge of the table, to particle $B$ of mass $2\\,\\mathrm{kg}$, which hangs freely. The system is released from rest. Find the acceleration of the particles, the tension in the string, and the speed of $B$ after it has fallen $0.5\\,\\mathrm{m}$.",
+  "total_marks": 5,
+  "topic_tags": [
+   "m1",
+   "forces_and_newton's_laws",
+   "math_test_01",
+   "archetype_m1_forces_and_newton's_laws"
+  ],
+  "steps": [
+   {
+    "id": "mt1-m1-13-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Friction on A",
+    "prompt": "What is the friction force on $A$?",
+    "options": [
+     "$6\\,\\mathrm{N}$",
+     "$10\\,\\mathrm{N}$",
+     "$4\\,\\mathrm{N}$",
+     "$0.6\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$F = 0.2 \\times 3 \\times 10 = 6\\,\\mathrm{N}$.",
+    "mistakes": {
+     "$4\\,\\mathrm{N}$": "used B's weight",
+     "$0.6\\,\\mathrm{N}$": "forgot g",
+     "$10\\,\\mathrm{N}$": "used the total weight"
+    }
+   },
+   {
+    "id": "mt1-m1-13-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Equation for A",
+    "prompt": "Which equation is correct for particle $A$, where $T\\,\\mathrm{N}$ is the tension and $a\\,\\mathrm{m\\,s^{-2}}$ the acceleration?",
+    "options": [
+     "$T - 6 = 5a$",
+     "$T - 6 = 3a$",
+     "$T = 3a$",
+     "$20 - T - 6 = 3a$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "Horizontally on $A$: tension forwards, friction $6\\,\\mathrm{N}$ backwards, so $T - 6 = 3a$. For $B$: $20 - T = 2a$.",
+    "mistakes": {
+     "$T = 3a$": "left out friction",
+     "$T - 6 = 5a$": "used the total mass for one particle",
+     "$20 - T - 6 = 3a$": "put B's weight on particle A"
+    }
+   },
+   {
+    "id": "mt1-m1-13-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Acceleration",
+    "prompt": "What is the acceleration?",
+    "options": [
+     "$4.67\\,\\mathrm{m\\,s^{-2}}$",
+     "$4\\,\\mathrm{m\\,s^{-2}}$",
+     "$2.8\\,\\mathrm{m\\,s^{-2}}$",
+     "$7\\,\\mathrm{m\\,s^{-2}}$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$20 - 6 = 5a \\Rightarrow a = 2.8\\,\\mathrm{m\\,s^{-2}}$.",
+    "mistakes": {
+     "$4\\,\\mathrm{m\\,s^{-2}}$": "ignored friction",
+     "$4.67\\,\\mathrm{m\\,s^{-2}}$": "divided by A's mass only",
+     "$7\\,\\mathrm{m\\,s^{-2}}$": "divided by B's mass only"
+    }
+   },
+   {
+    "id": "mt1-m1-13-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Tension",
+    "prompt": "What is the tension in the string?",
+    "options": [
+     "$14.4\\,\\mathrm{N}$",
+     "$8.4\\,\\mathrm{N}$",
+     "$25.6\\,\\mathrm{N}$",
+     "$20\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "For $B$: $20 - T = 2 \\times 2.8 \\Rightarrow T = 14.4\\,\\mathrm{N}$.",
+    "mistakes": {
+     "$20\\,\\mathrm{N}$": "took T = weight of B",
+     "$8.4\\,\\mathrm{N}$": "used 3 x 2.8 and forgot friction",
+     "$25.6\\,\\mathrm{N}$": "added ma to B's weight"
+    }
+   },
+   {
+    "id": "mt1-m1-13-step-5",
+    "type": "mcq",
+    "index": 4,
+    "marks": 1,
+    "title": "Speed of B",
+    "prompt": "What is the speed of $B$ after falling $0.5\\,\\mathrm{m}$?",
+    "options": [
+     "$1.18\\,\\mathrm{m\\,s^{-1}}$",
+     "$3.16\\,\\mathrm{m\\,s^{-1}}$",
+     "$1.67\\,\\mathrm{m\\,s^{-1}}$",
+     "$2.80\\,\\mathrm{m\\,s^{-1}}$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$v^2 = 2 \\times 2.8 \\times 0.5 = 2.8 \\Rightarrow v = 1.67\\,\\mathrm{m\\,s^{-1}}$.",
+    "mistakes": {
+     "$2.80\\,\\mathrm{m\\,s^{-1}}$": "forgot the square root",
+     "$1.18\\,\\mathrm{m\\,s^{-1}}$": "forgot the 2 in v^2 = 2as",
+     "$3.16\\,\\mathrm{m\\,s^{-1}}$": "used g instead of a"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 360,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "M1: Head-on collision and energy lost",
+  "subject": "math",
+  "chapter": "M1: Momentum",
+  "level": "A1",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "Two particles $P$ and $Q$, of masses $0.4\\,\\mathrm{kg}$ and $0.6\\,\\mathrm{kg}$, move towards each other in a straight line on a smooth horizontal surface with speeds $5\\,\\mathrm{m\\,s^{-1}}$ and $2\\,\\mathrm{m\\,s^{-1}}$ respectively. After they collide, $P$ moves with speed $1\\,\\mathrm{m\\,s^{-1}}$ in the opposite direction to its original motion. Find the speed of $Q$ after the collision and the loss of kinetic energy.",
+  "total_marks": 3,
+  "topic_tags": [
+   "m1",
+   "momentum",
+   "math_test_01",
+   "archetype_m1_momentum"
+  ],
+  "steps": [
+   {
+    "id": "mt1-m1-14-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Momentum equation",
+    "prompt": "Which equation is correct, where $v\\,\\mathrm{m\\,s^{-1}}$ is the velocity of $Q$ after the collision, in $P$'s original direction?",
+    "options": [
+     "$0.4(5) - 0.6(2) = 0.6v$",
+     "$0.4(5) - 0.6(2) = 0.4(1) + 0.6v$",
+     "$0.4(5) - 0.6(2) = 0.4(-1) + 0.6v$",
+     "$0.4(5) + 0.6(2) = 0.4(-1) + 0.6v$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "Momentum before $= 2 - 1.2 = 0.8$; after $= -0.4 + 0.6v$.",
+    "mistakes": {
+     "$0.4(5) + 0.6(2) = 0.4(-1) + 0.6v$": "took both particles moving the same way",
+     "$0.4(5) - 0.6(2) = 0.4(1) + 0.6v$": "missed that P reverses direction",
+     "$0.4(5) - 0.6(2) = 0.6v$": "left out P after the collision"
+    }
+   },
+   {
+    "id": "mt1-m1-14-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Speed of Q after",
+    "prompt": "What is the speed of $Q$ after the collision?",
+    "options": [
+     "$2\\,\\mathrm{m\\,s^{-1}}$",
+     "$6\\,\\mathrm{m\\,s^{-1}}$",
+     "$1.33\\,\\mathrm{m\\,s^{-1}}$",
+     "$0.667\\,\\mathrm{m\\,s^{-1}}$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$0.8 = 0.4(-1) + 0.6v \\Rightarrow v = 2\\,\\mathrm{m\\,s^{-1}}$.",
+    "mistakes": {
+     "$0.667\\,\\mathrm{m\\,s^{-1}}$": "used +1 for P after the collision",
+     "$1.33\\,\\mathrm{m\\,s^{-1}}$": "divided 0.8 by 0.6",
+     "$6\\,\\mathrm{m\\,s^{-1}}$": "took Q's initial velocity as positive"
+    }
+   },
+   {
+    "id": "mt1-m1-14-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Loss of kinetic energy",
+    "prompt": "What is the loss of kinetic energy?",
+    "options": [
+     "$1.4\\,\\mathrm{J}$",
+     "$9.6\\,\\mathrm{J}$",
+     "$4.8\\,\\mathrm{J}$",
+     "$6.2\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "Before: $5 + 1.2 = 6.2\\,\\mathrm{J}$; after: $0.2 + 1.2 = 1.4\\,\\mathrm{J}$; loss $4.8\\,\\mathrm{J}$.",
+    "mistakes": {
+     "$6.2\\,\\mathrm{J}$": "gave the KE before",
+     "$1.4\\,\\mathrm{J}$": "gave the KE after",
+     "$9.6\\,\\mathrm{J}$": "forgot the 1/2 in KE"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "M1: Block pulled up a rough slope",
+  "subject": "math",
+  "chapter": "M1: Forces and Newton's laws",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A block of mass $5\\,\\mathrm{kg}$ is pulled up a rough plane inclined at $30^\\circ$ to the horizontal by a force of $50\\,\\mathrm{N}$ acting parallel to the plane. The coefficient of friction between the block and the plane is $0.3$. Find the acceleration of the block.",
+  "total_marks": 4,
+  "topic_tags": [
+   "m1",
+   "forces_and_newton's_laws",
+   "math_test_01",
+   "archetype_m1_forces_and_newton's_laws"
+  ],
+  "steps": [
+   {
+    "id": "mt1-m1-15-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Normal reaction",
+    "prompt": "What is the normal reaction?",
+    "options": [
+     "$4.33\\,\\mathrm{N}$",
+     "$50.0\\,\\mathrm{N}$",
+     "$25.0\\,\\mathrm{N}$",
+     "$43.3\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$R = 5 \\times 10 \\cos 30^\\circ = 43.3\\,\\mathrm{N}$.",
+    "mistakes": {
+     "$25.0\\,\\mathrm{N}$": "used sin 30 instead of cos 30",
+     "$50.0\\,\\mathrm{N}$": "used the full weight",
+     "$4.33\\,\\mathrm{N}$": "forgot g"
+    }
+   },
+   {
+    "id": "mt1-m1-15-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Friction",
+    "prompt": "What is the friction force?",
+    "options": [
+     "$7.50\\,\\mathrm{N}$",
+     "$13.0\\,\\mathrm{N}$",
+     "$15.0\\,\\mathrm{N}$",
+     "$43.3\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$F = 0.3 \\times 43.3 = 13.0\\,\\mathrm{N}$.",
+    "mistakes": {
+     "$7.50\\,\\mathrm{N}$": "used R = 25 N",
+     "$15.0\\,\\mathrm{N}$": "used R = 50 N",
+     "$43.3\\,\\mathrm{N}$": "forgot to multiply by mu"
+    }
+   },
+   {
+    "id": "mt1-m1-15-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Equation along the plane",
+    "prompt": "Which equation is correct along the plane, where $F\\,\\mathrm{N}$ is the friction and $a\\,\\mathrm{m\\,s^{-2}}$ the acceleration?",
+    "options": [
+     "$50 - 5 \\times 10\\sin 30^\\circ + F = 5a$",
+     "$50 - 5 \\times 10\\cos 30^\\circ - F = 5a$",
+     "$50 - F = 5a$",
+     "$50 - 5 \\times 10\\sin 30^\\circ - F = 5a$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "Up the slope: pull $50$, down the slope: $mg\\sin 30^\\circ = 25$ and friction $F$.",
+    "mistakes": {
+     "$50 - F = 5a$": "left out the weight component",
+     "$50 - 5 \\times 10\\cos 30^\\circ - F = 5a$": "used cos 30 for the weight component",
+     "$50 - 5 \\times 10\\sin 30^\\circ + F = 5a$": "friction acting up the slope"
+    }
+   },
+   {
+    "id": "mt1-m1-15-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Acceleration",
+    "prompt": "What is the acceleration of the block?",
+    "options": [
+     "$7.40\\,\\mathrm{m\\,s^{-2}}$",
+     "$2.40\\,\\mathrm{m\\,s^{-2}}$",
+     "$7.60\\,\\mathrm{m\\,s^{-2}}$",
+     "$5.00\\,\\mathrm{m\\,s^{-2}}$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$50 - 25 - 13.0 = 5a \\Rightarrow a = 2.40\\,\\mathrm{m\\,s^{-2}}$.",
+    "mistakes": {
+     "$5.00\\,\\mathrm{m\\,s^{-2}}$": "ignored friction",
+     "$7.40\\,\\mathrm{m\\,s^{-2}}$": "ignored the weight component",
+     "$7.60\\,\\mathrm{m\\,s^{-2}}$": "friction acting up the slope"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "S1: Bags of flour: probability and unknown spread",
+  "subject": "math",
+  "chapter": "S1: The normal distribution",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "The masses of bags of flour filled by machine $A$ are normally distributed with mean $500\\,\\mathrm{g}$ and standard deviation $12\\,\\mathrm{g}$.\n\n(a) Find the probability that a randomly chosen bag from machine $A$ has mass more than $520\\,\\mathrm{g}$.\n\n(b) Machine $B$ also fills bags with mean $500\\,\\mathrm{g}$, but $10\\%$ of its bags have mass less than $480\\,\\mathrm{g}$. Find the standard deviation for machine $B$.",
+  "total_marks": 5,
+  "topic_tags": [
+   "s1",
+   "the_normal_distribution",
+   "math_test_01",
+   "archetype_s1_the_normal_distribution"
+  ],
+  "steps": [
+   {
+    "id": "mt1-s1-16-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "z-value",
+    "prompt": "What is the $z$-value for $520\\,\\mathrm{g}$?",
+    "options": [
+     "$20$",
+     "$1.667$",
+     "$0.6$",
+     "$-1.667$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$z = \\frac{520 - 500}{12} = 1.667$.",
+    "mistakes": {
+     "$-1.667$": "subtracted the wrong way round",
+     "$0.6$": "divided 12 by 20",
+     "$20$": "forgot to divide by the standard deviation"
+    }
+   },
+   {
+    "id": "mt1-s1-16-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "P(mass > 520)",
+    "prompt": "What is $P(X > 520)$?",
+    "options": [
+     "$0.2743$",
+     "$0.0478$",
+     "$0.9522$",
+     "$0.0485$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$1 - \\Phi(1.667) = 1 - 0.9522 = 0.0478$.",
+    "mistakes": {
+     "$0.9522$": "gave P(X < 520)",
+     "$0.0485$": "used z = 1.66",
+     "$0.2743$": "used 1 - Phi(0.6)"
+    }
+   },
+   {
+    "id": "mt1-s1-16-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "z for the lower 10%",
+    "prompt": "Which $z$-value cuts off the lowest $10\\%$?",
+    "options": [
+     "$1.282$",
+     "$-1.282$",
+     "$-1.645$",
+     "$-0.253$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\Phi(z) = 0.1 \\Rightarrow z = -1.282$.",
+    "mistakes": {
+     "$1.282$": "missed the negative sign",
+     "$-1.645$": "used the 5% value",
+     "$-0.253$": "used the 40% value"
+    }
+   },
+   {
+    "id": "mt1-s1-16-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Equation for B",
+    "prompt": "Which equation gives the standard deviation $\\sigma$ for machine $B$?",
+    "options": [
+     "$\\frac{480 - 500}{\\sigma} = 0.1$",
+     "$\\frac{480 - 500}{\\sigma^2} = -1.282$",
+     "$\\frac{480 - 500}{\\sigma} = 1.282$",
+     "$\\frac{480 - 500}{\\sigma} = -1.282$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "Standardise $480$ and set it equal to the $z$-value for the lowest $10\\%$.",
+    "mistakes": {
+     "$\\frac{480 - 500}{\\sigma} = 1.282$": "z on the wrong side of the mean",
+     "$\\frac{480 - 500}{\\sigma^2} = -1.282$": "divided by the variance",
+     "$\\frac{480 - 500}{\\sigma} = 0.1$": "used the probability instead of z"
+    }
+   },
+   {
+    "id": "mt1-s1-16-step-5",
+    "type": "mcq",
+    "index": 4,
+    "marks": 1,
+    "title": "Standard deviation of B",
+    "prompt": "What is the standard deviation for machine $B$?",
+    "options": [
+     "$25.6\\,\\mathrm{g}$",
+     "$79.1\\,\\mathrm{g}$",
+     "$15.6\\,\\mathrm{g}$",
+     "$12.2\\,\\mathrm{g}$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\frac{480 - 500}{\\sigma} = -1.282 \\Rightarrow \\sigma = 15.6\\,\\mathrm{g}$.",
+    "mistakes": {
+     "$12.2\\,\\mathrm{g}$": "used z = 1.645",
+     "$25.6\\,\\mathrm{g}$": "multiplied instead of dividing",
+     "$79.1\\,\\mathrm{g}$": "used z = 0.253"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 360,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "S1: Customers buying coffee",
+  "subject": "math",
+  "chapter": "S1: The binomial distribution",
+  "level": "A1",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "At a café, $30\\%$ of customers buy a coffee. A random sample of $8$ customers is taken. Find the probability that at least $2$ of them buy a coffee.",
+  "total_marks": 3,
+  "topic_tags": [
+   "s1",
+   "the_binomial_distribution",
+   "math_test_01",
+   "archetype_s1_the_binomial_distribution"
+  ],
+  "steps": [
+   {
+    "id": "mt1-s1-17-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Distribution",
+    "prompt": "Which distribution models the number of the $8$ customers who buy a coffee?",
+    "options": [
+     "$B(8,\\ 0.3)$",
+     "$B(0.3,\\ 8)$",
+     "$B(8,\\ 0.7)$",
+     "$\\mathrm{Geo}(0.3)$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "A fixed number of independent trials ($8$), each with probability $0.3$: $X \\sim B(8,\\ 0.3)$.",
+    "mistakes": {
+     "$B(8,\\ 0.7)$": "used the probability of not buying",
+     "$B(0.3,\\ 8)$": "parameters the wrong way round",
+     "$\\mathrm{Geo}(0.3)$": "used the geometric distribution; the sample size is fixed"
+    }
+   },
+   {
+    "id": "mt1-s1-17-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Method",
+    "prompt": "Which calculation gives the required probability?",
+    "options": [
+     "$1 - 0.7^8$",
+     "$0.7^8 + 8(0.3)(0.7)^7$",
+     "$1 - 0.7^8 - (0.3)(0.7)^7$",
+     "$1 - 0.7^8 - 8(0.3)(0.7)^7$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$P(X \\geq 2) = 1 - P(X = 0) - P(X = 1) = 1 - 0.7^8 - 8(0.3)(0.7)^7$.",
+    "mistakes": {
+     "$1 - 0.7^8 - (0.3)(0.7)^7$": "left out 8C1 = 8",
+     "$1 - 0.7^8$": "only subtracted P(X = 0)",
+     "$0.7^8 + 8(0.3)(0.7)^7$": "found P(X <= 1), not P(X >= 2)"
+    }
+   },
+   {
+    "id": "mt1-s1-17-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Answer",
+    "prompt": "What is the probability that at least $2$ of them buy a coffee?",
+    "options": [
+     "$0.745$",
+     "$0.255$",
+     "$0.448$",
+     "$0.942$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$1 - 0.0576 - 0.198 = 0.745$.",
+    "mistakes": {
+     "$0.255$": "gave P(X <= 1)",
+     "$0.942$": "only subtracted P(X = 0)",
+     "$0.448$": "also subtracted P(X = 2)"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "S1: Arranging the letters of PARALLEL",
+  "subject": "math",
+  "chapter": "S1: Permutations and combinations",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "Find the number of different arrangements of the $8$ letters in the word $\\mathrm{PARALLEL}$:\n\n(a) in total,\n\n(b) in which the three L's are together,\n\n(c) in which the two A's are not next to each other.",
+  "total_marks": 4,
+  "topic_tags": [
+   "s1",
+   "permutations_and_combinations",
+   "math_test_01",
+   "archetype_s1_permutations_and_combinations"
+  ],
+  "steps": [
+   {
+    "id": "mt1-s1-18-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "All arrangements",
+    "prompt": "How many arrangements are there in total?",
+    "options": [
+     "$40320$",
+     "$6720$",
+     "$20160$",
+     "$3360$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\frac{8!}{2!\\,3!} = 3360$.",
+    "mistakes": {
+     "$40320$": "did not divide for repeated letters",
+     "$6720$": "divided by 3! only",
+     "$20160$": "divided by 2! only"
+    }
+   },
+   {
+    "id": "mt1-s1-18-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "L's together",
+    "prompt": "How many arrangements have the three L's together?",
+    "options": [
+     "$720$",
+     "$2160$",
+     "$360$",
+     "$60$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "Treat LLL as one item: $\\frac{6!}{2!} = 360$.",
+    "mistakes": {
+     "$720$": "forgot the two A's are identical",
+     "$2160$": "multiplied by 3! for the L's",
+     "$60$": "divided by 3! as well"
+    }
+   },
+   {
+    "id": "mt1-s1-18-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Method for (c)",
+    "prompt": "Which calculation gives the answer to (c)?",
+    "options": [
+     "$3360 - \\frac{7!}{3!}$",
+     "$3360 - 7!$",
+     "$3360 - \\frac{7!}{2!\\,3!}$",
+     "$3360 - 2 \\times \\frac{7!}{3!}$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "Arrangements with the A's together: treat AA as one item, $\\frac{7!}{3!} = 840$. Subtract from the total.",
+    "mistakes": {
+     "$3360 - \\frac{7!}{2!\\,3!}$": "still divided by 2! after joining the A's",
+     "$3360 - 7!$": "forgot the three L's are identical",
+     "$3360 - 2 \\times \\frac{7!}{3!}$": "counted the joined A's twice"
+    }
+   },
+   {
+    "id": "mt1-s1-18-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "A's apart",
+    "prompt": "How many arrangements have the two A's not next to each other?",
+    "options": [
+     "$2520$",
+     "$840$",
+     "$1680$",
+     "$2940$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "A's together: $\\frac{7!}{3!} = 840$. So $3360 - 840 = 2520$.",
+    "mistakes": {
+     "$840$": "gave the number with the A's together",
+     "$2940$": "divided by 2! for the A's after joining them",
+     "$1680$": "subtracted 2 x 840, counting AA twice"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "S1: Unknown probability, mean and variance",
+  "subject": "math",
+  "chapter": "S1: Discrete random variables",
+  "level": "A1",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "The random variable $X$ takes the values $1, 2, 3, 4$ with $P(X = 1) = 0.1$, $P(X = 2) = p$, $P(X = 3) = 0.3$ and $P(X = 4) = 2p$. Find $p$, $E(X)$ and $\\mathrm{Var}(X)$.",
+  "total_marks": 4,
+  "topic_tags": [
+   "s1",
+   "discrete_random_variables",
+   "math_test_01",
+   "archetype_s1_discrete_random_variables"
+  ],
+  "steps": [
+   {
+    "id": "mt1-s1-19-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "p",
+    "prompt": "What is the value of $p$?",
+    "options": [
+     "$0.2$",
+     "$0.6$",
+     "$0.15$",
+     "$0.3$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$0.4 + 3p = 1 \\Rightarrow p = 0.2$.",
+    "mistakes": {
+     "$0.3$": "used 0.4 + 2p = 1",
+     "$0.6$": "forgot to divide by 3",
+     "$0.15$": "used 0.4 + 4p = 1"
+    }
+   },
+   {
+    "id": "mt1-s1-19-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "E(X)",
+    "prompt": "What is $E(X)$?",
+    "options": [
+     "$2.5$",
+     "$3$",
+     "$4$",
+     "$10$"
+    ],
+    "correctAnswer": 1,
+    "timeLimitSeconds": 15,
+    "explanation": "$0.1 + 0.4 + 0.9 + 1.6 = 3$.",
+    "mistakes": {
+     "$2.5$": "averaged the values 1 to 4",
+     "$10$": "gave E(X^2)",
+     "$4$": "used p = 0.3"
+    }
+   },
+   {
+    "id": "mt1-s1-19-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Method for Var(X)",
+    "prompt": "Which calculation gives $\\mathrm{Var}(X)$?",
+    "options": [
+     "$1(0.1) + 4(0.2) + 9(0.3) + 16(0.4)$",
+     "$1(0.1) + 4(0.2) + 9(0.3) + 16(0.4) - 3$",
+     "$1^2(0.1) + 2^2(0.2) + 3^2(0.3) + 4^2(0.4) + 3^2$",
+     "$1(0.1) + 4(0.2) + 9(0.3) + 16(0.4) - 3^2$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\mathrm{Var}(X) = E(X^2) - [E(X)]^2$.",
+    "mistakes": {
+     "$1(0.1) + 4(0.2) + 9(0.3) + 16(0.4) - 3$": "subtracted E(X) instead of E(X)^2",
+     "$1(0.1) + 4(0.2) + 9(0.3) + 16(0.4)$": "forgot to subtract the mean squared",
+     "$1^2(0.1) + 2^2(0.2) + 3^2(0.3) + 4^2(0.4) + 3^2$": "added the mean squared"
+    }
+   },
+   {
+    "id": "mt1-s1-19-step-4",
+    "type": "mcq",
+    "index": 3,
+    "marks": 1,
+    "title": "Var(X)",
+    "prompt": "What is $\\mathrm{Var}(X)$?",
+    "options": [
+     "$9$",
+     "$10$",
+     "$7$",
+     "$1$"
+    ],
+    "correctAnswer": 3,
+    "timeLimitSeconds": 15,
+    "explanation": "$E(X^2) = 0.1 + 0.8 + 2.7 + 6.4 = 10$, so $\\mathrm{Var}(X) = 10 - 3^2 = 1$.",
+    "mistakes": {
+     "$10$": "gave E(X^2)",
+     "$7$": "subtracted E(X) not E(X)^2",
+     "$9$": "gave E(X)^2"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 300,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ },
+ {
+  "title": "S1: Walking to school and being late",
+  "subject": "math",
+  "chapter": "S1: Probability",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "At a school, $40\\%$ of students walk to school. Of those who walk, $15\\%$ are late on a particular day. Of those who do not walk, $25\\%$ are late on that day. A student is chosen at random. Given that the student is late, find the probability that the student walks to school.",
+  "total_marks": 3,
+  "topic_tags": [
+   "s1",
+   "probability",
+   "math_test_01",
+   "archetype_s1_probability"
+  ],
+  "steps": [
+   {
+    "id": "mt1-s1-20-step-1",
+    "type": "mcq",
+    "index": 0,
+    "marks": 1,
+    "title": "Probability of being late",
+    "prompt": "What is the probability that a randomly chosen student is late?",
+    "options": [
+     "$0.4$",
+     "$0.2$",
+     "$0.21$",
+     "$0.06$"
+    ],
+    "correctAnswer": 2,
+    "timeLimitSeconds": 15,
+    "explanation": "$0.4 \\times 0.15 + 0.6 \\times 0.25 = 0.06 + 0.15 = 0.21$.",
+    "mistakes": {
+     "$0.4$": "added 0.15 and 0.25",
+     "$0.2$": "averaged 0.15 and 0.25",
+     "$0.06$": "used the walkers only"
+    }
+   },
+   {
+    "id": "mt1-s1-20-step-2",
+    "type": "mcq",
+    "index": 1,
+    "marks": 1,
+    "title": "Method",
+    "prompt": "Which calculation gives the required probability?",
+    "options": [
+     "$\\frac{0.4 \\times 0.15}{0.21}$",
+     "$\\frac{0.4 \\times 0.15}{0.4}$",
+     "$\\frac{0.15}{0.21}$",
+     "$\\frac{0.21}{0.4 \\times 0.15}$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$P(\\text{walks} \\mid \\text{late}) = \\frac{P(\\text{walks and late})}{P(\\text{late})}$.",
+    "mistakes": {
+     "$\\frac{0.15}{0.21}$": "used P(late | walks) on top",
+     "$\\frac{0.4 \\times 0.15}{0.4}$": "divided by P(walks) instead of P(late)",
+     "$\\frac{0.21}{0.4 \\times 0.15}$": "fraction upside down"
+    }
+   },
+   {
+    "id": "mt1-s1-20-step-3",
+    "type": "mcq",
+    "index": 2,
+    "marks": 1,
+    "title": "Answer",
+    "prompt": "What is the probability that the student walks to school?",
+    "options": [
+     "$0.286$",
+     "$0.15$",
+     "$0.06$",
+     "$0.714$"
+    ],
+    "correctAnswer": 0,
+    "timeLimitSeconds": 15,
+    "explanation": "$\\frac{0.06}{0.21} = \\frac{2}{7} = 0.286$.",
+    "mistakes": {
+     "$0.714$": "gave P(does not walk | late)",
+     "$0.15$": "gave P(late | walks)",
+     "$0.06$": "gave P(walks and late)"
+    }
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": false,
+  "is_done": false
+ }
+]
