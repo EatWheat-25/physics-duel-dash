@@ -977,11 +977,12 @@ async function broadcastQuestion(
         imageUrl: questionDb.image_url || undefined,
         graph: questionDb.graph || undefined,
         totalMarks: questionDb.total_marks || 0,
+        // Step contents are sent one at a time as each step starts (PHASE_CHANGE).
         steps: steps.map((s: any) => ({
           id: s.id || '',
-          question: s.prompt || s.question || '',
-          prompt: s.prompt || s.question || '',
-          options: Array.isArray(s.options) ? s.options : [],
+          question: '',
+          prompt: '',
+          options: [],
           marks: s.marks || 0
         })),
         topicTags: questionDb.topic_tags || [],
@@ -1523,7 +1524,7 @@ async function selectAndBroadcastQuestion(
       }
     }
 
-    const questionPayload = questionDb
+    const questionPayload = redactQuestionForClient(questionDb)
     let stepsForDeadline: any[] = []
     try {
       stepsForDeadline = Array.isArray(questionDb.steps) ? questionDb.steps : JSON.parse(questionDb.steps ?? '[]')
@@ -1955,6 +1956,25 @@ function sanitizeQuestionForClient(question: any): any {
   }
 }
 
+// Each step's prompt and options reach the client only when that step starts
+// (PHASE_CHANGE.currentStep). Up front, the client and the match_rounds row (which the two
+// players can read) get just each step's id and marks: no prompts, options, answers or
+// explanations, so nobody can read ahead or look up the answers.
+function redactQuestionForClient(question: any): any {
+  if (!question || typeof question !== 'object') return question
+  return {
+    ...question,
+    steps: normalizeSteps(question.steps).map((s: any, i: number) => ({
+      id: s?.id || '',
+      index: typeof s?.index === 'number' ? s.index : i,
+      type: s?.type || 'mcq',
+      marks: s?.marks || 1,
+      prompt: '',
+      options: [],
+    })),
+  }
+}
+
 function coerceCorrectAnswerIndex(step: any): number {
   const raw = step?.correct_answer?.correctIndex ?? step?.correctAnswer ?? step?.correct_answer
   const n = Number(raw)
@@ -2001,6 +2021,18 @@ function isIdleBotMatch(matchRow: { bot_behavior?: string | null } | null | unde
 // then the options appear for the rest (15 s). The database functions use the same 20 s.
 const STEP_SECONDS = 20
 const STEP_READING_SECONDS = 5
+// Clocks differ a little between players and the server: only answers that arrive more than
+// this long before the options open are refused.
+const READING_TIME_TOLERANCE_MS = 2000
+
+/** True when an answer arrives in the step's reading time, before its options are shown. */
+function isInReadingTime(stepEndsAt: string | null | undefined): boolean {
+  if (!stepEndsAt) return false
+  const endsAt = new Date(stepEndsAt).getTime()
+  if (!Number.isFinite(endsAt)) return false
+  const optionsOpenAt = endsAt - (STEP_SECONDS - STEP_READING_SECONDS) * 1000
+  return Date.now() < optionsOpenAt - READING_TIME_TOLERANCE_MS
+}
 
 function randomBotDelayMs(): number {
   const min = Math.max(0, BOT_ANSWER_MIN_DELAY_MS)
@@ -3318,6 +3350,12 @@ async function handleStepAnswer(
       return
     }
 
+    // Options are hidden for the first STEP_READING_SECONDS of a step: refuse answers sent then.
+    if (isInReadingTime(progress.segment_ends_at ? String(progress.segment_ends_at) : null)) {
+      socket.send(JSON.stringify({ type: 'STEP_ANSWER_REJECTED', reason: 'reading_time' }))
+      return
+    }
+
     // Determine correct answer for this segment
     const mainStep = steps[canonicalStepIndex]
     const subSteps = normalizeSubSteps(mainStep)
@@ -3481,6 +3519,12 @@ async function handleStepAnswer(
       type: 'GAME_ERROR',
       message: 'Out of sync - please wait for the next segment'
     } as GameErrorEvent))
+    return
+  }
+
+  // Options are hidden for the first STEP_READING_SECONDS of a step: refuse answers sent then.
+  if (isInReadingTime(state.stepEndsAt)) {
+    socket.send(JSON.stringify({ type: 'STEP_ANSWER_REJECTED', reason: 'reading_time' }))
     return
   }
 

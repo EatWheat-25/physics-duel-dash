@@ -1004,6 +1004,10 @@ export function useGame(match: MatchRow | null) {
                 nextRoundEndsAt: null,
                 nextRoundTimeLeft: null
               }))
+            } else if (message.type === 'STEP_ANSWER_REJECTED') {
+              // Sent during a step's reading time (options not open yet): let the player answer again.
+              console.warn('[useGame] Step answer refused:', message.reason)
+              setState(prev => ({ ...prev, answerSubmitted: false }))
             } else if (message.type === 'GAME_ERROR') {
               console.error('[useGame] GAME_ERROR:', message.message)
               setState(prev => ({
@@ -1394,7 +1398,10 @@ export function useGame(match: MatchRow | null) {
         const nextStepIndex = typeof roundRow.current_step_index === 'number' ? roundRow.current_step_index : 0
         const nextStepEndsAt = roundRow.step_ends_at ?? prev.stepEndsAt
         const inferredTotalSteps = prev.totalSteps || (Array.isArray(prev.question?.steps) ? prev.question.steps.length : 0)
-        const derivedStep = Array.isArray(prev.question?.steps) ? prev.question.steps[nextStepIndex] : null
+        // The up-front question carries no step contents (each step's prompt and options arrive
+        // in PHASE_CHANGE when it starts), so only use a step from it if it has a prompt.
+        const listedStep = Array.isArray(prev.question?.steps) ? prev.question.steps[nextStepIndex] : null
+        const derivedStep = listedStep && String(listedStep.prompt || '').trim() ? listedStep : null
         const stepChanged = prev.phase !== 'steps' || nextStepIndex !== prev.currentStepIndex
 
         // Dedup: if we already have this step index and endsAt, no update needed
@@ -1477,7 +1484,8 @@ export function useGame(match: MatchRow | null) {
     if (!state.question || !Array.isArray(state.question.steps)) return
 
     const step = state.question.steps[state.currentStepIndex]
-    if (!step) return
+    // Steps listed up front have no contents; the real one arrives in PHASE_CHANGE.
+    if (!step || !String(step.prompt || '').trim()) return
 
     setState(prev => {
       // Backfill only: if match_rounds update arrived before question payload, currentStep may be null.
