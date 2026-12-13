@@ -25,6 +25,11 @@
  *   --model=<id>       Claude model (default claude-haiku-5-5)
  *   --seed=<n>         Random seed (default 1)
  *   --review-only      Skip the API; rebuild samples and the review page
+ *   --a1=<n>           Templates per AS topic (overrides --count; spread over every topic)
+ *   --a2=<n>           Templates per A2 topic
+ *   --mix=<e,m,h>      Share of easy, medium, hard (default 30,40,30)
+ *   --workers=<n>      Templates written at the same time (default 5)
+ *   --no-review        Skip drawing the review page (templates.json is still written)
  *
  * Output (inside the git-ignored papers folder):
  *   papers/_templates/<id>/template.json   the template plus its test results
@@ -132,7 +137,7 @@ Formula language (nothing else is available):
 
 Format. This is how the game works, so follow it exactly:
 - The player first sees only the main question (the stem), with a timer of several minutes, and works the whole problem out on paper. So the stem reads like one exam question: the situation, the data, and ONE thing to find. At most 50 words. It is not split into parts and does not mention steps.
-- The steps then check the player's working, in the order of a mark scheme for that question. Each step asks for one intermediate result a student must find on the way, and the last step asks for the final answer the stem asked for. Two to four steps. Example: the stem asks for the acceleration of a trolley; step 1 asks for its displacement, step 2 for its final velocity, step 3 for the acceleration.
+- The steps then check the player's working, in the order of a mark scheme for that question. Each step asks for one intermediate result a student must find on the way, and the last step asks for the final answer the stem asked for. Two to four steps (up to five for a hard question). Example: the stem asks for the acceleration of a trolley; step 1 asks for its displacement, step 2 for its final velocity, step 3 for the acceleration.
 - Only include intermediate results that every correct method passes through, so a student who solved it a different valid way is not penalised. Do not invent a detour to add a step: if the usual solution has two stages, write two steps, and choose a main question whose solution naturally has two to four stages.
 - A wrong option must be a value a student could believe: never negative for a quantity that cannot be negative, and never an absurd size.
 - Step prompts are short, about ten words, such as "What is the tension in the cable?". They do not restate the data and never reveal an earlier result, because the player has already worked everything out.
@@ -147,6 +152,11 @@ Format. This is how the game works, so follow it exactly:
 - Steps may only need the allowed topics you are given.
 
 Figure: set "needs_figure" to true when the setup, circuit, forces or graph would be clearer with a drawing, and say in "figure_description" what it should show. Leave "figure_script" empty; the drawing code is written in a separate step.
+
+Difficulty. You are told which difficulty to write. Keep to it:
+- easy: one or two standard relationships used directly, data in convenient units or with one simple conversion. Two steps. Main timer about 150 to 180 seconds.
+- medium: two or three stages; the student has to pick the right relationships and rearrange, or make one conversion. Two or three steps. Main timer 210 to 300 seconds.
+- hard: three or four stages, combining two ideas from the allowed topics, or with a less obvious route (a result fed into a second relationship, components, a ratio, a combined circuit). Three to five steps. Main timer 300 to 420 seconds. Hard means more thinking, not awkward arithmetic or obscure content.
 
 Check your formulas by working one version through by hand before you finish.`;
 
@@ -318,6 +328,7 @@ async function makeOne(
   id: string,
   outRoot: string,
   avoid: string[],
+  difficulty: 'easy' | 'medium' | 'hard' = 'medium',
 ): Promise<Saved | null> {
   const allowed = focus.topics;
   const res = await client.beta.messages.parse({
@@ -327,7 +338,7 @@ async function makeOne(
     messages: [
       {
         role: 'user',
-        content: `Allowed topics and the syllabus content each covers:\n${allowed.map((t) => `- ${t}${guide[t] ? `: ${guide[t]}` : ''}`).join('\n')}\n\nWrite one original template testing the same calculation skill, at the same level, as part ${focus.label || '(the only part)'} of the reference question below. That part is worth ${focus.marks} marks, and its marking points show the kind of working route your steps should check.\n\n--- Reference question ---\n${refText(seedQ)}\n\n--- Focus part ${focus.label} ---\n${focus.text}\nmarking: ${focus.mark_points.join(' | ') || focus.final_answer}${
+        content: `Difficulty to write: ${difficulty.toUpperCase()}.\n\nAllowed topics and the syllabus content each covers:\n${allowed.map((t) => `- ${t}${guide[t] ? `: ${guide[t]}` : ''}`).join('\n')}\n\nWrite one original ${difficulty} template testing the same calculation skill as part ${focus.label || '(the only part)'} of the reference question below. That part is worth ${focus.marks} marks, and its marking points show the kind of working route your steps should check.\n\n--- Reference question ---\n${refText(seedQ)}\n\n--- Focus part ${focus.label} ---\n${focus.text}\nmarking: ${focus.mark_points.join(' | ') || focus.final_answer}${
           avoid.length ? `\n\nTemplates already written for this topic. Choose a clearly different situation from all of them:\n${avoid.map((t) => `- ${t}`).join('\n')}` : ''
         }`,
       },
@@ -339,18 +350,26 @@ async function makeOne(
   if (!res.parsed_output) return null;
   const template = res.parsed_output as QuestionTemplate;
   template.figure_script = '';
+  template.difficulty = difficulty;
   const wantsFigure =
     template.needs_figure || seedQ.figures.some((f) => f.type !== 'table' && (focus.text.includes(f.label) || seedQ.context.includes(f.label)));
   template.needs_figure = false; // set again by addFigure once drawing code exists and runs
 
   const formatProblems: string[] = [];
-  if (template.steps.length < 2 || template.steps.length > 4) formatProblems.push(`has ${template.steps.length} steps (expected 2 to 4)`);
+  const maxSteps = difficulty === 'hard' ? 5 : 4;
+  if (template.steps.length < 2 || template.steps.length > maxSteps) formatProblems.push(`has ${template.steps.length} steps (expected 2 to ${maxSteps})`);
   template.steps.forEach((s, i) => {
     if (s.distractors.length !== 3) formatProblems.push(`step ${i + 1} has ${s.distractors.length} wrong options (expected 3)`);
   });
   for (const v of template.variables) {
     if (!(v.step > 0) || v.max < v.min) formatProblems.push(`variable ${v.name} has an invalid range`);
   }
+  // LaTeX outside $...$ shows as raw code in the game.
+  const strayLatex = (text: string) => /\\[a-zA-Z,;!]/.test(text.replace(/\$[^$]*\$/g, ''));
+  if (strayLatex(template.stem)) formatProblems.push('the stem has LaTeX outside $ signs');
+  template.steps.forEach((st, i) => {
+    if (strayLatex(st.prompt)) formatProblems.push(`step ${i + 1} prompt has LaTeX outside $ signs`);
+  });
 
   const health = formatProblems.length ? { ok: 0, tries: 0, error: 'not tested: format problems' } : healthCheck(template);
   const combinations = template.variables.reduce((n, v) => n * (v.step > 0 ? Math.floor((v.max - v.min) / v.step + 1e-9) + 1 : 1), 1);
@@ -417,13 +436,17 @@ async function makeOne(
   return saved;
 }
 
-async function buildReview(outRoot: string, versions: number): Promise<{ total: number; usable: number }> {
+async function buildReview(outRoot: string, versions: number, skipPage = false): Promise<{ total: number; usable: number }> {
   const all: Saved[] = [];
   for (const entry of (await readdir(outRoot, { withFileTypes: true })).filter((e) => e.isDirectory()).sort((a, b) => a.name.localeCompare(b.name))) {
     const f = join(outRoot, entry.name, 'template.json');
     if (await exists(f)) all.push(JSON.parse(await readFile(f, 'utf8')) as Saved);
   }
 
+  if (skipPage) {
+    await writeFile(join(outRoot, 'templates.json'), JSON.stringify(all, null, 2));
+    return { total: all.length, usable: all.filter((s) => s.usable).length };
+  }
   const cards: string[] = [];
   for (const s of all) {
     const t = s.template;
@@ -524,7 +547,36 @@ async function main(): Promise<void> {
   const outRoot = resolve(process.cwd(), 'papers', '_templates');
   await mkdir(outRoot, { recursive: true });
 
-  if (!flags.has('review-only')) {
+  if (flags.has('refigure')) {
+    // Redraw the figure of every template that passed its answer checks but failed the figure check.
+    const todo: Saved[] = [];
+    for (const entry of (await readdir(outRoot, { withFileTypes: true })).filter((e) => e.isDirectory())) {
+      const f = join(outRoot, entry.name, 'template.json');
+      if (!(await exists(f))) continue;
+      const s = JSON.parse(await readFile(f, 'utf8')) as Saved;
+      if (s.usable && s.figure?.attempted && !s.figure.ok) todo.push(s);
+    }
+    console.log(`\nRedrawing ${todo.length} figure(s) with ${model}.\n`);
+    const client = new Anthropic({ maxRetries: 6 });
+    let cursor = 0;
+    let fixed = 0;
+    const worker = async () => {
+      for (let s = todo[cursor++]; s; s = todo[cursor++]) {
+        try {
+          s.template.figure_script = '';
+          s.template.needs_figure = false;
+          s.figure = await addFigure(client, model, s.template, join(outRoot, s.id));
+          if (s.figure.ok) fixed++;
+          await writeFile(join(outRoot, s.id, 'template.json'), JSON.stringify(s, null, 2));
+          console.log(`  ${s.id}  ${s.figure.ok ? 'fixed' : `still failing: ${(s.figure.error || s.figure.problems[0] || '').slice(0, 120)}`}`);
+        } catch (err) {
+          console.warn(`  ! ${s.id}: ${(err as Error).message.slice(0, 200)}`);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Number(flags.get('workers') ?? '5') }, worker));
+    console.log(`\nFixed ${fixed} of ${todo.length}. Tokens used: ${usage.input} in, ${usage.output} out.`);
+  } else if (!flags.has('review-only')) {
     // References: single-topic calculation parts worth 2+ marks. Their marking points are the
     // working route, which is what the game's steps check.
     const pairs = (JSON.parse(await readFile(resolve('papers/_extracted/all.json'), 'utf8')) as RefQuestion[])
@@ -545,14 +597,63 @@ async function main(): Promise<void> {
       console.error('No reference questions found for that subject or topic.');
       process.exit(1);
     }
-    // Spread the templates evenly across the topic list.
-    const stride = Math.max(1, Math.floor(topics.length / target));
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-    const existing = (await readdir(outRoot, { withFileTypes: true })).filter((e) => e.isDirectory()).length;
-    const jobs = Array.from({ length: target }, (_, i) => {
-      const list = byTopic.get(topics[(i * stride) % topics.length])!;
-      const pair = list[Math.floor(rand() * list.length)];
-      return { id: `tpl_${subject}_${stamp}_${String(existing + i + 1).padStart(3, '0')}`, seedQ: pair.q, focus: pair.p };
+    // Continue from the highest number used so far. Counting folders is not enough: a job that
+    // failed leaves a gap, and the next run would then reuse (and overwrite) existing ids.
+    const existing = (await readdir(outRoot, { withFileTypes: true }))
+      .filter((e) => e.isDirectory())
+      .reduce((max, e) => Math.max(max, Number(/_(\d+)$/.exec(e.name)?.[1] ?? 0)), 0);
+    type Diff = 'easy' | 'medium' | 'hard';
+    const mix = (flags.get('mix') ?? '30,40,30').split(',').map(Number);
+    const diffFor = (i: number, n: number): Diff => {
+      // Deterministic spread so every topic gets its share of each difficulty.
+      const total = mix[0] + mix[1] + mix[2];
+      const x = ((i + 0.5) / n) * total;
+      return x < mix[0] ? 'easy' : x < mix[0] + mix[1] ? 'medium' : 'hard';
+    };
+    // Past-paper parts already used as references, so new templates draw on fresh material.
+    const usedRefs = new Set<string>();
+    for (const entry of (await readdir(outRoot, { withFileTypes: true })).filter((e) => e.isDirectory())) {
+      const f = join(outRoot, entry.name, 'template.json');
+      if (await exists(f)) for (const r of (JSON.parse(await readFile(f, 'utf8')) as Saved).references) usedRefs.add(r);
+    }
+    const refKey = (pair: { q: RefQuestion; p: RefPart }) => `${pair.q.id} ${pair.p.label}`.trim();
+    const pick = (topic: string, diff: Diff) => {
+      const list = byTopic.get(topic)!;
+      const fits = (m: number) => (diff === 'easy' ? m <= 2 : diff === 'medium' ? m >= 2 && m <= 3 : m >= 3);
+      const pools = [
+        list.filter((x) => !usedRefs.has(refKey(x)) && fits(x.p.marks)),
+        list.filter((x) => !usedRefs.has(refKey(x))),
+        list.filter((x) => fits(x.p.marks)),
+        list,
+      ];
+      const pool = pools.find((pl) => pl.length > 0)!;
+      const pair = pool[Math.floor(rand() * pool.length)];
+      usedRefs.add(refKey(pair));
+      return pair;
+    };
+    const asCount = AS_TOPIC_COUNT[subject] ?? order.length;
+    const perA1 = flags.get('a1');
+    const perA2 = flags.get('a2');
+    const plan: { topic: string; diff: Diff }[] = [];
+    if (perA1 || perA2) {
+      for (const topic of topics) {
+        const n = Number((order.indexOf(topic) < asCount ? perA1 : perA2) ?? 0);
+        for (let i = 0; i < n; i++) plan.push({ topic, diff: diffFor(i, n) });
+      }
+    } else {
+      // Spread the templates evenly across the topic list.
+      const stride = Math.max(1, Math.floor(topics.length / target));
+      for (let i = 0; i < target; i++) plan.push({ topic: topics[(i * stride) % topics.length], diff: diffFor(i, target) });
+    }
+    // Interleave topics so a stopped run still covers every topic.
+    const byT = new Map<string, typeof plan>();
+    for (const j of plan) byT.set(j.topic, [...(byT.get(j.topic) ?? []), j]);
+    const interleaved: typeof plan = [];
+    for (let round = 0; interleaved.length < plan.length; round++) for (const list of byT.values()) if (list[round]) interleaved.push(list[round]);
+    const jobs = interleaved.map((j, i) => {
+      const pair = pick(j.topic, j.diff);
+      return { id: `tpl_${subject}_${stamp}_${String(existing + i + 1).padStart(3, '0')}`, seedQ: pair.q, focus: pair.p, diff: j.diff };
     });
 
     console.log(`\nWriting ${jobs.length} ${subject} template(s) with ${model}.\n`);
@@ -569,7 +670,7 @@ async function main(): Promise<void> {
     const worker = async () => {
       for (let job = jobs[cursor++]; job; job = jobs[cursor++]) {
         try {
-          const s = await makeOne(client, model, subject, order, guide, job.seedQ, job.focus, job.id, outRoot, [...(used.get(job.focus.topics[0]) ?? [])]);
+          const s = await makeOne(client, model, subject, order, guide, job.seedQ, job.focus, job.id, outRoot, [...(used.get(job.focus.topics[0]) ?? [])], job.diff);
           if (s) used.set(job.focus.topics[0], [...(used.get(job.focus.topics[0]) ?? []), s.template.title]);
           if (!s) {
             console.warn(`  ! ${job.id}: nothing usable came back`);
@@ -580,18 +681,18 @@ async function main(): Promise<void> {
             : s.health.error
               ? `FORMULA ERROR: ${s.health.error}`
               : s.format_problems[0] ?? s.verify.disagreements[0] ?? s.verify.blocking_problems[0] ?? `only ${s.health.ok}/${s.health.tries} versions valid`;
-          console.log(`  ${job.id}  ${s.template.title} [${s.topics.join(' + ')}]  ${why.slice(0, 150)}`);
+          console.log(`  ${job.id}  ${job.diff}  ${s.template.title} [${s.topics.join(' + ')}]  ${why.slice(0, 150)}`);
         } catch (err) {
           if (err instanceof Anthropic.APIError) console.warn(`  ! ${job.id}: API error ${err.status}: ${err.message}`);
           else console.warn(`  ! ${job.id}: ${(err as Error).message}`);
         }
       }
     };
-    await Promise.all(Array.from({ length: 5 }, worker));
+    await Promise.all(Array.from({ length: Number(flags.get('workers') ?? '5') }, worker));
     console.log(`\nTokens used: ${usage.input} in, ${usage.output} out.`);
   }
 
-  const totals = await buildReview(outRoot, versions);
+  const totals = await buildReview(outRoot, versions, flags.has('no-review'));
   console.log(`\nReview page (${totals.total} templates, ${totals.usable} passed every check): ${join(outRoot, 'review.html')}`);
 }
 

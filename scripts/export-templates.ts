@@ -19,6 +19,7 @@
  *   --level=<A1|A2>  Only this level (default both)
  *   --out=<folder>   Output batch folder (default question-drafts/templates-batch-01)
  *   --seed=<n>       Base seed (default 1); the same seed gives the same batch
+ *   --from=<id>      Only templates whose id sorts at or after this (e.g. tpl_9702_20261213)
  *
  * Output:
  *   <out>/questions.json                         the batch, ready for insert-question-batch.ts
@@ -41,6 +42,7 @@ const VERSIONS = Number(arg('versions') ?? 5);
 const LEVEL = arg('level');
 const OUT = arg('out') ?? 'question-drafts/templates-batch-01';
 const BASE_SEED = Number(arg('seed') ?? 1);
+const FROM = arg('from'); // only templates whose id sorts at or after this, e.g. tpl_9702_20261213
 const FIG_PUBLIC_DIR = 'public/question-diagrams/tpl';
 const WORK_DIR = 'papers/_export';
 
@@ -113,9 +115,10 @@ async function main() {
   const chosen = all.filter((s) =>
     s.usable &&
     (!LEVEL || s.level === LEVEL) &&
+    (!FROM || s.id >= FROM) &&
     (!s.template.needs_figure || (s.figure?.ok && s.template.figure_script.trim())),
   );
-  const skipped = all.filter((s) => (!LEVEL || s.level === LEVEL) && !chosen.includes(s));
+  const skipped = all.filter((s) => (!LEVEL || s.level === LEVEL) && (!FROM || s.id >= FROM) && !chosen.includes(s));
   console.log(`${chosen.length} templates to export (${skipped.length} skipped: failed checks or figure), ${VERSIONS} versions each`);
 
   await mkdir(OUT, { recursive: true });
