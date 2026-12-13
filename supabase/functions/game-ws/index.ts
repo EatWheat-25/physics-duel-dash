@@ -1334,15 +1334,13 @@ async function selectAndBroadcastQuestion(
 
       // Tiered fetching with early filtering
       const fetchTier = async (filters: { subject?: boolean; level?: boolean; difficulty?: string | null }) => {
+        // Light rows only (no steps), so the whole eligible pool can be considered rather than
+        // just the newest 200. The full row is loaded once a question has been picked.
         let q = supabase
           .from('questions_v2')
-          .select('*')
+          .select('id, title, topic_tags')
           .eq('is_enabled', true)
-          // Prefer newest questions so recently added/edited questions actually show up in-game.
-          // Important: nullsFirst=false ensures rows missing updated_at don't float to the top.
-          .order('updated_at', { ascending: false, nullsFirst: false })
-          .order('created_at', { ascending: false, nullsFirst: false })
-          .limit(200)
+          .limit(5000)
         
         if (filters.subject && subject) q = q.eq('subject', subject)
         if (filters.level && level) q = q.eq('level', level)
@@ -1355,14 +1353,7 @@ async function selectAndBroadcastQuestion(
           return []
         }
         
-        return (data ?? []).filter((q: any) => {
-          try {
-            const steps = Array.isArray(q.steps) ? q.steps : JSON.parse(q.steps ?? '[]')
-            return Array.isArray(steps) && steps.length > 0
-          } catch {
-            return false
-          }
-        })
+        return data ?? []
       }
 
       // Filter for valid questions (True/False or MCQ)
@@ -1386,11 +1377,11 @@ async function selectAndBroadcastQuestion(
       const poolsByDifficulty: Array<{ difficulty: string; pool: any[]; unusedPool: any[] }> = []
 
       for (const difficulty of difficultyFallbackOrder) {
-        const tier1 = (await fetchTier({ subject: true, level: true, difficulty })).filter(isValidQuestion)
-        const tier2 = tier1.length === 0 ? (await fetchTier({ subject: true, level: false, difficulty })).filter(isValidQuestion) : []
-        const tier3 = tier1.length === 0 && tier2.length === 0 ? (await fetchTier({ subject: false, level: true, difficulty })).filter(isValidQuestion) : []
+        const tier1 = (await fetchTier({ subject: true, level: true, difficulty }))
+        const tier2 = tier1.length === 0 ? (await fetchTier({ subject: true, level: false, difficulty })) : []
+        const tier3 = tier1.length === 0 && tier2.length === 0 ? (await fetchTier({ subject: false, level: true, difficulty })) : []
         const tier4 = tier1.length === 0 && tier2.length === 0 && tier3.length === 0
-          ? (await fetchTier({ subject: false, level: false, difficulty })).filter(isValidQuestion)
+          ? (await fetchTier({ subject: false, level: false, difficulty }))
           : []
 
         const pool = tier1.length > 0 ? tier1 : tier2.length > 0 ? tier2 : tier3.length > 0 ? tier3 : tier4
@@ -1472,7 +1463,21 @@ async function selectAndBroadcastQuestion(
       }
 
       // Randomize across the full eligible pool so matches do not feel like they are walking a fixed sequence.
-      const selectedQuestion: any = varietyPool[Math.floor(Math.random() * varietyPool.length)]
+      // Load the full row for a random pick; skip any row that turns out to be invalid.
+      let selectedQuestion: any = null
+      const candidates = [...varietyPool]
+      for (let attempt = 0; attempt < 10 && candidates.length > 0 && !selectedQuestion; attempt++) {
+        const pick = candidates.splice(Math.floor(Math.random() * candidates.length), 1)[0]
+        const { data: full, error: fullError } = await (supabase
+          .from('questions_v2')
+          .select('*')
+          .eq('id', pick.id)
+          .maybeSingle() as any)
+        if (fullError) console.warn(`[${matchId}] ⚠️ Could not load question ${pick.id}:`, fullError)
+        else if (full && isValidQuestion(full)) selectedQuestion = full
+        else console.warn(`[${matchId}] ⚠️ Skipping invalid question ${pick.id}`)
+      }
+      if (!selectedQuestion) throw new Error('No valid questions available')
       console.log(`[${matchId}] 🎯 Selected question: ${selectedQuestion.id} - "${selectedQuestion.title}"`)
 
       // Atomic claim: UPDATE only if question_id IS NULL

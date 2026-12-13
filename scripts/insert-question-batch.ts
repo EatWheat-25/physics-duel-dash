@@ -3,7 +3,7 @@
 //   npx tsx scripts/insert-question-batch.ts question-drafts/physics-batch-04 --dry-run
 //   npx tsx scripts/insert-question-batch.ts question-drafts/physics-batch-04
 //
-// - Every step gets timeLimitSeconds = 15 (the server already runs steps on a fixed 15s timer).
+// - Every step gets timeLimitSeconds = 20 (the server runs steps on a fixed 20s timer: 5s reading, 15s answering).
 // - main_question_timer_seconds is capped at MAX_MAIN_SECONDS.
 // - Rows are inserted enabled (is_enabled = true) so they can be picked for matches.
 // - A question whose title already exists in questions_v2 is skipped, so re-running is safe.
@@ -11,8 +11,8 @@ import { createClient } from '@supabase/supabase-js';
 import fs from 'fs';
 import path from 'path';
 
-const STEP_SECONDS = 15;
-const MAX_MAIN_SECONDS = 180;
+const STEP_SECONDS = 20;
+const MAX_MAIN_SECONDS = 360; // hard questions need up to 6 minutes; the server clamps to 600
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
