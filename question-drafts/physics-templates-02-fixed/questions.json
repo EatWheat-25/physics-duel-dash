@@ -1,0 +1,1255 @@
+[
+ {
+  "title": "Electricity: Torch bulb battery charge (#1)",
+  "subject": "physics",
+  "chapter": "Chapter 9: Electricity",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A torch bulb of resistance $50\\,\\Omega$ is connected across a cell of e.m.f. $11\\,\\mathrm{V}$ with negligible internal resistance. The bulb is switched on for 9 minutes. Determine the charge passing through the cell during this time.",
+  "total_marks": 2,
+  "topic_tags": [
+   "electricity",
+   "current_and_charge",
+   "resistance",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_113"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_113-v1-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Current in the bulb",
+    "prompt": "What is the current in the bulb?",
+    "options": [
+     "$0.22\\,\\mathrm{A}$",
+     "$0.18\\,\\mathrm{A}$",
+     "$2.4\\,\\mathrm{A}$",
+     "$4.5\\,\\mathrm{A}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "Ohm's law gives $I = V/R = 0.22\\,\\mathrm{A}$, since the cell has negligible internal resistance and the full e.m.f. is across the bulb."
+   },
+   {
+    "id": "tpl_9702_20261213_113-v1-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Charge passed",
+    "prompt": "What charge passes through the cell in this time?",
+    "options": [
+     "$1310\\,\\mathrm{C}$",
+     "$119\\,\\mathrm{C}$",
+     "$1.98\\,\\mathrm{C}$",
+     "$2.97 \\times 10^{5}\\,\\mathrm{C}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "Charge $Q = It = 0.22 \\times 9 \\times 60 = 119\\,\\mathrm{C}$, with the time converted from minutes to seconds."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_113-v1.svg",
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Electricity: Torch bulb battery charge (#2)",
+  "subject": "physics",
+  "chapter": "Chapter 9: Electricity",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A torch bulb of resistance $45\\,\\Omega$ is connected across a cell of e.m.f. $9.0\\,\\mathrm{V}$ with negligible internal resistance. The bulb is switched on for 3 minutes. Determine the charge passing through the cell during this time.",
+  "total_marks": 2,
+  "topic_tags": [
+   "electricity",
+   "current_and_charge",
+   "resistance",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_113"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_113-v2-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Current in the bulb",
+    "prompt": "What is the current in the bulb?",
+    "options": [
+     "$0.17\\,\\mathrm{A}$",
+     "$1.8\\,\\mathrm{A}$",
+     "$0.20\\,\\mathrm{A}$",
+     "$5.0\\,\\mathrm{A}$"
+    ],
+    "correctAnswer": 2,
+    "marks": 1,
+    "explanation": "Ohm's law gives $I = V/R = 0.20\\,\\mathrm{A}$, since the cell has negligible internal resistance and the full e.m.f. is across the bulb."
+   },
+   {
+    "id": "tpl_9702_20261213_113-v2-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Charge passed",
+    "prompt": "What charge passes through the cell in this time?",
+    "options": [
+     "$7.29 \\times 10^{4}\\,\\mathrm{C}$",
+     "$0.600\\,\\mathrm{C}$",
+     "$324\\,\\mathrm{C}$",
+     "$36.0\\,\\mathrm{C}$"
+    ],
+    "correctAnswer": 3,
+    "marks": 1,
+    "explanation": "Charge $Q = It = 0.20 \\times 3 \\times 60 = 36.0\\,\\mathrm{C}$, with the time converted from minutes to seconds."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_113-v2.svg",
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Electricity: Torch bulb battery charge (#3)",
+  "subject": "physics",
+  "chapter": "Chapter 9: Electricity",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A torch bulb of resistance $130\\,\\Omega$ is connected across a cell of e.m.f. $11\\,\\mathrm{V}$ with negligible internal resistance. The bulb is switched on for 12 minutes. Determine the charge passing through the cell during this time.",
+  "total_marks": 2,
+  "topic_tags": [
+   "electricity",
+   "current_and_charge",
+   "resistance",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_113"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_113-v3-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Current in the bulb",
+    "prompt": "What is the current in the bulb?",
+    "options": [
+     "$0.085\\,\\mathrm{A}$",
+     "$12\\,\\mathrm{A}$",
+     "$0.93\\,\\mathrm{A}$",
+     "$0.078\\,\\mathrm{A}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "Ohm's law gives $I = V/R = 0.085\\,\\mathrm{A}$, since the cell has negligible internal resistance and the full e.m.f. is across the bulb."
+   },
+   {
+    "id": "tpl_9702_20261213_113-v3-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Charge passed",
+    "prompt": "What charge passes through the cell in this time?",
+    "options": [
+     "$1.03 \\times 10^{6}\\,\\mathrm{C}$",
+     "$60.9\\,\\mathrm{C}$",
+     "$1.02\\,\\mathrm{C}$",
+     "$670\\,\\mathrm{C}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "Charge $Q = It = 0.085 \\times 12 \\times 60 = 60.9\\,\\mathrm{C}$, with the time converted from minutes to seconds."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_113-v3.svg",
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Electricity: Torch bulb battery charge (#4)",
+  "subject": "physics",
+  "chapter": "Chapter 9: Electricity",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A torch bulb of resistance $35\\,\\Omega$ is connected across a cell of e.m.f. $7.5\\,\\mathrm{V}$ with negligible internal resistance. The bulb is switched on for 2 minutes. Determine the charge passing through the cell during this time.",
+  "total_marks": 2,
+  "topic_tags": [
+   "electricity",
+   "current_and_charge",
+   "resistance",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_113"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_113-v4-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Current in the bulb",
+    "prompt": "What is the current in the bulb?",
+    "options": [
+     "$0.18\\,\\mathrm{A}$",
+     "$4.7\\,\\mathrm{A}$",
+     "$1.6\\,\\mathrm{A}$",
+     "$0.21\\,\\mathrm{A}$"
+    ],
+    "correctAnswer": 3,
+    "marks": 1,
+    "explanation": "Ohm's law gives $I = V/R = 0.21\\,\\mathrm{A}$, since the cell has negligible internal resistance and the full e.m.f. is across the bulb."
+   },
+   {
+    "id": "tpl_9702_20261213_113-v4-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Charge passed",
+    "prompt": "What charge passes through the cell in this time?",
+    "options": [
+     "$193\\,\\mathrm{C}$",
+     "$0.429\\,\\mathrm{C}$",
+     "$25.7\\,\\mathrm{C}$",
+     "$3.15 \\times 10^{4}\\,\\mathrm{C}$"
+    ],
+    "correctAnswer": 2,
+    "marks": 1,
+    "explanation": "Charge $Q = It = 0.21 \\times 2 \\times 60 = 25.7\\,\\mathrm{C}$, with the time converted from minutes to seconds."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_113-v4.svg",
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Electricity: Torch bulb battery charge (#5)",
+  "subject": "physics",
+  "chapter": "Chapter 9: Electricity",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A torch bulb of resistance $75\\,\\Omega$ is connected across a cell of e.m.f. $9.0\\,\\mathrm{V}$ with negligible internal resistance. The bulb is switched on for 8 minutes. Determine the charge passing through the cell during this time.",
+  "total_marks": 2,
+  "topic_tags": [
+   "electricity",
+   "current_and_charge",
+   "resistance",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_113"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_113-v5-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Current in the bulb",
+    "prompt": "What is the current in the bulb?",
+    "options": [
+     "$8.3\\,\\mathrm{A}$",
+     "$1.1\\,\\mathrm{A}$",
+     "$0.12\\,\\mathrm{A}$",
+     "$0.11\\,\\mathrm{A}$"
+    ],
+    "correctAnswer": 2,
+    "marks": 1,
+    "explanation": "Ohm's law gives $I = V/R = 0.12\\,\\mathrm{A}$, since the cell has negligible internal resistance and the full e.m.f. is across the bulb."
+   },
+   {
+    "id": "tpl_9702_20261213_113-v5-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Charge passed",
+    "prompt": "What charge passes through the cell in this time?",
+    "options": [
+     "$3.24 \\times 10^{5}\\,\\mathrm{C}$",
+     "$0.960\\,\\mathrm{C}$",
+     "$57.6\\,\\mathrm{C}$",
+     "$518\\,\\mathrm{C}$"
+    ],
+    "correctAnswer": 2,
+    "marks": 1,
+    "explanation": "Charge $Q = It = 0.12 \\times 8 \\times 60 = 57.6\\,\\mathrm{C}$, with the time converted from minutes to seconds."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_113-v5.svg",
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Electricity: Torch bulb battery charge (#6)",
+  "subject": "physics",
+  "chapter": "Chapter 9: Electricity",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A torch bulb of resistance $30\\,\\Omega$ is connected across a cell of e.m.f. $9.5\\,\\mathrm{V}$ with negligible internal resistance. The bulb is switched on for 5 minutes. Determine the charge passing through the cell during this time.",
+  "total_marks": 2,
+  "topic_tags": [
+   "electricity",
+   "current_and_charge",
+   "resistance",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_113"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_113-v6-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Current in the bulb",
+    "prompt": "What is the current in the bulb?",
+    "options": [
+     "$0.24\\,\\mathrm{A}$",
+     "$3.0\\,\\mathrm{A}$",
+     "$3.2\\,\\mathrm{A}$",
+     "$0.32\\,\\mathrm{A}$"
+    ],
+    "correctAnswer": 3,
+    "marks": 1,
+    "explanation": "Ohm's law gives $I = V/R = 0.32\\,\\mathrm{A}$, since the cell has negligible internal resistance and the full e.m.f. is across the bulb."
+   },
+   {
+    "id": "tpl_9702_20261213_113-v6-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Charge passed",
+    "prompt": "What charge passes through the cell in this time?",
+    "options": [
+     "$1.58\\,\\mathrm{C}$",
+     "$903\\,\\mathrm{C}$",
+     "$8.55 \\times 10^{4}\\,\\mathrm{C}$",
+     "$95.0\\,\\mathrm{C}$"
+    ],
+    "correctAnswer": 3,
+    "marks": 1,
+    "explanation": "Charge $Q = It = 0.32 \\times 5 \\times 60 = 95.0\\,\\mathrm{C}$, with the time converted from minutes to seconds."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_113-v6.svg",
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Electricity: Torch bulb battery charge (#7)",
+  "subject": "physics",
+  "chapter": "Chapter 9: Electricity",
+  "level": "A1",
+  "difficulty": "medium",
+  "rank_tier": null,
+  "stem": "A torch bulb of resistance $70\\,\\Omega$ is connected across a cell of e.m.f. $3.0\\,\\mathrm{V}$ with negligible internal resistance. The bulb is switched on for 10 minutes. Determine the charge passing through the cell during this time.",
+  "total_marks": 2,
+  "topic_tags": [
+   "electricity",
+   "current_and_charge",
+   "resistance",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_113"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_113-v7-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Current in the bulb",
+    "prompt": "What is the current in the bulb?",
+    "options": [
+     "$0.043\\,\\mathrm{A}$",
+     "$23\\,\\mathrm{A}$",
+     "$0.041\\,\\mathrm{A}$",
+     "$0.13\\,\\mathrm{A}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "Ohm's law gives $I = V/R = 0.043\\,\\mathrm{A}$, since the cell has negligible internal resistance and the full e.m.f. is across the bulb."
+   },
+   {
+    "id": "tpl_9702_20261213_113-v7-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 120,
+    "title": "Charge passed",
+    "prompt": "What charge passes through the cell in this time?",
+    "options": [
+     "$0.429\\,\\mathrm{C}$",
+     "$1.26 \\times 10^{5}\\,\\mathrm{C}$",
+     "$25.7\\,\\mathrm{C}$",
+     "$77.1\\,\\mathrm{C}$"
+    ],
+    "correctAnswer": 2,
+    "marks": 1,
+    "explanation": "Charge $Q = It = 0.043 \\times 10 \\times 60 = 25.7\\,\\mathrm{C}$, with the time converted from minutes to seconds."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_113-v7.svg",
+  "main_question_timer_seconds": 240,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Motion in a circle: Sample tube in a laboratory centrifuge (#1)",
+  "subject": "physics",
+  "chapter": "Chapter 12: Motion in a circle",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A laboratory centrifuge rotor spins in a horizontal plane at 5500 revolutions per minute. A sample tube of mass $3.50 \\times 10^{-3}\\,\\mathrm{kg}$ is held at a radius of 0.0950 m from the axis of rotation. Calculate the resultant force on the sample tube.",
+  "total_marks": 2,
+  "topic_tags": [
+   "motion_in_a_circle",
+   "radians",
+   "angular_speed",
+   "centripetal_force",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_157"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_157-v1-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Angular speed",
+    "prompt": "What is the angular speed of the rotor?",
+    "options": [
+     "$91.7\\,\\mathrm{rad\\,s^{-1}}$",
+     "$3.46 \\times 10^{4}\\,\\mathrm{rad\\,s^{-1}}$",
+     "$288\\,\\mathrm{rad\\,s^{-1}}$",
+     "$576\\,\\mathrm{rad\\,s^{-1}}$"
+    ],
+    "correctAnswer": 3,
+    "marks": 1,
+    "explanation": "Each revolution is $2\\pi$ rad and there are $60$ s in a minute, so $\\omega = \\frac{2\\pi \\times 5500}{60}$."
+   },
+   {
+    "id": "tpl_9702_20261213_157-v1-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Resultant force",
+    "prompt": "What is the resultant force on the sample tube?",
+    "options": [
+     "$1.22 \\times 10^{4}\\,\\mathrm{N}$",
+     "$110\\,\\mathrm{N}$",
+     "$0.192\\,\\mathrm{N}$",
+     "$10.5\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "The resultant force is the centripetal force $F = m r \\omega^2 = 3.50 \\times 10^{-3} \\times 0.0950 \\times \\omega^2$, with $\\omega$ from the previous step."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_157-v1.svg",
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Motion in a circle: Sample tube in a laboratory centrifuge (#2)",
+  "subject": "physics",
+  "chapter": "Chapter 12: Motion in a circle",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A laboratory centrifuge rotor spins in a horizontal plane at 4500 revolutions per minute. A sample tube of mass $5.00 \\times 10^{-3}\\,\\mathrm{kg}$ is held at a radius of 0.120 m from the axis of rotation. Calculate the resultant force on the sample tube.",
+  "total_marks": 2,
+  "topic_tags": [
+   "motion_in_a_circle",
+   "radians",
+   "angular_speed",
+   "centripetal_force",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_157"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_157-v2-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Angular speed",
+    "prompt": "What is the angular speed of the rotor?",
+    "options": [
+     "$471\\,\\mathrm{rad\\,s^{-1}}$",
+     "$2.83 \\times 10^{4}\\,\\mathrm{rad\\,s^{-1}}$",
+     "$236\\,\\mathrm{rad\\,s^{-1}}$",
+     "$75.0\\,\\mathrm{rad\\,s^{-1}}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "Each revolution is $2\\pi$ rad and there are $60$ s in a minute, so $\\omega = \\frac{2\\pi \\times 4500}{60}$."
+   },
+   {
+    "id": "tpl_9702_20261213_157-v2-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Resultant force",
+    "prompt": "What is the resultant force on the sample tube?",
+    "options": [
+     "$133\\,\\mathrm{N}$",
+     "$9250\\,\\mathrm{N}$",
+     "$0.283\\,\\mathrm{N}$",
+     "$16.0\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "The resultant force is the centripetal force $F = m r \\omega^2 = 5.00 \\times 10^{-3} \\times 0.120 \\times \\omega^2$, with $\\omega$ from the previous step."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_157-v2.svg",
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Motion in a circle: Sample tube in a laboratory centrifuge (#3)",
+  "subject": "physics",
+  "chapter": "Chapter 12: Motion in a circle",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A laboratory centrifuge rotor spins in a horizontal plane at 3500 revolutions per minute. A sample tube of mass $2.50 \\times 10^{-3}\\,\\mathrm{kg}$ is held at a radius of 0.0800 m from the axis of rotation. Calculate the resultant force on the sample tube.",
+  "total_marks": 2,
+  "topic_tags": [
+   "motion_in_a_circle",
+   "radians",
+   "angular_speed",
+   "centripetal_force",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_157"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_157-v3-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Angular speed",
+    "prompt": "What is the angular speed of the rotor?",
+    "options": [
+     "$367\\,\\mathrm{rad\\,s^{-1}}$",
+     "$58.3\\,\\mathrm{rad\\,s^{-1}}$",
+     "$2.20 \\times 10^{4}\\,\\mathrm{rad\\,s^{-1}}$",
+     "$183\\,\\mathrm{rad\\,s^{-1}}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "Each revolution is $2\\pi$ rad and there are $60$ s in a minute, so $\\omega = \\frac{2\\pi \\times 3500}{60}$."
+   },
+   {
+    "id": "tpl_9702_20261213_157-v3-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Resultant force",
+    "prompt": "What is the resultant force on the sample tube?",
+    "options": [
+     "$26.9\\,\\mathrm{N}$",
+     "$0.0733\\,\\mathrm{N}$",
+     "$2.15\\,\\mathrm{N}$",
+     "$4200\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "The resultant force is the centripetal force $F = m r \\omega^2 = 2.50 \\times 10^{-3} \\times 0.0800 \\times \\omega^2$, with $\\omega$ from the previous step."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_157-v3.svg",
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Motion in a circle: Sample tube in a laboratory centrifuge (#4)",
+  "subject": "physics",
+  "chapter": "Chapter 12: Motion in a circle",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A laboratory centrifuge rotor spins in a horizontal plane at 4500 revolutions per minute. A sample tube of mass $4.50 \\times 10^{-3}\\,\\mathrm{kg}$ is held at a radius of 0.0950 m from the axis of rotation. Calculate the resultant force on the sample tube.",
+  "total_marks": 2,
+  "topic_tags": [
+   "motion_in_a_circle",
+   "radians",
+   "angular_speed",
+   "centripetal_force",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_157"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_157-v4-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Angular speed",
+    "prompt": "What is the angular speed of the rotor?",
+    "options": [
+     "$2.83 \\times 10^{4}\\,\\mathrm{rad\\,s^{-1}}$",
+     "$236\\,\\mathrm{rad\\,s^{-1}}$",
+     "$75.0\\,\\mathrm{rad\\,s^{-1}}$",
+     "$471\\,\\mathrm{rad\\,s^{-1}}$"
+    ],
+    "correctAnswer": 3,
+    "marks": 1,
+    "explanation": "Each revolution is $2\\pi$ rad and there are $60$ s in a minute, so $\\omega = \\frac{2\\pi \\times 4500}{60}$."
+   },
+   {
+    "id": "tpl_9702_20261213_157-v4-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Resultant force",
+    "prompt": "What is the resultant force on the sample tube?",
+    "options": [
+     "$0.201\\,\\mathrm{N}$",
+     "$94.9\\,\\mathrm{N}$",
+     "$9.02\\,\\mathrm{N}$",
+     "$1.05 \\times 10^{4}\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "The resultant force is the centripetal force $F = m r \\omega^2 = 4.50 \\times 10^{-3} \\times 0.0950 \\times \\omega^2$, with $\\omega$ from the previous step."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_157-v4.svg",
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Motion in a circle: Sample tube in a laboratory centrifuge (#5)",
+  "subject": "physics",
+  "chapter": "Chapter 12: Motion in a circle",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A laboratory centrifuge rotor spins in a horizontal plane at 3000 revolutions per minute. A sample tube of mass $4.00 \\times 10^{-3}\\,\\mathrm{kg}$ is held at a radius of 0.100 m from the axis of rotation. Calculate the resultant force on the sample tube.",
+  "total_marks": 2,
+  "topic_tags": [
+   "motion_in_a_circle",
+   "radians",
+   "angular_speed",
+   "centripetal_force",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_157"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_157-v5-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Angular speed",
+    "prompt": "What is the angular speed of the rotor?",
+    "options": [
+     "$157\\,\\mathrm{rad\\,s^{-1}}$",
+     "$50.0\\,\\mathrm{rad\\,s^{-1}}$",
+     "$314\\,\\mathrm{rad\\,s^{-1}}$",
+     "$1.88 \\times 10^{4}\\,\\mathrm{rad\\,s^{-1}}$"
+    ],
+    "correctAnswer": 2,
+    "marks": 1,
+    "explanation": "Each revolution is $2\\pi$ rad and there are $60$ s in a minute, so $\\omega = \\frac{2\\pi \\times 3000}{60}$."
+   },
+   {
+    "id": "tpl_9702_20261213_157-v5-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Resultant force",
+    "prompt": "What is the resultant force on the sample tube?",
+    "options": [
+     "$0.126\\,\\mathrm{N}$",
+     "$39.5\\,\\mathrm{N}$",
+     "$3.95\\,\\mathrm{N}$",
+     "$3950\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "The resultant force is the centripetal force $F = m r \\omega^2 = 4.00 \\times 10^{-3} \\times 0.100 \\times \\omega^2$, with $\\omega$ from the previous step."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_157-v5.svg",
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Motion in a circle: Sample tube in a laboratory centrifuge (#6)",
+  "subject": "physics",
+  "chapter": "Chapter 12: Motion in a circle",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A laboratory centrifuge rotor spins in a horizontal plane at 5000 revolutions per minute. A sample tube of mass $2.00 \\times 10^{-3}\\,\\mathrm{kg}$ is held at a radius of 0.110 m from the axis of rotation. Calculate the resultant force on the sample tube.",
+  "total_marks": 2,
+  "topic_tags": [
+   "motion_in_a_circle",
+   "radians",
+   "angular_speed",
+   "centripetal_force",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_157"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_157-v6-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Angular speed",
+    "prompt": "What is the angular speed of the rotor?",
+    "options": [
+     "$3.14 \\times 10^{4}\\,\\mathrm{rad\\,s^{-1}}$",
+     "$524\\,\\mathrm{rad\\,s^{-1}}$",
+     "$262\\,\\mathrm{rad\\,s^{-1}}$",
+     "$83.3\\,\\mathrm{rad\\,s^{-1}}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "Each revolution is $2\\pi$ rad and there are $60$ s in a minute, so $\\omega = \\frac{2\\pi \\times 5000}{60}$."
+   },
+   {
+    "id": "tpl_9702_20261213_157-v6-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Resultant force",
+    "prompt": "What is the resultant force on the sample tube?",
+    "options": [
+     "$4980\\,\\mathrm{N}$",
+     "$6.63\\,\\mathrm{N}$",
+     "$60.3\\,\\mathrm{N}$",
+     "$0.115\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 2,
+    "marks": 1,
+    "explanation": "The resultant force is the centripetal force $F = m r \\omega^2 = 2.00 \\times 10^{-3} \\times 0.110 \\times \\omega^2$, with $\\omega$ from the previous step."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_157-v6.svg",
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Motion in a circle: Sample tube in a laboratory centrifuge (#7)",
+  "subject": "physics",
+  "chapter": "Chapter 12: Motion in a circle",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A laboratory centrifuge rotor spins in a horizontal plane at 5000 revolutions per minute. A sample tube of mass $5.00 \\times 10^{-3}\\,\\mathrm{kg}$ is held at a radius of 0.110 m from the axis of rotation. Calculate the resultant force on the sample tube.",
+  "total_marks": 2,
+  "topic_tags": [
+   "motion_in_a_circle",
+   "radians",
+   "angular_speed",
+   "centripetal_force",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_157"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_157-v7-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Angular speed",
+    "prompt": "What is the angular speed of the rotor?",
+    "options": [
+     "$262\\,\\mathrm{rad\\,s^{-1}}$",
+     "$524\\,\\mathrm{rad\\,s^{-1}}$",
+     "$83.3\\,\\mathrm{rad\\,s^{-1}}$",
+     "$3.14 \\times 10^{4}\\,\\mathrm{rad\\,s^{-1}}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "Each revolution is $2\\pi$ rad and there are $60$ s in a minute, so $\\omega = \\frac{2\\pi \\times 5000}{60}$."
+   },
+   {
+    "id": "tpl_9702_20261213_157-v7-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Resultant force",
+    "prompt": "What is the resultant force on the sample tube?",
+    "options": [
+     "$1.25 \\times 10^{4}\\,\\mathrm{N}$",
+     "$0.288\\,\\mathrm{N}$",
+     "$16.6\\,\\mathrm{N}$",
+     "$151\\,\\mathrm{N}$"
+    ],
+    "correctAnswer": 3,
+    "marks": 1,
+    "explanation": "The resultant force is the centripetal force $F = m r \\omega^2 = 5.00 \\times 10^{-3} \\times 0.110 \\times \\omega^2$, with $\\omega$ from the previous step."
+   }
+  ],
+  "image_url": "/question-diagrams/tpl/tpl_9702_20261213_157-v7.svg",
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Thermodynamics: Gas produced in an open flask (#1)",
+  "subject": "physics",
+  "chapter": "Chapter 16: Thermodynamics",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A fixed mass of gas is produced by a reaction in an open flask at a constant atmospheric pressure of $9.80 \\times 10^{4}\\,\\mathrm{Pa}$. The gas expands, increasing its volume by 230 cm$^3$, while the reaction supplies 100 J of thermal energy to the gas. Calculate the increase in internal energy of the gas.",
+  "total_marks": 2,
+  "topic_tags": [
+   "thermodynamics",
+   "work_done_by_a_gas",
+   "first_law_of_thermodynamics",
+   "internal_energy",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_161"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_161-v1-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Work done by the gas",
+    "prompt": "What is the work done by the gas as it expands?",
+    "options": [
+     "$2.25 \\times 10^{4}\\,\\mathrm{J}$",
+     "$22.5\\,\\mathrm{J}$",
+     "$4.26 \\times 10^{8}\\,\\mathrm{J}$",
+     "$11.3\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "Work done by the gas at constant pressure is $W = p\\,\\Delta V = 98000\\times2.30 \\times 10^{-4} = 22.5\\,\\mathrm{J}$, with $\\Delta V$ converted to m$^3$."
+   },
+   {
+    "id": "tpl_9702_20261213_161-v1-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Increase in internal energy",
+    "prompt": "What is the increase in internal energy of the gas?",
+    "options": [
+     "$123\\,\\mathrm{J}$",
+     "$77.5\\,\\mathrm{J}$",
+     "$88.7\\,\\mathrm{J}$",
+     "$100\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "First law of thermodynamics: $\\Delta U = Q - W = 100 - 22.5 = 77.5\\,\\mathrm{J}$, where $W$ is the work done by the gas."
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Thermodynamics: Gas produced in an open flask (#2)",
+  "subject": "physics",
+  "chapter": "Chapter 16: Thermodynamics",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A fixed mass of gas is produced by a reaction in an open flask at a constant atmospheric pressure of $1.02 \\times 10^{5}\\,\\mathrm{Pa}$. The gas expands, increasing its volume by 280 cm$^3$, while the reaction supplies 55 J of thermal energy to the gas. Calculate the increase in internal energy of the gas.",
+  "total_marks": 2,
+  "topic_tags": [
+   "thermodynamics",
+   "work_done_by_a_gas",
+   "first_law_of_thermodynamics",
+   "internal_energy",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_161"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_161-v2-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Work done by the gas",
+    "prompt": "What is the work done by the gas as it expands?",
+    "options": [
+     "$14.3\\,\\mathrm{J}$",
+     "$28.6\\,\\mathrm{J}$",
+     "$2.86 \\times 10^{4}\\,\\mathrm{J}$",
+     "$3.64 \\times 10^{8}\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "Work done by the gas at constant pressure is $W = p\\,\\Delta V = 1.02 \\times 10^{5}\\times2.80 \\times 10^{-4} = 28.6\\,\\mathrm{J}$, with $\\Delta V$ converted to m$^3$."
+   },
+   {
+    "id": "tpl_9702_20261213_161-v2-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Increase in internal energy",
+    "prompt": "What is the increase in internal energy of the gas?",
+    "options": [
+     "$26.4\\,\\mathrm{J}$",
+     "$55.0\\,\\mathrm{J}$",
+     "$83.6\\,\\mathrm{J}$",
+     "$40.7\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "First law of thermodynamics: $\\Delta U = Q - W = 55 - 28.6 = 26.4\\,\\mathrm{J}$, where $W$ is the work done by the gas."
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Thermodynamics: Gas produced in an open flask (#3)",
+  "subject": "physics",
+  "chapter": "Chapter 16: Thermodynamics",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A fixed mass of gas is produced by a reaction in an open flask at a constant atmospheric pressure of $1.02 \\times 10^{5}\\,\\mathrm{Pa}$. The gas expands, increasing its volume by 260 cm$^3$, while the reaction supplies 62 J of thermal energy to the gas. Calculate the increase in internal energy of the gas.",
+  "total_marks": 2,
+  "topic_tags": [
+   "thermodynamics",
+   "work_done_by_a_gas",
+   "first_law_of_thermodynamics",
+   "internal_energy",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_161"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_161-v3-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Work done by the gas",
+    "prompt": "What is the work done by the gas as it expands?",
+    "options": [
+     "$3.92 \\times 10^{8}\\,\\mathrm{J}$",
+     "$2.65 \\times 10^{4}\\,\\mathrm{J}$",
+     "$26.5\\,\\mathrm{J}$",
+     "$13.3\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 2,
+    "marks": 1,
+    "explanation": "Work done by the gas at constant pressure is $W = p\\,\\Delta V = 1.02 \\times 10^{5}\\times2.60 \\times 10^{-4} = 26.5\\,\\mathrm{J}$, with $\\Delta V$ converted to m$^3$."
+   },
+   {
+    "id": "tpl_9702_20261213_161-v3-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Increase in internal energy",
+    "prompt": "What is the increase in internal energy of the gas?",
+    "options": [
+     "$62.0\\,\\mathrm{J}$",
+     "$35.5\\,\\mathrm{J}$",
+     "$88.5\\,\\mathrm{J}$",
+     "$48.7\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "First law of thermodynamics: $\\Delta U = Q - W = 62 - 26.5 = 35.5\\,\\mathrm{J}$, where $W$ is the work done by the gas."
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Thermodynamics: Gas produced in an open flask (#4)",
+  "subject": "physics",
+  "chapter": "Chapter 16: Thermodynamics",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A fixed mass of gas is produced by a reaction in an open flask at a constant atmospheric pressure of $9.90 \\times 10^{4}\\,\\mathrm{Pa}$. The gas expands, increasing its volume by 130 cm$^3$, while the reaction supplies 74 J of thermal energy to the gas. Calculate the increase in internal energy of the gas.",
+  "total_marks": 2,
+  "topic_tags": [
+   "thermodynamics",
+   "work_done_by_a_gas",
+   "first_law_of_thermodynamics",
+   "internal_energy",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_161"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_161-v4-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Work done by the gas",
+    "prompt": "What is the work done by the gas as it expands?",
+    "options": [
+     "$12.9\\,\\mathrm{J}$",
+     "$7.62 \\times 10^{8}\\,\\mathrm{J}$",
+     "$1.29 \\times 10^{4}\\,\\mathrm{J}$",
+     "$6.43\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "Work done by the gas at constant pressure is $W = p\\,\\Delta V = 99000\\times1.30 \\times 10^{-4} = 12.9\\,\\mathrm{J}$, with $\\Delta V$ converted to m$^3$."
+   },
+   {
+    "id": "tpl_9702_20261213_161-v4-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Increase in internal energy",
+    "prompt": "What is the increase in internal energy of the gas?",
+    "options": [
+     "$67.6\\,\\mathrm{J}$",
+     "$61.1\\,\\mathrm{J}$",
+     "$74.0\\,\\mathrm{J}$",
+     "$86.9\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "First law of thermodynamics: $\\Delta U = Q - W = 74 - 12.9 = 61.1\\,\\mathrm{J}$, where $W$ is the work done by the gas."
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Thermodynamics: Gas produced in an open flask (#5)",
+  "subject": "physics",
+  "chapter": "Chapter 16: Thermodynamics",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A fixed mass of gas is produced by a reaction in an open flask at a constant atmospheric pressure of $1.02 \\times 10^{5}\\,\\mathrm{Pa}$. The gas expands, increasing its volume by 260 cm$^3$, while the reaction supplies 95 J of thermal energy to the gas. Calculate the increase in internal energy of the gas.",
+  "total_marks": 2,
+  "topic_tags": [
+   "thermodynamics",
+   "work_done_by_a_gas",
+   "first_law_of_thermodynamics",
+   "internal_energy",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_161"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_161-v5-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Work done by the gas",
+    "prompt": "What is the work done by the gas as it expands?",
+    "options": [
+     "$3.92 \\times 10^{8}\\,\\mathrm{J}$",
+     "$26.5\\,\\mathrm{J}$",
+     "$2.65 \\times 10^{4}\\,\\mathrm{J}$",
+     "$13.3\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "Work done by the gas at constant pressure is $W = p\\,\\Delta V = 1.02 \\times 10^{5}\\times2.60 \\times 10^{-4} = 26.5\\,\\mathrm{J}$, with $\\Delta V$ converted to m$^3$."
+   },
+   {
+    "id": "tpl_9702_20261213_161-v5-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Increase in internal energy",
+    "prompt": "What is the increase in internal energy of the gas?",
+    "options": [
+     "$122\\,\\mathrm{J}$",
+     "$68.5\\,\\mathrm{J}$",
+     "$81.7\\,\\mathrm{J}$",
+     "$95.0\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "First law of thermodynamics: $\\Delta U = Q - W = 95 - 26.5 = 68.5\\,\\mathrm{J}$, where $W$ is the work done by the gas."
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Thermodynamics: Gas produced in an open flask (#6)",
+  "subject": "physics",
+  "chapter": "Chapter 16: Thermodynamics",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A fixed mass of gas is produced by a reaction in an open flask at a constant atmospheric pressure of $1.03 \\times 10^{5}\\,\\mathrm{Pa}$. The gas expands, increasing its volume by 280 cm$^3$, while the reaction supplies 57 J of thermal energy to the gas. Calculate the increase in internal energy of the gas.",
+  "total_marks": 2,
+  "topic_tags": [
+   "thermodynamics",
+   "work_done_by_a_gas",
+   "first_law_of_thermodynamics",
+   "internal_energy",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_161"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_161-v6-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Work done by the gas",
+    "prompt": "What is the work done by the gas as it expands?",
+    "options": [
+     "$28.8\\,\\mathrm{J}$",
+     "$3.68 \\times 10^{8}\\,\\mathrm{J}$",
+     "$2.88 \\times 10^{4}\\,\\mathrm{J}$",
+     "$14.4\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 0,
+    "marks": 1,
+    "explanation": "Work done by the gas at constant pressure is $W = p\\,\\Delta V = 1.03 \\times 10^{5}\\times2.80 \\times 10^{-4} = 28.8\\,\\mathrm{J}$, with $\\Delta V$ converted to m$^3$."
+   },
+   {
+    "id": "tpl_9702_20261213_161-v6-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Increase in internal energy",
+    "prompt": "What is the increase in internal energy of the gas?",
+    "options": [
+     "$85.8\\,\\mathrm{J}$",
+     "$28.2\\,\\mathrm{J}$",
+     "$42.6\\,\\mathrm{J}$",
+     "$57.0\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "First law of thermodynamics: $\\Delta U = Q - W = 57 - 28.8 = 28.2\\,\\mathrm{J}$, where $W$ is the work done by the gas."
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ },
+ {
+  "title": "Thermodynamics: Gas produced in an open flask (#7)",
+  "subject": "physics",
+  "chapter": "Chapter 16: Thermodynamics",
+  "level": "A2",
+  "difficulty": "easy",
+  "rank_tier": null,
+  "stem": "A fixed mass of gas is produced by a reaction in an open flask at a constant atmospheric pressure of $1.00 \\times 10^{5}\\,\\mathrm{Pa}$. The gas expands, increasing its volume by 210 cm$^3$, while the reaction supplies 68 J of thermal energy to the gas. Calculate the increase in internal energy of the gas.",
+  "total_marks": 2,
+  "topic_tags": [
+   "thermodynamics",
+   "work_done_by_a_gas",
+   "first_law_of_thermodynamics",
+   "internal_energy",
+   "template",
+   "archetype_tpl_tpl_9702_20261213_161"
+  ],
+  "steps": [
+   {
+    "id": "tpl_9702_20261213_161-v7-step-1",
+    "index": 0,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Work done by the gas",
+    "prompt": "What is the work done by the gas as it expands?",
+    "options": [
+     "$2.10 \\times 10^{4}\\,\\mathrm{J}$",
+     "$4.76 \\times 10^{8}\\,\\mathrm{J}$",
+     "$21.0\\,\\mathrm{J}$",
+     "$10.5\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 2,
+    "marks": 1,
+    "explanation": "Work done by the gas at constant pressure is $W = p\\,\\Delta V = 1 \\times 10^{5}\\times2.10 \\times 10^{-4} = 21.0\\,\\mathrm{J}$, with $\\Delta V$ converted to m$^3$."
+   },
+   {
+    "id": "tpl_9702_20261213_161-v7-step-2",
+    "index": 1,
+    "type": "mcq",
+    "timeLimitSeconds": 90,
+    "title": "Increase in internal energy",
+    "prompt": "What is the increase in internal energy of the gas?",
+    "options": [
+     "$68.0\\,\\mathrm{J}$",
+     "$47.0\\,\\mathrm{J}$",
+     "$89.0\\,\\mathrm{J}$",
+     "$57.5\\,\\mathrm{J}$"
+    ],
+    "correctAnswer": 1,
+    "marks": 1,
+    "explanation": "First law of thermodynamics: $\\Delta U = Q - W = 68 - 21.0 = 47.0\\,\\mathrm{J}$, where $W$ is the work done by the gas."
+   }
+  ],
+  "image_url": null,
+  "main_question_timer_seconds": 180,
+  "graph": null,
+  "structure_smiles": null,
+  "is_enabled": true,
+  "is_done": false
+ }
+]
