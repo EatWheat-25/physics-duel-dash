@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { supabase, TEST_SLOT } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,9 +14,14 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
+  const [isResetting, setIsResetting] = useState(false);
   const [loading, setLoading] = useState(false);
   const { user, profile } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Where RequireAuth sent the player from, so they land back there after signing in.
+  const fromState = (location.state as { from?: string } | null)?.from;
+  const returnTo = fromState && fromState.startsWith("/") && !fromState.startsWith("/auth") ? fromState : "/";
 
   // If already authenticated, skip /auth and go to onboarding (if needed) or home.
   useEffect(() => {
@@ -24,7 +29,7 @@ export default function Auth() {
 
     // Fast path if profile is already loaded
     if (profile?.onboarding_completed) {
-      navigate("/", { replace: true });
+      navigate(returnTo, { replace: true });
       return;
     }
 
@@ -50,7 +55,7 @@ export default function Auth() {
           return;
         }
 
-        navigate(data?.onboarding_completed ? "/" : "/onboarding", { replace: true });
+        navigate(data?.onboarding_completed ? returnTo : "/onboarding", { replace: true });
       } catch (err) {
         if (cancelled) return;
         console.error("Error checking onboarding status:", err);
@@ -61,7 +66,7 @@ export default function Auth() {
     return () => {
       cancelled = true;
     };
-  }, [user, profile, navigate]);
+  }, [user, profile, navigate, returnTo]);
 
   if (user) {
     return <LoadingScreen />;
@@ -72,8 +77,18 @@ export default function Auth() {
     setLoading(true);
 
     try {
-      if (isSignUp) {
-        const { error } = await supabase.auth.signUp({
+      if (isResetting) {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        toast({
+          title: "Check your email",
+          description: "If an account uses this email, we sent a link to set a new password.",
+        });
+        setIsResetting(false);
+      } else if (isSignUp) {
+        const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
@@ -81,10 +96,14 @@ export default function Auth() {
           },
         });
         if (error) throw error;
-        toast({
-          title: "Check your email",
-          description: "We sent you a confirmation link",
-        });
+        // With email confirmation off, sign-up returns a session straight away and the
+        // effect above moves the player on. Only promise an email when one was sent.
+        if (!data.session) {
+          toast({
+            title: "Check your email",
+            description: "We sent you a confirmation link",
+          });
+        }
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email,
@@ -126,29 +145,15 @@ export default function Auth() {
     try {
       // Guests made inside the admin two-player test page are test accounts: they only
       // get matched with each other (see is_test_account_v1).
-      const guestEmail = TEST_SLOT
-        ? `guest_test${TEST_SLOT.toLowerCase()}_${Date.now()}@temp.com`
-        : `guest_${Date.now()}@temp.com`;
-      const guestPassword = Math.random().toString(36).slice(-8);
-      
-      const { error: signUpError } = await supabase.auth.signUp({
-        email: guestEmail,
-        password: guestPassword,
+      // Supabase anonymous sign-in: no made-up email or throwaway password, and the
+      // guest can later attach an email from their profile to keep their progress.
+      const { error } = await supabase.auth.signInAnonymously({
         options: {
-          emailRedirectTo: `${window.location.origin}/onboarding`,
           data: TEST_SLOT ? { is_guest: true, is_test: true } : { is_guest: true },
         },
       });
 
-      if (signUpError) throw signUpError;
-
-      // Automatically sign in the guest user
-      const { error: signInError } = await supabase.auth.signInWithPassword({
-        email: guestEmail,
-        password: guestPassword,
-      });
-
-      if (signInError) throw signInError;
+      if (error) throw error;
 
       navigate("/onboarding");
     } catch (error: any) {
@@ -209,7 +214,11 @@ export default function Auth() {
         <div className="text-center space-y-2">
           <h1 className="text-3xl font-bold">Welcome</h1>
           <p className="text-muted-foreground">
-            {isSignUp ? "Create an account" : "Sign in to continue"}
+            {isResetting
+              ? "Enter your email and we'll send you a reset link"
+              : isSignUp
+                ? "Create an account"
+                : "Sign in to continue"}
           </p>
         </div>
 
@@ -225,13 +234,26 @@ export default function Auth() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="pl-10"
+                autoComplete="email"
                 required
               />
             </div>
           </div>
 
+          {!isResetting && (
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <div className="flex items-center justify-between">
+              <Label htmlFor="password">Password</Label>
+              {!isSignUp && (
+                <button
+                  type="button"
+                  onClick={() => setIsResetting(true)}
+                  className="text-xs text-muted-foreground hover:text-primary hover:underline"
+                >
+                  Forgot password?
+                </button>
+              )}
+            </div>
             <div className="relative">
               <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Input
@@ -241,13 +263,19 @@ export default function Auth() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="pl-10"
+                autoComplete={isSignUp ? "new-password" : "current-password"}
+                minLength={isSignUp ? 6 : undefined}
                 required
               />
             </div>
+            {isSignUp && (
+              <p className="text-xs text-muted-foreground">At least 6 characters.</p>
+            )}
           </div>
+          )}
 
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Loading..." : isSignUp ? "Sign Up" : "Sign In"}
+            {loading ? "Loading..." : isResetting ? "Send reset link" : isSignUp ? "Sign Up" : "Sign In"}
           </Button>
         </form>
 
@@ -300,10 +328,18 @@ export default function Auth() {
         <div className="text-center text-sm">
           <button
             type="button"
-            onClick={() => setIsSignUp(!isSignUp)}
+            onClick={() => {
+              if (isResetting) {
+                setIsResetting(false);
+                return;
+              }
+              setIsSignUp(!isSignUp);
+            }}
             className="text-primary hover:underline"
           >
-            {isSignUp
+            {isResetting
+              ? "Back to sign in"
+              : isSignUp
               ? "Already have an account? Sign in"
               : "Don't have an account? Sign up"}
           </button>

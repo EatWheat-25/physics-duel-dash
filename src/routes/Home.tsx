@@ -40,6 +40,9 @@ export default function Home() {
   const { status: matchmakingStatus, startMatchmaking, leaveQueue } = useMatchmaking();
   const [rankMenuOpen, setRankMenuOpen] = useState(false);
   const [currentMMR, setCurrentMMR] = useState<number>(0);
+  const [lastGame, setLastGame] = useState<
+    { id: string; outcome: 'VICTORY' | 'DEFEAT' | 'DRAW' } | null | undefined
+  >(undefined);
   const [queueTime, setQueueTime] = useState(0);
   const initialOnboardingStatus =
     profile?.onboarding_completed ? 'complete' : profile ? 'incomplete' : 'unknown';
@@ -143,19 +146,39 @@ export default function Home() {
       try {
         const { data } = await supabase
           .from('players')
-          .select('mmr')
+          .select('rank_points')
           .eq('id', user.id)
-          .single();
+          .maybeSingle();
 
-        if (data?.mmr) {
-          setCurrentMMR(data.mmr);
-        }
+        // Rank points are what matches award (finish_match) and what the rank badges use.
+        // No players row yet means no finished match: 0 points, Bronze.
+        setCurrentMMR(Number(data?.rank_points ?? 0));
       } catch (error) {
         console.error('Error fetching MMR:', error);
       }
     };
 
     fetchMMR();
+
+    // Most recent finished match, for the "last game" card.
+    (async () => {
+      const { data } = await supabase
+        .from('matches')
+        .select('id, winner_id, status, created_at')
+        .or(`player1_id.eq.${user.id},player2_id.eq.${user.id}`)
+        .eq('status', 'finished')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (!data) {
+        setLastGame(null);
+        return;
+      }
+      setLastGame({
+        id: data.id,
+        outcome: !data.winner_id ? 'DRAW' : data.winner_id === user.id ? 'VICTORY' : 'DEFEAT',
+      });
+    })().catch(() => setLastGame(null));
 
     // Subscribe to realtime updates
     const channel = supabase
@@ -169,8 +192,8 @@ export default function Home() {
           filter: `id=eq.${user.id}`,
         },
         (payload) => {
-          if (payload.new.mmr) {
-            setCurrentMMR(payload.new.mmr);
+          if (typeof payload.new.rank_points === 'number') {
+            setCurrentMMR(payload.new.rank_points);
           }
         }
       )
@@ -196,7 +219,7 @@ export default function Home() {
 
   const heroSrc = selectedCharacter?.avatar ?? '';
   const heroIsVideo = heroSrc.toLowerCase().endsWith('.mp4');
-  const mmr = currentMMR || 1000;
+  const mmr = currentMMR ?? 0;
   const rank = getRankByPoints(mmr);
   const level = Math.max(1, Math.floor(mmr / 100) + 1);
   const username = profile?.username ?? user?.email?.split('@')[0] ?? 'Player';
@@ -506,7 +529,7 @@ export default function Home() {
             aria-label="Selected mode"
           >
             <div className="absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl bg-lime-400/70" />
-            <div className="text-sm font-semibold text-white">UNRATED</div>
+            <div className="text-sm font-semibold text-white">RANKED 1V1</div>
             <div className="text-xs text-white/55 mt-1">Selected Mode</div>
           </motion.button>
 
@@ -529,7 +552,7 @@ export default function Home() {
             <div className="flex items-center justify-between gap-3">
               <div>
                 <div className="text-sm font-semibold text-white">{rank.displayName}</div>
-                <div className="text-xs text-white/55 mt-1">Grade Selected</div>
+                <div className="text-xs text-white/55 mt-1">Your rank</div>
               </div>
               <Trophy className="w-4 h-4 text-white/80" />
             </div>
@@ -537,7 +560,9 @@ export default function Home() {
 
           <motion.button
             type="button"
-            onClick={() => navigate('/progression')}
+            onClick={() =>
+              lastGame ? navigate(`/match-results/${lastGame.id}`) : navigate('/matchmaking-new')
+            }
             className="relative w-full rounded-2xl px-4 py-4 text-left"
             style={{
               background: 'rgba(15, 23, 42, 0.58)',
@@ -551,8 +576,12 @@ export default function Home() {
             aria-label="Review last game"
           >
             <div className="absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl bg-white/30" />
-            <div className="text-sm font-semibold text-white">VICTORY</div>
-            <div className="text-xs text-white/55 mt-1">Review Last Game</div>
+            <div className="text-sm font-semibold text-white">
+              {lastGame === undefined ? '…' : lastGame ? lastGame.outcome : 'NO GAMES YET'}
+            </div>
+            <div className="text-xs text-white/55 mt-1">
+              {lastGame ? 'Review Last Game' : 'Play your first battle'}
+            </div>
           </motion.button>
         </motion.div>
 
@@ -719,7 +748,7 @@ export default function Home() {
                       <div className="text-2xl font-bold text-white tabular-nums">
                         <RollingNumber value={mmr} duration={0.9} delay={0.5} cycles={1} stagger={0.05} />
                       </div>
-                      <div className="text-xs text-white/55">MMR</div>
+                      <div className="text-xs text-white/55">Rank pts</div>
                     </div>
                   </div>
 
@@ -807,14 +836,10 @@ export default function Home() {
                     border: '1px solid rgba(56, 189, 248, 0.28)',
                   }}
                 >
-                  LVL 2
+                  SOON
                 </div>
               </div>
-              <div className="mt-4">
-                <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
-                  <div className="h-full w-[42%] rounded-full bg-sky-400/70" />
-                </div>
-              </div>
+              <div className="mt-3 text-sm text-white/65">Season rewards are coming soon.</div>
             </div>
           </motion.button>
 
@@ -873,14 +898,9 @@ export default function Home() {
                 <div className="text-xs text-white/60">Challenges</div>
                 <div className="mt-1 text-lg font-bold text-white">Daily Ops</div>
               </div>
-              <div className="text-sm font-semibold text-white/90">3/5</div>
+              <div className="text-[10px] font-semibold text-white/60">SOON</div>
             </div>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
-                <div className="h-full w-[60%] rounded-full bg-indigo-400/70" />
-              </div>
-              <span className="text-xs text-white/60">60%</span>
-            </div>
+            <div className="mt-3 text-sm text-white/65">Daily challenges are coming soon.</div>
           </motion.button>
 
           <motion.button

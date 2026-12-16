@@ -67,13 +67,18 @@ export default function Onboarding() {
         )
       );
     } else {
-      setSelectedSubjects([...selectedSubjects, { subject, level }]);
+      // One level per subject: A1, A2 and A1+A2 are alternatives, not a combination.
+      setSelectedSubjects([
+        ...selectedSubjects.filter((s) => s.subject !== subject),
+        { subject, level },
+      ]);
     }
   };
 
   const handleSubmit = async () => {
     if (step === 1) {
-      if (!username.trim()) {
+      const name = username.trim();
+      if (!name) {
         toast({
           title: "Username required",
           description: "Please enter a username",
@@ -81,12 +86,21 @@ export default function Onboarding() {
         });
         return;
       }
+      if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) {
+        toast({
+          title: "Pick another username",
+          description: "Use 3 to 20 letters, numbers or underscores.",
+          variant: "destructive",
+        });
+        return;
+      }
       setStep(2);
     } else if (step === 2) {
-      if (!age || parseInt(age) < 1) {
+      const ageNum = Number(age);
+      if (!age || !Number.isInteger(ageNum) || ageNum < 5 || ageNum > 100) {
         toast({
-          title: "Age required",
-          description: "Please enter your age",
+          title: "Check your age",
+          description: "Please enter your age as a whole number between 5 and 100.",
           variant: "destructive",
         });
         return;
@@ -128,9 +142,11 @@ export default function Onboarding() {
         });
         navigate("/");
       } catch (error: any) {
+        const taken = error?.code === "23505" || /duplicate key|unique/i.test(error?.message ?? "");
+        if (taken) setStep(1);
         toast({
-          title: "Error",
-          description: error.message,
+          title: taken ? "Username taken" : "Error",
+          description: taken ? "Someone already has that username. Please choose another." : error.message,
           variant: "destructive",
         });
       } finally {
@@ -186,6 +202,9 @@ export default function Onboarding() {
                   placeholder="Enter username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleSubmit();
+                  }}
                   maxLength={20}
                   className="bg-background/50 border-game-border text-foreground"
                 />
@@ -201,9 +220,13 @@ export default function Onboarding() {
                   placeholder="Enter your age"
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
-                  min="1"
-                  max="120"
+                  min="5"
+                  max="100"
+                  step="1"
                   className="bg-background/50 border-game-border text-foreground"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleSubmit();
+                  }}
                 />
               </div>
             )}

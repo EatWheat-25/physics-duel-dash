@@ -37,6 +37,7 @@ export default function MatchResults() {
   const navigate = useNavigate()
   const { user, profile } = useAuth()
   const [loading, setLoading] = useState(true)
+  const [notFound, setNotFound] = useState(false)
   const [timedOut, setTimedOut] = useState(false)
   const [retryCounter, setRetryCounter] = useState(0)
   const [rankedPayload, setRankedPayload] = useState<RankedPayload | null>(null)
@@ -74,8 +75,9 @@ export default function MatchResults() {
 
       if (cancelled) return { done: true, needsFinish: false }
       if (error || !data) {
+        // No such match, or not one this player took part in (RLS hides it).
         setLoading(false)
-        setTimedOut(true)
+        setNotFound(true)
         return { done: true, needsFinish: false }
       }
 
@@ -170,6 +172,18 @@ export default function MatchResults() {
   }, [user, rankedPayload, mySide])
 
   if (!user) return null
+
+  if (notFound) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 gap-4 text-center">
+        <div className="text-white text-xl font-semibold">Match not found</div>
+        <div className="text-white/60 text-sm max-w-sm">
+          This match doesn't exist or you weren't one of its players.
+        </div>
+        <Button onClick={() => navigate('/')}>Back to the lobby</Button>
+      </div>
+    )
+  }
 
   if (loading || !rankedPayload || !mySide || !oppSide) {
     return (

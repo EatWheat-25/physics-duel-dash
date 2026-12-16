@@ -1,0 +1,13 @@
+{
+  "name": "Battle Nerds",
+  "short_name": "Battle Nerds",
+  "description": "1v1 quiz battles in Physics, Maths and Chemistry.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#06102a",
+  "theme_color": "#06102a",
+  "icons": [
+    { "src": "/brand/mascot-icon-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}

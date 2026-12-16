@@ -8,12 +8,15 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ElevatorShutterProvider } from "@/components/transitions/ElevatorShutterTransition";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ProtectedAdminRoute } from "./components/ProtectedAdminRoute";
+import { RequireAuth } from "./components/routing/RequireAuth";
+import { RouteTitle } from "./components/routing/RouteTitle";
 import Home from "./routes/Home";
 
 // Every screen except Home is loaded on demand, so a player never downloads
 // the admin tools (or any screen they do not open).
 const Auth = lazy(() => import("./pages/Auth"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const LobbyNew = lazy(() => import("./pages/LobbyNew"));
 const BattleConnected = lazy(() => import("./pages/BattleConnected"));
 const MatchResults = lazy(() => import("./pages/MatchResults"));
@@ -66,37 +69,39 @@ const App = () => {
           <BrowserRouter>
             <ElevatorShutterProvider>
               <AuthProvider>
+                <RouteTitle />
                 <div className="h-full overflow-hidden">
                   <div className="h-full overflow-auto">
                     <Suspense fallback={<ScreenLoading />}>
                       <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/auth" element={<Auth />} />
+                        <Route path="/reset-password" element={<ResetPassword />} />
                         <Route path="/onboarding" element={<Onboarding />} />
 
                         {/* Online 1v1 */}
-                        <Route path="/matchmaking-new" element={<LobbyNew />} />
-                        <Route path="/battle/:matchId" element={<BattleConnected />} />
-                        <Route path="/online-battle-new/:matchId" element={<BattleConnected />} />
-                        <Route path="/match-results/:matchId" element={<MatchResults />} />
+                        <Route path="/matchmaking-new" element={<RequireAuth><LobbyNew /></RequireAuth>} />
+                        <Route path="/battle/:matchId" element={<RequireAuth><BattleConnected /></RequireAuth>} />
+                        <Route path="/online-battle-new/:matchId" element={<RequireAuth><BattleConnected /></RequireAuth>} />
+                        <Route path="/match-results/:matchId" element={<RequireAuth><MatchResults /></RequireAuth>} />
 
                         {/* Solo modes */}
-                        <Route path="/campaign" element={<CampaignMode />} />
-                        <Route path="/campaign/play" element={<SoloChallenge />} />
-                        <Route path="/solo-challenge" element={<SoloChallenge />} />
-                        <Route path="/practice" element={<Practice />} />
+                        <Route path="/campaign" element={<RequireAuth><CampaignMode /></RequireAuth>} />
+                        <Route path="/campaign/play" element={<RequireAuth><SoloChallenge /></RequireAuth>} />
+                        <Route path="/solo-challenge" element={<RequireAuth><SoloChallenge /></RequireAuth>} />
+                        <Route path="/practice" element={<RequireAuth><Practice /></RequireAuth>} />
 
                         {/* Player hub */}
-                        <Route path="/profile" element={<Profile />} />
-                        <Route path="/career" element={<Career />} />
-                        <Route path="/daily-challenge" element={<DailyChallenge />} />
-                        <Route path="/study" element={<Study />} />
-                        <Route path="/modules" element={<Modules />} />
-                        <Route path="/challenges" element={<Challenges />} />
-                        <Route path="/progression" element={<Progression />} />
-                        <Route path="/shop" element={<Shop />} />
-                        <Route path="/customize" element={<Customize />} />
-                        <Route path="/loadout" element={<Loadout />} />
+                        <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
+                        <Route path="/career" element={<RequireAuth><Career /></RequireAuth>} />
+                        <Route path="/daily-challenge" element={<RequireAuth><DailyChallenge /></RequireAuth>} />
+                        <Route path="/study" element={<RequireAuth><Study /></RequireAuth>} />
+                        <Route path="/modules" element={<RequireAuth><Modules /></RequireAuth>} />
+                        <Route path="/challenges" element={<RequireAuth><Challenges /></RequireAuth>} />
+                        <Route path="/progression" element={<RequireAuth><Progression /></RequireAuth>} />
+                        <Route path="/shop" element={<RequireAuth><Shop /></RequireAuth>} />
+                        <Route path="/customize" element={<RequireAuth><Customize /></RequireAuth>} />
+                        <Route path="/loadout" element={<RequireAuth><Loadout /></RequireAuth>} />
 
                         {/* Old screens were removed; their addresses lead to the current ones. */}
                         <Route path="/lobby" element={<Navigate to="/matchmaking-new" replace />} />

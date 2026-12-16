@@ -2,20 +2,22 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Settings, Trophy, Target } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { useRanking } from '@/hooks/useRanking';
+import { usePlayerStats } from '@/hooks/usePlayerStats';
+import { getRankByPoints } from '@/types/ranking';
 import RankBadge from '@/components/RankBadge';
 import { Button } from '@/components/ui/button';
 
 export function PlayerHubCard() {
   const navigate = useNavigate();
   const { profile } = useAuth();
-  const { userData } = useRanking();
+  const { data: stats } = usePlayerStats();
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const username = profile?.username || userData.username || 'Player';
-  const mmr = userData.currentPoints || 0;
-  const wins = userData.wins || 0;
-  const streak = userData.winStreak || 0;
+  const username = profile?.username || 'Player';
+  const mmr = stats?.rankPoints ?? 0;
+  const wins = stats?.wins ?? 0;
+  const streak = stats?.winStreak ?? 0;
+  const currentRank = getRankByPoints(mmr);
 
   return (
     <motion.div
@@ -65,7 +67,7 @@ export function PlayerHubCard() {
                 </div>
                 <div className="flex-1">
                   <div className="pt-1">
-                    <RankBadge rank={userData.currentRank} size="md" />
+                    <RankBadge rank={currentRank} size="md" />
                   </div>
                 </div>
               </div>
@@ -136,7 +138,7 @@ export function PlayerHubCard() {
                     className="text-xs uppercase tracking-wider font-medium"
                     style={{ color: 'var(--text-dim)' }}
                   >
-                    MMR Rating
+                    Rank Points
                   </span>
                   <Target className="w-4 h-4" style={{ color: 'var(--violet)' }} />
                 </div>

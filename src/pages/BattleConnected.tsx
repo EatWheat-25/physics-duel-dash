@@ -2,15 +2,15 @@ import { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { Loader2, ArrowLeft, Check, X, Trophy, Clock, Zap } from 'lucide-react';
+import { Loader2, Check, X, Trophy, Clock, Zap } from 'lucide-react';
 import { useGame } from '@/hooks/useGame';
 import { useElevatorShutter } from '@/components/transitions/ElevatorShutterTransition';
 import type { MatchRow } from '@/types/schema';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MatchPatternBackground } from '@/components/battle/MatchPatternBackground';
+import { StudyPatternBackground } from '@/components/StudyPatternBackground';
+import { BattleTopBar, BattlePlayerSide, BattlePlayersCompact, BattleTimer, BATTLE_COLORS } from '@/components/battle/BattleHud';
 import { QuestionGraph } from '@/components/math/QuestionGraph';
 import { QuestionImage } from '@/components/battle/QuestionImage';
-import RankBadge from '@/components/RankBadge';
 import RankUpTransition from '@/components/RankUpTransition';
 import { RANKS, RankName, getRankByPoints } from '@/types/ranking';
 import { ScienceText } from '@/components/chem/ScienceText';
@@ -21,8 +21,8 @@ import type { GraphConfig } from '@/types/question-contract';
 // narrower window - or with browser zoom turned up, which shrinks the CSS viewport - the whole
 // screen is scaled down to fit, so every player sees the question, options and buttons
 // without scrolling. Phones (< 768px wide) keep their own responsive layout.
-const BATTLE_DESIGN_HEIGHT = 880;
-const BATTLE_DESIGN_WIDTH = 1180;
+const BATTLE_DESIGN_HEIGHT = 900;
+const BATTLE_DESIGN_WIDTH = 1440;
 const BATTLE_MIN_ZOOM = 0.6;
 // Steps: 5 s to read the step question, then 15 s with the options (20 s on the server).
 const STEP_ANSWER_SECONDS = 15;
@@ -54,6 +54,8 @@ export default function BattleConnected() {
   const [match, setMatch] = useState<MatchRow | null>(null);
   const [currentUser, setCurrentUser] = useState<string | null>(null);
   const [showRoundIntro, setShowRoundIntro] = useState(false);
+  // Which option this player picked, so it stays highlighted after answering (key: question part + index).
+  const [pickedOption, setPickedOption] = useState<string | null>(null);
   const [shouldAnimateMyWins, setShouldAnimateMyWins] = useState<boolean>(false);
   const [shouldAnimateOppWins, setShouldAnimateOppWins] = useState<boolean>(false);
   const prevMyWinsRef = useRef<number>(0);
@@ -351,8 +353,6 @@ export default function BattleConnected() {
   const oppMeta = opponentId ? playerRanks[opponentId] : undefined;
   const myName = myMeta?.display_name || 'YOU';
   const oppName = oppMeta?.display_name || 'OPPONENT';
-  const myInitial = (myName?.[0] || 'Y').toUpperCase();
-  const oppInitial = (oppName?.[0] || 'O').toUpperCase();
   const myRank = getRankByPoints(myMeta?.rank_points ?? 0);
   const oppRank = getRankByPoints(oppMeta?.rank_points ?? 0);
   const questionKeyBase = question?.id ? String(question.id) : 'question';
@@ -382,10 +382,70 @@ export default function BattleConnected() {
   };
   const questionMotionTransition = { duration: 0.4, ease: 'easeOut', delay: 1 };
 
+  const myWins = playerRoundWins?.[currentUser || ''] || 0;
+  const oppWins = playerRoundWins?.[opponentId || ''] || 0;
+  const liveRound = currentRoundNumber || roundNumber || 1;
+  const totalRounds = Math.max(
+    match?.max_rounds ?? 0,
+    targetRoundsToWin > 0 ? targetRoundsToWin * 2 - 1 : 5,
+    liveRound,
+  );
+  const subjectName =
+    match?.subject === 'math' ? 'Maths' : match?.subject === 'chemistry' ? 'Chemistry' : match?.subject === 'physics' ? 'Physics' : '';
+  const matchSubtitle = ['Ranked 1v1', [subjectName, match?.mode].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
+  const timerSeconds =
+    phase === 'main_question' ? mainQuestionTimeLeft : phase === 'steps' ? stepTimeLeft : phase === 'question' ? timeRemaining : null;
+  const timerLabel =
+    phase === 'main_question'
+      ? `ROUND ${liveRound} · READ THE QUESTION`
+      : phase === 'steps'
+        ? currentSegment === 'sub'
+          ? `ROUND ${liveRound} · QUICK CHECK`
+          : `ROUND ${liveRound} · PART ${currentStepIndex + 1} OF ${totalSteps}`
+        : `ROUND ${liveRound}`;
+  const timerKey = `${liveRound}-${phase}-${currentStepIndex}-${currentSegment}-${currentSubStepIndex}`;
+  const showTimer =
+    status === 'playing' &&
+    !showRoundIntro &&
+    timerSeconds !== null &&
+    !(phase === 'steps' && allStepsComplete && waitingForOpponentToCompleteSteps);
+  const answerOptions: string[] =
+    phase === 'steps'
+      ? (currentStep?.options ?? []).filter((o: string) => String(o).trim())
+      : phase === 'question'
+        ? (question?.steps?.[0]?.options ?? []).filter((o) => String(o).trim())
+        : [];
+  const answerPartKey = phase === 'steps' ? stepsBodyKey : singleQuestionKey;
+  const canAnswerByKey =
+    status === 'playing' &&
+    !showRoundIntro &&
+    !answerSubmitted &&
+    answerOptions.length > 0 &&
+    ((phase === 'steps' && stepOptionsVisible && !(stepTimeLeft !== null && stepTimeLeft <= 0)) || phase === 'question');
+  const showAnswerKeysHint = canAnswerByKey && answerOptions.length <= 4;
+
+  // Keys A–D pick an answer, the same as clicking it.
+  useEffect(() => {
+    if (!canAnswerByKey) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+      const idx = 'abcd'.indexOf(e.key.toLowerCase());
+      if (idx < 0 || idx >= answerOptions.length) return;
+      e.preventDefault();
+      setPickedOption(`${answerPartKey}:${idx}`);
+      if (phase === 'steps') submitStepAnswer(currentStepIndex, idx);
+      else submitAnswer(idx);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [canAnswerByKey, answerOptions.length, phase, currentStepIndex, submitStepAnswer, submitAnswer, answerPartKey]);
+
   if (!match || !currentUser) {
     return (
       <div className="min-h-screen flex items-center justify-center relative overflow-hidden">
-        <MatchPatternBackground />
+        <StudyPatternBackground variant="battleNerds" />
         <div className="flex flex-col items-center gap-4 relative z-10">
           <div className="relative">
             <div className="w-16 h-16 border-4 border-t-blue-500 border-r-transparent border-b-blue-500 border-l-transparent rounded-full animate-spin" />
@@ -402,7 +462,7 @@ export default function BattleConnected() {
   if (endedEarly === 'abandoned') {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
-        <MatchPatternBackground />
+        <StudyPatternBackground variant="battleNerds" />
         <div className="max-w-md w-full bg-slate-950/40 border border-white/10 p-8 rounded-2xl text-center relative z-10 backdrop-blur-sm">
           <h2 className="text-xl font-bold text-white mb-2">MATCH CANCELLED</h2>
           <p className="text-white/60 mb-6 text-sm">
@@ -422,7 +482,7 @@ export default function BattleConnected() {
   if (status === 'error') {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
-        <MatchPatternBackground />
+        <StudyPatternBackground variant="battleNerds" />
         <div className="max-w-md w-full bg-red-950/10 border border-red-500/20 p-8 rounded-2xl text-center relative z-10 backdrop-blur-sm">
           <div className="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
             <X className="w-8 h-8 text-red-500" />
@@ -456,10 +516,8 @@ export default function BattleConnected() {
       // zoom scales everything inside, so the height is divided by it to still fill the window.
       style={{ zoom: battleZoom, height: `calc(100dvh / ${battleZoom})` }}
     >
-      <MatchPatternBackground />
+      <StudyPatternBackground variant="battleNerds" />
       
-      {/* Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent pointer-events-none" />
       
       {/* Round Intro Overlay */}
       <AnimatePresence>
@@ -494,132 +552,33 @@ export default function BattleConnected() {
         )}
       </AnimatePresence>
 
-      {/* Header */}
-      <header className="relative z-20 w-full max-w-7xl mx-auto px-4 py-2 md:px-6 md:py-3 flex justify-between items-center shrink-0">
-        <button 
-          onClick={() => navigate('/matchmaking-new')}
-          className="flex items-center gap-2 text-white/40 hover:text-white transition-colors group"
-        >
-          <div className="p-2 rounded-lg bg-white/5 group-hover:bg-white/10 transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-          </div>
-          <span className="text-sm font-medium tracking-wide">EXIT</span>
-        </button>
+      <BattleTopBar
+        roundNumber={currentRoundNumber || roundNumber || 1}
+        totalRounds={totalRounds}
+        subtitle={matchSubtitle}
+        onLeave={() => navigate('/matchmaking-new')}
+      />
 
-        <div className="flex items-center gap-2 px-4 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-full backdrop-blur-md">
-          <div className={`w-2 h-2 rounded-full ${status.includes('connected') || status === 'playing' ? 'bg-green-500 animate-pulse' : 'bg-yellow-500'}`} />
-          <span className="text-xs font-mono text-blue-200 uppercase tracking-wider">
-            {status.replace('_', ' ')}
-          </span>
+      <div className="relative z-10 mt-3 lg:hidden">
+        <BattlePlayersCompact
+          me={{ name: myName, rank: myRank, score: myWins }}
+          opp={{ name: oppName, rank: oppRank, score: oppWins }}
+        />
+      </div>
+
+      {/* Main Arena: your side, the paper, their side */}
+      <main className="relative z-10 grid w-full flex-1 min-h-0 grid-cols-1 items-center gap-10 px-4 pb-4 lg:grid-cols-[260px_minmax(0,1fr)_260px] lg:px-14">
+        <div className="hidden lg:block">
+          <BattlePlayerSide name={myName} rank={myRank} score={myWins} color={BATTLE_COLORS.me} align="start" />
         </div>
-      </header>
 
-      {/* Main Arena */}
-      <main className="relative z-10 w-full max-w-5xl mx-auto px-4 md:px-6 flex flex-col flex-1 min-h-0">
-
-        {/* Score/Status Bar */}
-        <div className="grid grid-cols-3 gap-4 mb-4 items-end shrink-0">
-          {/* Player Stats */}
-          <div className="flex flex-col items-start">
-            {/* Round Win Counter - Large and Prominent */}
-            <div className="mb-1">
-              <motion.div
-                key={`my-wins-${playerRoundWins?.[currentUser || ''] || 0}`}
-                initial={{ scale: 0.5, opacity: 0 }}
-                animate={{ 
-                  scale: shouldAnimateMyWins ? [1, 1.4, 1] : 1,
-                  opacity: 1,
-                }}
-                transition={{ 
-                  duration: 0.6,
-                  ease: "easeOut",
-                  scale: shouldAnimateMyWins ? {
-                    times: [0, 0.3, 1],
-                    duration: 0.6
-                  } : { duration: 0.3 }
-                }}
-                className="text-5xl md:text-6xl font-black text-blue-400 drop-shadow-[0_0_20px_rgba(96,165,250,0.6)]"
-              >
-                {playerRoundWins?.[currentUser || ''] || 0}
-              </motion.div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center shadow-lg shadow-blue-500/20 ring-1 ring-blue-400/30">
-                <span className="font-bold text-lg">{myInitial}</span>
-              </div>
-              <div>
-                <div className="text-xs text-blue-200/50 font-mono mb-0.5">OPERATOR</div>
-                <div className="font-bold text-shadow-glow text-lg">{myName}</div>
-                <RankBadge rank={{ tier: myRank.tier, subRank: myRank.subRank }} size="md" className="mt-2" />
-              </div>
-            </div>
-          </div>
-
-          {/* Timer / Round Indicator */}
-          <div className="flex flex-col items-center pb-2">
-            <div className="text-xs text-white/30 font-mono mb-2 uppercase tracking-widest">
-              ROUND {currentRoundNumber || roundNumber || 0}
-              {phase === 'steps' && totalSteps > 0 && ` • STEP ${currentStepIndex + 1}/${totalSteps}${currentSegment === 'sub' ? ` • SUB ${currentSubStepIndex + 1}` : ''}`}
-            </div>
-            <div className={`text-5xl font-black font-mono tracking-tighter tabular-nums transition-colors duration-300 ${
-              ((phase === 'main_question' && (mainQuestionTimeLeft ?? 60) <= 10) ||
-               (phase === 'steps' && stepOptionsVisible && (stepAnswerTimeLeft ?? 15) <= (currentSegment === 'sub' ? 2 : 5)) ||
-               (phase === 'question' && (timeRemaining ?? 60) <= 10))
-                ? 'text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]' 
-                : 'text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]'
-            }`}>
-              {phase === 'main_question' && mainQuestionTimeLeft !== null
-                ? `${Math.floor(mainQuestionTimeLeft / 60)}:${String(mainQuestionTimeLeft % 60).padStart(2, '0')}`
-                : phase === 'steps' && stepAnswerTimeLeft !== null
-                ? `${stepAnswerTimeLeft}s`
-                : `${Math.floor((timeRemaining ?? 0) / 60)}:${String((timeRemaining ?? 0) % 60).padStart(2, '0')}`
-              }
-            </div>
-          </div>
-
-          {/* Opponent Stats */}
-          <div className="flex flex-col items-end">
-            {/* Round Win Counter - Large and Prominent */}
-            <div className="mb-1">
-              <motion.div
-                key={`opp-wins-${playerRoundWins?.[opponentId || ''] || 0}`}
-                initial={{ scale: 0.5, opacity: 0 }}
-                animate={{ 
-                  scale: shouldAnimateOppWins ? [1, 1.4, 1] : 1,
-                  opacity: 1,
-                }}
-                transition={{ 
-                  duration: 0.6,
-                  ease: "easeOut",
-                  scale: shouldAnimateOppWins ? {
-                    times: [0, 0.3, 1],
-                    duration: 0.6
-                  } : { duration: 0.3 }
-                }}
-                className="text-5xl md:text-6xl font-black text-red-400 drop-shadow-[0_0_20px_rgba(248,113,113,0.6)]"
-              >
-                {playerRoundWins?.[opponentId || ''] || 0}
-              </motion.div>
-            </div>
-            <div className="flex items-center gap-3 flex-row-reverse text-right">
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-lg transition-colors ring-1 ${
-                status === 'playing' || status === 'results' 
-                  ? 'bg-gradient-to-br from-red-600 to-red-800 shadow-red-500/20 ring-red-400/30' 
-                  : 'bg-white/5 ring-white/10'
-              }`}>
-                <span className="font-bold text-lg">{status.includes('connect') ? '?' : oppInitial}</span>
-              </div>
-              <div>
-                <div className="text-xs text-red-200/50 font-mono mb-0.5">TARGET</div>
-                <div className="font-bold text-shadow-glow text-lg">{oppName}</div>
-                <RankBadge rank={{ tier: oppRank.tier, subRank: oppRank.subRank }} size="md" className="mt-2" />
-              </div>
-            </div>
-          </div>
-        </div>
+        <div className="mx-auto flex h-full min-h-0 w-full max-w-[720px] flex-col justify-center gap-5 pt-4">
+        {showTimer && (
+          <BattleTimer label={timerLabel} secondsLeft={timerSeconds} timerKey={timerKey} />
+        )}
 
         {/* Game Content */}
-        <div className="flex-1 min-h-0 relative overflow-y-auto flex items-start justify-center pb-4">
+        <div className="min-h-0 relative overflow-y-auto flex items-start justify-center w-full">
           <AnimatePresence mode="wait">
             {/* CONNECTING STATE */}
             {(status === 'connecting' || status === 'connected' || status === 'both_connected') && (
@@ -663,7 +622,7 @@ export default function BattleConnected() {
                   animate={questionMotionAnimate}
                   exit={questionMotionExit}
                   transition={questionMotionTransition}
-                  className="match-paper w-full max-w-[96rem] mx-auto px-4 md:px-8 lg:px-12"
+                  className="match-paper w-full"
                 >
                   <div className="paper-card mb-4">
                     <div className="paper-meta mb-4">
@@ -760,9 +719,13 @@ export default function BattleConnected() {
                             {currentStep?.options?.filter((o: string) => String(o).trim()).map((option: string, idx: number) => (
                               <button
                                 key={idx}
-                                onClick={() => !answerSubmitted && submitStepAnswer(currentStepIndex, idx)}
+                                onClick={() => {
+                                  if (answerSubmitted) return;
+                                  setPickedOption(`${stepsBodyKey}:${idx}`);
+                                  submitStepAnswer(currentStepIndex, idx);
+                                }}
                                 disabled={answerSubmitted || (stepTimeLeft !== null && stepTimeLeft <= 0)}
-                                className="paper-option"
+                                className={`paper-option${pickedOption === `${stepsBodyKey}:${idx}` ? ' is-picked' : ''}`}
                               >
                                 <div className="flex items-center gap-4">
                                   <div className="paper-option-letter">
@@ -831,7 +794,7 @@ export default function BattleConnected() {
                 animate={questionMotionAnimate}
                 exit={questionMotionExit}
                 transition={questionMotionTransition}
-                className="match-paper w-full max-w-[96rem] mx-auto px-4 md:px-8 lg:px-12"
+                className="match-paper w-full"
               >
                 {/* Question Card */}
                 <div className="paper-card mb-8">
@@ -849,9 +812,13 @@ export default function BattleConnected() {
                   {question.steps?.[0]?.options?.filter(o => String(o).trim()).map((option, idx) => (
                     <button
                       key={idx}
-                      onClick={() => !answerSubmitted && submitAnswer(idx)}
+                      onClick={() => {
+                        if (answerSubmitted) return;
+                        setPickedOption(`${singleQuestionKey}:${idx}`);
+                        submitAnswer(idx);
+                      }}
                       disabled={answerSubmitted}
-                      className="paper-option"
+                      className={`paper-option${pickedOption === `${singleQuestionKey}:${idx}` ? ' is-picked' : ''}`}
                     >
                       <div className="flex items-center gap-4">
                         <div className="paper-option-letter">
@@ -1233,6 +1200,14 @@ export default function BattleConnected() {
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
+        {showAnswerKeysHint && (
+          <div className="text-center text-xs text-white/45">Press A–D to answer</div>
+        )}
+        </div>
+
+        <div className="hidden lg:flex lg:justify-end">
+          <BattlePlayerSide name={oppName} rank={oppRank} score={oppWins} color={BATTLE_COLORS.opp} align="end" />
         </div>
       </main>
     </div>

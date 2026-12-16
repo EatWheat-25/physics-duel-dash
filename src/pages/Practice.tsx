@@ -125,32 +125,27 @@ export default function Practice() {
               <CardContent className="flex flex-col items-center justify-center py-12 space-y-4">
                 <AlertCircle className="w-12 h-12 text-yellow-500" />
                 <p className="text-xl text-yellow-300 font-bold text-center">
-                  Database is Empty
+                  No practice questions yet
                 </p>
                 <p className="text-sm text-gray-300 text-center max-w-md">
-                  The questions table has no data. You need to seed the database first.
+                  There are no questions for this subject and level right now. Try another subject, or check back soon.
                 </p>
 
-                <div className="bg-gray-900/50 p-4 rounded-lg border border-gray-700 w-full max-w-lg mt-4">
-                  <p className="text-xs text-gray-400 font-bold mb-2">TO FIX THIS:</p>
-                  <ol className="text-xs text-gray-300 space-y-2 list-decimal list-inside">
-                    <li>Get your Supabase service role key from Dashboard → Settings → API</li>
-                    <li>Add to .env: <code className="bg-gray-800 px-1 py-0.5 rounded text-yellow-400">SUPABASE_SERVICE_ROLE_KEY=your_key</code></li>
-                    <li>Run: <code className="bg-gray-800 px-1 py-0.5 rounded text-green-400">npm run seed:questions</code></li>
-                  </ol>
-                </div>
-
-                <div className="bg-blue-900/20 p-3 rounded-lg border border-blue-700 w-full max-w-lg mt-2">
-                  <p className="text-xs text-blue-300 text-center">
-                    <strong>Debug Info:</strong> Filters: subject={subject}, level={level || 'any'} | Results: {questions?.length || 0}
-                  </p>
-                  <p className="text-xs text-blue-400 text-center mt-1">
-                    Check browser console for detailed logs
-                  </p>
-                </div>
+                {import.meta.env.DEV && (
+                  <div className="bg-gray-900/50 p-4 rounded-lg border border-gray-700 w-full max-w-lg mt-4">
+                    <p className="text-xs text-gray-400 font-bold mb-2">DEV ONLY: TO SEED QUESTIONS</p>
+                    <ol className="text-xs text-gray-300 space-y-2 list-decimal list-inside">
+                      <li>Set <code className="bg-gray-800 px-1 py-0.5 rounded text-yellow-400">SUPABASE_SERVICE_ROLE_KEY</code> in .env</li>
+                      <li>Run: <code className="bg-gray-800 px-1 py-0.5 rounded text-green-400">npm run seed:questions</code></li>
+                    </ol>
+                    <p className="text-xs text-blue-300 mt-2">
+                      Filters: subject={subject}, level={level || 'any'} | Results: {questions?.length || 0}
+                    </p>
+                  </div>
+                )}
 
                 <Button variant="outline" onClick={() => navigate('/')} className="mt-4">
-                  Go Back
+                  Back to the lobby
                 </Button>
               </CardContent>
             </Card>
