@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown, Handshake, RotateCcw, Target, Trophy, type Luc
 import { ScienceText } from '@/components/chem/ScienceText';
 import { Rank, UserRankData, getNextRank, getRankByPoints } from '@/types/ranking';
 import { cn } from '@/lib/utils';
+import { GAUGE_STYLES, GaugeDesign, type GaugeDesignId } from '@/components/results/GaugeDesigns';
 import { RANK_VARIANTS, type RankVariant, type RankView } from '@/components/results/RankProgressVariants';
 
 interface MatchStats {
@@ -39,7 +40,7 @@ interface QuestionReportRow {
 }
 
 /** a = clean card, b = head-to-head, c = big headline. */
-export type ResultsDesign = 'a' | 'b' | 'c' | 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c6' | 'c7' | 'c8';
+export type ResultsDesign = 'a' | 'b' | 'c' | 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c6' | 'c7' | 'c8' | GaugeDesignId;
 
 /** Rank progress style used by each big-headline variant. */
 const C_VARIANTS: Partial<Record<ResultsDesign, RankVariant>> = {
@@ -166,7 +167,7 @@ function useResultModel(props: PostMatchResultsProps, revealed: boolean) {
     outcome, tone: TONES[outcome], delta, currentPoints, previousPoints, currentRank, previousRank, nextRank, promoted, demoted,
     progressNow, progressBefore, pointsToNext, animatedPoints, rounds, myAccuracy, oppAccuracy,
     roundsWon, roundsLost, modeLabel, headline, isBotMatch, botMinAccuracyPct,
-    myScore: matchStats.playerScore, oppScore: matchStats.opponentScore,
+    myScore: matchStats.playerScore, oppScore: matchStats.opponentScore, myTotal: matchStats.totalQuestions,
     username: userData.username,
   };
 }
@@ -623,7 +624,19 @@ const PostMatchResults: React.FC<PostMatchResultsProps> = (props) => {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#0b0d12] px-4 py-10 font-sans text-white antialiased md:py-16">
       <Backdrop rgb={m.tone.rgb} />
-      {design === 'b' ? (
+      {design in GAUGE_STYLES ? (
+        <GaugeDesign
+          id={design as GaugeDesignId}
+          m={m}
+          revealed={revealed}
+          actions={
+            <>
+              <SecondaryButton onClick={props.onContinue}>Continue <ArrowRight size={16} /></SecondaryButton>
+              <PrimaryButton onClick={props.onPlayAgain ?? props.onContinue}><RotateCcw size={16} /> Play again</PrimaryButton>
+            </>
+          }
+        />
+      ) : design === 'b' ? (
         <DesignB m={m} props={props} revealed={revealed} />
       ) : design === 'c' || C_VARIANTS[design] ? (
         <DesignC m={m} props={props} revealed={revealed} variant={C_VARIANTS[design]} />

@@ -6,7 +6,8 @@ import { getRankByPoints } from '@/types/ranking'
  * Local-dev only: renders the match end screen with sample data so it can be checked
  * without playing a match. Use ?o=win | loss | draw | promo | bot-win | bot-loss
  * and &design=a | b | c | c1..c8 (a = clean card, b = head-to-head, c = big headline,
- * c1..c8 = big headline with different rank progress styles).
+ * c1..c8 = big headline with different rank progress styles, g1..g8 = gauge designs),
+ * and &rank=bronze | silver | gold | platinum | diamond | ruby to try each rank's colour.
  */
 
 const DESIGNS: { id: ResultsDesign; name: string }[] = [
@@ -21,7 +22,29 @@ const DESIGNS: { id: ResultsDesign; name: string }[] = [
   { id: 'c6', name: 'C6 Badge' },
   { id: 'c7', name: 'C7 RP gain' },
   { id: 'c8', name: 'C8 Steps' },
+  { id: 'g1', name: 'G1' },
+  { id: 'g2', name: 'G2' },
+  { id: 'g3', name: 'G3' },
+  { id: 'g4', name: 'G4' },
+  { id: 'g5', name: 'G5' },
+  { id: 'g6', name: 'G6' },
+  { id: 'g7', name: 'G7' },
+  { id: 'g8', name: 'G8' },
 ]
+
+// The switcher shows the newest gauge designs and C3, the one they were built from.
+// The older designs still open by their address (design=a, b, c, c1 to c8).
+const SHOWN = ['c3', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8']
+
+// ?rank= moves the sample player into that tier, to see the arc colour for each rank.
+const TIERS: Record<string, { base: number; min: number }> = {
+  bronze: { base: 60, min: 0 },
+  silver: { base: 180, min: 100 },
+  gold: { base: 330, min: 249 },
+  platinum: { base: 520, min: 450 },
+  diamond: { base: 880, min: 800 },
+  ruby: { base: 1400, min: 1250 },
+}
 
 const report = [
   { title: 'Projectile launched from a cliff', p1: [3, 3], p2: [1, 3] },
@@ -58,7 +81,10 @@ export default function DevResultsPreview() {
   const [params] = useSearchParams()
   const key = (params.get('o') ?? 'win') as keyof typeof scenarios
   const s = scenarios[key] ?? scenarios.win
-  const rank = getRankByPoints(s.points)
+  const tierKey = params.get('rank') ?? ''
+  const tier = TIERS[tierKey]
+  const points = tier ? (key === 'promo' ? tier.min + 4 : tier.base) : s.points
+  const rank = getRankByPoints(points)
   const designParam = params.get('design')
   const design: ResultsDesign = DESIGNS.find((d) => d.id === designParam)?.id ?? 'a'
   const rounds = 'bot' in s ? [] : key === 'draw' ? drawReport : report
@@ -66,7 +92,7 @@ export default function DevResultsPreview() {
   return (
     <>
     <PostMatchResults
-      key={`${key}-${design}`}
+      key={`${key}-${design}-${tierKey}`}
       design={design}
       matchStats={{
         totalQuestions: s.total,
@@ -80,7 +106,7 @@ export default function DevResultsPreview() {
       }}
       userData={{
         username: 'Preview',
-        currentPoints: s.points,
+        currentPoints: points,
         currentRank: { tier: rank.tier, subRank: rank.subRank },
         winStreak: 0,
         totalMatches: 0,
@@ -97,27 +123,34 @@ export default function DevResultsPreview() {
       botMinAccuracyPct={65}
       challengeLabel="Solo Challenge"
     />
-    <PreviewSwitcher current={key} design={design} />
+    <PreviewSwitcher current={key} design={design} tier={tierKey} />
     </>
   )
 }
 
-function PreviewSwitcher({ current, design }: { current: string; design: ResultsDesign }) {
+function PreviewSwitcher({ current, design, tier }: { current: string; design: ResultsDesign; tier: string }) {
   const pill = (active: boolean) =>
     `rounded-full px-3 py-1 text-xs transition ${active ? 'bg-white text-slate-950' : 'text-white/60 hover:text-white'}`
+  const to = (o: string, d: string, r: string) => `?o=${o}&design=${d}${r ? `&rank=${r}` : ''}`
   return (
     <div className="fixed bottom-4 left-1/2 z-50 flex w-[min(96vw,760px)] -translate-x-1/2 flex-col items-center gap-1 rounded-2xl border border-white/10 bg-black/75 p-1.5 font-sans backdrop-blur">
       <div className="flex flex-wrap justify-center gap-1">
-        {DESIGNS.map((d) => (
-          <Link key={d.id} to={`?o=${current}&design=${d.id}`} className={pill(d.id === design)}>
+        {DESIGNS.filter((d) => SHOWN.includes(d.id) || d.id === design).map((d) => (
+          <Link key={d.id} to={to(current, d.id, tier)} className={pill(d.id === design)}>
             {d.name}
           </Link>
         ))}
       </div>
       <div className="flex flex-wrap justify-center gap-1 border-t border-white/10 pt-1">
         {Object.keys(scenarios).map((o) => (
-          <Link key={o} to={`?o=${o}&design=${design}`} className={pill(o === current)}>
+          <Link key={o} to={to(o, design, tier)} className={pill(o === current)}>
             {o}
+          </Link>
+        ))}
+        <span className="mx-1 h-4 w-px self-center bg-white/15" />
+        {Object.keys(TIERS).map((r) => (
+          <Link key={r} to={to(current, design, r === tier ? '' : r)} className={pill(r === tier)}>
+            {r}
           </Link>
         ))}
       </div>
