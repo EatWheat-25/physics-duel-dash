@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown, Handshake, RotateCcw, Target, Trophy, type Luc
 import { ScienceText } from '@/components/chem/ScienceText';
 import { Rank, UserRankData, getNextRank, getRankByPoints } from '@/types/ranking';
 import { cn } from '@/lib/utils';
+import { RANK_VARIANTS, type RankVariant, type RankView } from '@/components/results/RankProgressVariants';
 
 interface MatchStats {
   totalQuestions: number;
@@ -38,7 +39,14 @@ interface QuestionReportRow {
 }
 
 /** a = clean card, b = head-to-head, c = big headline. */
-export type ResultsDesign = 'a' | 'b' | 'c';
+export type ResultsDesign = 'a' | 'b' | 'c' | 'c1' | 'c2' | 'c3' | 'c4' | 'c5' | 'c6' | 'c7' | 'c8';
+
+/** Rank progress style used by each big-headline variant. */
+const C_VARIANTS: Partial<Record<ResultsDesign, RankVariant>> = {
+  c1: 'ring', c2: 'pips', c3: 'arc', c4: 'ladder', c5: 'track', c6: 'badge', c7: 'gain', c8: 'steps',
+};
+/** These are big pictures, so they sit right under the headline. The flat ones sit under the rounds. */
+const C_RANK_ON_TOP: RankVariant[] = ['ring', 'pips', 'arc', 'badge'];
 
 interface PostMatchResultsProps {
   matchStats: MatchStats;
@@ -155,7 +163,7 @@ function useResultModel(props: PostMatchResultsProps, revealed: boolean) {
     : outcome === 'win' ? 'You won' : outcome === 'loss' ? 'You lost' : 'Draw';
 
   return {
-    outcome, tone: TONES[outcome], delta, currentPoints, currentRank, nextRank, promoted, demoted,
+    outcome, tone: TONES[outcome], delta, currentPoints, previousPoints, currentRank, previousRank, nextRank, promoted, demoted,
     progressNow, progressBefore, pointsToNext, animatedPoints, rounds, myAccuracy, oppAccuracy,
     roundsWon, roundsLost, modeLabel, headline, isBotMatch, botMinAccuracyPct,
     myScore: matchStats.playerScore, oppScore: matchStats.opponentScore,
@@ -499,9 +507,17 @@ function DesignB({ m, props, revealed }: { m: Model; props: PostMatchResultsProp
 /* C. Big headline                                                     */
 /* ------------------------------------------------------------------ */
 
-function DesignC({ m, props, revealed }: { m: Model; props: PostMatchResultsProps; revealed: boolean }) {
+function DesignC({ m, props, revealed, variant }: { m: Model; props: PostMatchResultsProps; revealed: boolean; variant?: RankVariant }) {
   const rise = useRise();
   const prefersReducedMotion = useReducedMotion();
+  const RankPart = variant ? RANK_VARIANTS[variant] : null;
+  const rankOnTop = !!variant && C_RANK_ON_TOP.includes(variant);
+  const rankView: RankView = {
+    current: m.currentRank, previous: m.previousRank, next: m.nextRank, points: m.currentPoints,
+    previousPoints: m.previousPoints, delta: m.delta, progressNow: m.progressNow, progressBefore: m.progressBefore,
+    pointsToNext: m.pointsToNext, promoted: m.promoted, demoted: m.demoted, revealed,
+    toneRgb: m.tone.rgb, toneText: m.tone.text,
+  };
 
   return (
     <main className="relative mx-auto flex min-h-[calc(100vh-8rem)] w-full max-w-[640px] flex-col justify-center">
@@ -530,6 +546,12 @@ function DesignC({ m, props, revealed }: { m: Model; props: PostMatchResultsProp
         {m.isBotMatch && <span className="text-white/45"> · {m.botMinAccuracyPct}% needed</span>}
       </motion.div>
 
+      {RankPart && rankOnTop && (
+        <motion.div {...rise(0.3)} className="mt-8">
+          <RankPart v={rankView} />
+        </motion.div>
+      )}
+
       {m.rounds.length > 0 && (
         <motion.div {...rise(0.3)} className="mx-auto mt-8 w-full max-w-[420px]">
           <div className="flex gap-1.5">
@@ -552,6 +574,13 @@ function DesignC({ m, props, revealed }: { m: Model; props: PostMatchResultsProp
         </motion.div>
       )}
 
+      {RankPart && !rankOnTop && (
+        <motion.div {...rise(0.4)} className="mt-9">
+          <RankPart v={rankView} />
+        </motion.div>
+      )}
+
+      {!RankPart && (
       <motion.div {...rise(0.4)} className="mx-auto mt-8 w-full max-w-[420px]">
         <div className="flex items-center justify-center gap-2 text-sm text-white/70">
           <RankEmblem rank={m.currentRank} className="h-6 w-6" />
@@ -563,6 +592,7 @@ function DesignC({ m, props, revealed }: { m: Model; props: PostMatchResultsProp
         </div>
         <ProgressBar m={m} revealed={revealed} className="mt-3" />
       </motion.div>
+      )}
 
       <motion.div {...rise(0.5)} className="mx-auto mt-10 grid w-full max-w-[420px] grid-cols-2 gap-3">
         <SecondaryButton onClick={props.onContinue}>Continue <ArrowRight size={16} /></SecondaryButton>
@@ -595,8 +625,8 @@ const PostMatchResults: React.FC<PostMatchResultsProps> = (props) => {
       <Backdrop rgb={m.tone.rgb} />
       {design === 'b' ? (
         <DesignB m={m} props={props} revealed={revealed} />
-      ) : design === 'c' ? (
-        <DesignC m={m} props={props} revealed={revealed} />
+      ) : design === 'c' || C_VARIANTS[design] ? (
+        <DesignC m={m} props={props} revealed={revealed} variant={C_VARIANTS[design]} />
       ) : (
         <DesignA m={m} props={props} revealed={revealed} />
       )}
