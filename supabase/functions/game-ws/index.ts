@@ -2030,6 +2030,68 @@ const STEP_READING_SECONDS = 5
 // this long before the options open are refused.
 const READING_TIME_TOLERANCE_MS = 2000
 
+// Fair play: what the player's browser reports about leaving the tab. Players may leave freely;
+// this is only recorded (match_step_focus_v1) and scored in an admin-only report.
+type FocusReport = { awayMs: number; leaves: number; firstLeaveMs: number | null; mainAwayMs: number }
+
+function clampMs(value: unknown, max: number): number {
+  const n = Number(value)
+  if (!Number.isFinite(n) || n < 0) return 0
+  return Math.min(Math.round(n), max)
+}
+
+function parseFocusReport(raw: any): FocusReport | null {
+  if (!raw || typeof raw !== 'object') return null
+  const first = raw.firstLeaveMs
+  return {
+    awayMs: clampMs(raw.awayMs, 600_000),
+    leaves: clampMs(raw.leaves, 100),
+    firstLeaveMs: first === null || first === undefined ? null : clampMs(first, 600_000),
+    mainAwayMs: clampMs(raw.mainAwayMs, 3_600_000),
+  }
+}
+
+// Best-effort: never blocks or fails the answer.
+function recordStepFocus(
+  supabase: ReturnType<typeof createClient>,
+  row: {
+    matchId: string; roundIndex: number; questionId: string | null; playerId: string
+    stepIndex: number; segment: 'main' | 'sub'; subStepIndex: number; isCorrect: boolean
+    segmentEndsAt: string | null; focus: FocusReport | null
+  }
+): void {
+  if (isBotId(row.playerId)) return
+  let answerMs: number | null = null
+  if (row.segmentEndsAt) {
+    const endsAt = new Date(row.segmentEndsAt).getTime()
+    if (Number.isFinite(endsAt)) {
+      const optionsOpenAt = endsAt - (STEP_SECONDS - STEP_READING_SECONDS) * 1000
+      answerMs = Math.max(0, Date.now() - optionsOpenAt)
+    }
+  }
+  const f = row.focus
+  void (supabase
+    .from('match_step_focus_v1')
+    .upsert({
+      match_id: row.matchId,
+      round_index: row.roundIndex,
+      question_id: row.questionId,
+      player_id: row.playerId,
+      step_index: row.stepIndex,
+      segment: row.segment,
+      sub_step_index: row.subStepIndex,
+      is_correct: row.isCorrect,
+      answer_ms: answerMs,
+      away_ms: f?.awayMs ?? 0,
+      leaves: f?.leaves ?? 0,
+      first_leave_ms: f?.firstLeaveMs ?? null,
+      main_away_ms: f?.mainAwayMs ?? 0,
+    } as any, { onConflict: 'match_id,round_index,player_id,step_index,segment,sub_step_index', ignoreDuplicates: true }) as any)
+    .then(({ error }: any) => {
+      if (error) console.warn(`[${row.matchId}] fair-play focus insert failed:`, error.message ?? error)
+    })
+}
+
 /** True when an answer arrives in the step's reading time, before its options are shown. */
 function isInReadingTime(stepEndsAt: string | null | undefined): boolean {
   if (!stepEndsAt) return false
@@ -3220,7 +3282,8 @@ async function handleStepAnswer(
   subStepIndex: number,
   answerIndex: number,
   socket: WebSocket,
-  supabase: ReturnType<typeof createClient>
+  supabase: ReturnType<typeof createClient>,
+  focus: FocusReport | null = null
 ): Promise<void> {
   const state = gameStates.get(matchId)
   // An early player answers steps while the round (and opponent) is still on the main question;
@@ -3425,6 +3488,26 @@ async function handleStepAnswer(
         sendToPlayer(matchId, playerId, resyncEvent, socket)
       }
       return
+    }
+
+    // Fair play record for this answer (skip answers the database treated as timed out).
+    if (!r?.already_completed) {
+      const endsAtStr = progress.segment_ends_at ? String(progress.segment_ends_at) : null
+      const timedOut = endsAtStr ? Date.now() > new Date(endsAtStr).getTime() : false
+      if (!timedOut) {
+        recordStepFocus(supabase, {
+          matchId,
+          roundIndex: Number((progress as any).round_index ?? Math.max(0, (state.roundNumber || 1) - 1)),
+          questionId: ((progress as any).question_id ?? state.currentQuestion?.id ?? null) as string | null,
+          playerId,
+          stepIndex: canonicalStepIndex,
+          segment: canonicalSegment,
+          subStepIndex: canonicalSubStepIndex,
+          isCorrect,
+          segmentEndsAt: endsAtStr,
+          focus,
+        })
+      }
     }
 
     // Completed all parts for this player
@@ -4539,7 +4622,7 @@ Deno.serve(async (req) => {
         const subIdx = (typeof message.subStepIndex === 'number' && Number.isFinite(message.subStepIndex))
           ? message.subStepIndex
           : 0
-        await handleStepAnswer(matchId, user.id, message.stepIndex, seg, subIdx, message.answerIndex, socket, supabase)
+        await handleStepAnswer(matchId, user.id, message.stepIndex, seg, subIdx, message.answerIndex, socket, supabase, parseFocusReport(message.focus))
       } else if (message.type === 'SUBMIT_SEGMENT_ANSWER') {
         console.log(`[${matchId}] Processing SUBMIT_SEGMENT_ANSWER from user ${user.id}`)
         const seg = (message.segment === 'sub' ? 'sub' : 'main') as 'main' | 'sub'
@@ -4552,7 +4635,7 @@ Deno.serve(async (req) => {
         const ansIdx = (typeof message.answerIndex === 'number' && Number.isFinite(message.answerIndex))
           ? message.answerIndex
           : (typeof message.answer === 'number' ? message.answer : 0)
-        await handleStepAnswer(matchId, user.id, stepIdx, seg, subIdx, ansIdx, socket, supabase)
+        await handleStepAnswer(matchId, user.id, stepIdx, seg, subIdx, ansIdx, socket, supabase, parseFocusReport(message.focus))
       } else if (message.type === 'SUBMIT_ANSWER') {
         console.log(`[${matchId}] Processing SUBMIT_ANSWER from user ${user.id}`)
         // Check if we're in step phase - if so, route to step handler

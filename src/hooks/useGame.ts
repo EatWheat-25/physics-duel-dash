@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { supabase, SUPABASE_URL } from '@/integrations/supabase/client'
 import type { MatchRow } from '@/types/schema'
 import { mapRawToQuestion } from '@/utils/questionMapper'
+import { useFocusTracker } from '@/hooks/useFocusTracker'
 
 // How the server ended a match early, read from a matches row (null = still normal).
 function endedEarlyFromRow(row: any): 'abandoned' | 'forfeit' | null {
@@ -174,6 +175,14 @@ export function useGame(match: MatchRow | null) {
     earlyAnswerRequestedBy: []
   })
 
+  // Fair play: measures time spent in other tabs during each step (sent with the answer).
+  const getFocusReport = useFocusTracker(
+    state.phase,
+    state.currentRoundId ?? String(state.currentRoundNumber),
+    state.phase === 'steps'
+      ? `${state.currentRoundId}:${state.currentStepIndex}:${state.currentSegment}:${state.currentSubStepIndex}`
+      : null
+  )
   const wsRef = useRef<WebSocket | null>(null)
   const heartbeatRef = useRef<number | null>(null)
   const matchIdRef = useRef<string | null>(null)
@@ -1570,7 +1579,8 @@ export function useGame(match: MatchRow | null) {
           type: 'SUBMIT_SEGMENT_ANSWER',
           stepIndex: prev.currentStepIndex,
           segment: prev.currentSegment,
-          answerIndex: answerIndex
+          answerIndex: answerIndex,
+          focus: getFocusReport()
         }
         console.log('[useGame] Sending SUBMIT_SEGMENT_ANSWER:', submitMessage)
         ws.send(JSON.stringify(submitMessage))
@@ -1799,7 +1809,8 @@ export function useGame(match: MatchRow | null) {
         stepIndex,
         segment: prev.currentSegment,
         subStepIndex: prev.currentSubStepIndex,
-        answerIndex
+        answerIndex,
+        focus: getFocusReport()
       }
       console.log('[useGame] Sending SUBMIT_STEP_ANSWER:', submitMessage)
       ws.send(JSON.stringify(submitMessage))

@@ -95,3 +95,14 @@ export function playMatchFoundSound() {
     40
   );
 }
+
+// Soft two-note chime when a new step starts while the player is in another tab or app.
+export function playStepReadySound() {
+  playSequence(
+    [
+      { freq: 660, durationMs: 140, volume: 0.12, type: 'sine' },
+      { freq: 880, durationMs: 220, volume: 0.13, type: 'sine' },
+    ],
+    30
+  );
+}
