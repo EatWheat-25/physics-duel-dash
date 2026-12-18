@@ -208,8 +208,10 @@ export default function MatchResults() {
     totalQuestions: mySide.total_parts,
     correctAnswers: mySide.correct_parts,
     wrongAnswers: Math.max(0, mySide.total_parts - mySide.correct_parts),
-    playerScore: matchMeta?.player1_id === user.id ? (matchMeta?.player1_score ?? 0) : (matchMeta?.player2_score ?? 0),
-    opponentScore: matchMeta?.player1_id === user.id ? (matchMeta?.player2_score ?? 0) : (matchMeta?.player1_score ?? 0),
+    // finish_match decides the winner by correct parts, and matches.player*_score is no longer
+    // written by the current match flow (it stays 0), so show the saved correct-part counts.
+    playerScore: mySide.correct_parts,
+    opponentScore: oppSide.correct_parts,
     pointsEarned: mySide.delta,
     won: mySide.outcome === 'win',
     outcome: mySide.outcome,
