@@ -1,6 +1,7 @@
 import type { QuestionSubject } from '@/types/questions'
+import { isQuestionLevel, levelLabel } from '@/lib/levels'
 
-export type CampaignLevel = 'A1' | 'A2'
+export type CampaignLevel = 'A1' | 'A2' | 'M1' | 'S1'
 export type CampaignTopicKind = 'chapter' | 'topicTag'
 
 export interface CampaignTopicOption {
@@ -28,6 +29,8 @@ export const CAMPAIGN_SUBJECT_LABELS: Record<QuestionSubject, string> = {
 export const CAMPAIGN_LEVEL_LABELS: Record<CampaignLevel, string> = {
   A1: 'A1',
   A2: 'A2',
+  M1: levelLabel('M1'),
+  S1: levelLabel('S1'),
 }
 
 const PHYSICS_CHAPTERS: string[] = [
@@ -86,13 +89,29 @@ const MATH_A2_CHAPTERS: string[] = [
   'Complex Numbers',
 ]
 
+const MATH_M1_CHAPTERS: string[] = [
+  'M1: Forces and equilibrium',
+  'M1: Kinematics of motion in a straight line',
+  'M1: Momentum',
+  "M1: Newton's laws of motion",
+  'M1: Energy, work and power',
+]
+
+const MATH_S1_CHAPTERS: string[] = [
+  'S1: Representation of data',
+  'S1: Permutations and combinations',
+  'S1: Probability',
+  'S1: Discrete random variables',
+  'S1: The normal distribution',
+]
+
 export const getCampaignFallbackTopics = (
   subject: QuestionSubject,
   level: CampaignLevel
 ): CampaignTopicOption[] => {
   const chapters =
     subject === 'math'
-      ? (level === 'A1' ? MATH_A1_CHAPTERS : MATH_A2_CHAPTERS)
+      ? { A1: MATH_A1_CHAPTERS, A2: MATH_A2_CHAPTERS, M1: MATH_M1_CHAPTERS, S1: MATH_S1_CHAPTERS }[level]
       : subject === 'chemistry'
         ? CHEMISTRY_CHAPTERS
         : PHYSICS_CHAPTERS
@@ -112,7 +131,7 @@ export const isCampaignSelectionState = (value: unknown): value is CampaignSelec
   return (
     candidate.mode === 'campaign' &&
     (candidate.subject === 'math' || candidate.subject === 'physics' || candidate.subject === 'chemistry') &&
-    (candidate.level === 'A1' || candidate.level === 'A2') &&
+    isQuestionLevel(candidate.level) &&
     (candidate.topicKind === 'chapter' || candidate.topicKind === 'topicTag') &&
     typeof candidate.topicValue === 'string' &&
     candidate.topicValue.trim().length > 0 &&

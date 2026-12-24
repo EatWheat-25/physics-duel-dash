@@ -107,7 +107,7 @@ const QUESTIONS_MAX_PAGES = 50;
 
 type QuestionFilter = {
   subject: 'all' | 'math' | 'physics' | 'chemistry';
-  level: 'all' | 'A1' | 'A2';
+  level: 'all' | 'A1' | 'A2' | 'M1' | 'S1';
   difficulty: 'all' | 'easy' | 'medium' | 'hard';
   rankTier: string;
   done: 'all' | 'done' | 'pending';
@@ -116,7 +116,7 @@ type QuestionFilter = {
 type BulkEditState = {
   subject: 'keep' | 'math' | 'physics' | 'chemistry';
   chapter: string;
-  level: 'keep' | 'A1' | 'A2';
+  level: 'keep' | 'A1' | 'A2' | 'M1' | 'S1';
   difficulty: 'keep' | 'easy' | 'medium' | 'hard';
   mainQuestionTimerSeconds: string;
 };
@@ -217,7 +217,7 @@ type QuestionForm = {
   title: string;
   subject: 'math' | 'physics' | 'chemistry';
   chapter: string;
-  level: 'A1' | 'A2';
+  level: 'A1' | 'A2' | 'M1' | 'S1';
   difficulty: 'easy' | 'medium' | 'hard';
   rankTier: string;
   isEnabled: boolean;
@@ -2874,7 +2874,7 @@ export default function AdminQuestions() {
                       <SelectContent className="bg-gray-900 border-white/10 text-white">
                         <SelectItem value="all">All</SelectItem>
                         <SelectItem value="A1">A1</SelectItem>
-                        <SelectItem value="A2">A2</SelectItem>
+                        <SelectItem value="A2">A2</SelectItem><SelectItem value="M1">M1</SelectItem><SelectItem value="S1">S1</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -3190,7 +3190,7 @@ export default function AdminQuestions() {
                         <SelectContent className="bg-gray-900 border-white/10 text-white">
                           <SelectItem value="keep">No change</SelectItem>
                           <SelectItem value="A1">A1</SelectItem>
-                          <SelectItem value="A2">A2</SelectItem>
+                          <SelectItem value="A2">A2</SelectItem><SelectItem value="M1">M1</SelectItem><SelectItem value="S1">S1</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -3611,7 +3611,7 @@ export default function AdminQuestions() {
                             <SelectTrigger className={glassInput}><SelectValue /></SelectTrigger>
                             <SelectContent className="bg-gray-900 border-white/10 text-white">
                               <SelectItem value="A1">A1</SelectItem>
-                              <SelectItem value="A2">A2</SelectItem>
+                              <SelectItem value="A2">A2</SelectItem><SelectItem value="M1">M1</SelectItem><SelectItem value="S1">S1</SelectItem>
                             </SelectContent>
                           </Select>
                         </div>

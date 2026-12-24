@@ -73,7 +73,7 @@ for tp in lib.TEMPLATES:
             secs = {"easy": 45, "medium": 60, "hard": 75}[tp["difficulty"]] * marks
             questions.append({
                 "title": f"{comp}: {tp['title']} (#{made})", "subject": "math", "chapter": tp["topic"],
-                "level": "A2" if comp == "P3" else "A1", "difficulty": tp["difficulty"], "rank_tier": None, "stem": tidy(stem),
+                "level": {"P1": "A1", "P3": "A2"}.get(comp, comp), "difficulty": tp["difficulty"], "rank_tier": None, "stem": tidy(stem),
                 "total_marks": marks,
                 "topic_tags": [comp.lower(), slug(chapter), "template", "maths_batch_02", f"archetype_mb2_{tid}"],
                 "steps": built, "image_url": None, "main_question_timer_seconds": min(360, max(90, secs)), "graph": None,

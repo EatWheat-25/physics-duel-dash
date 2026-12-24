@@ -1,3 +1,4 @@
+import { levelLabel as levelLabelFor } from '@/lib/levels';
 import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import {
   AnimatePresence,
@@ -232,7 +233,7 @@ export default function Home() {
         ? 'Chemistry'
         : 'Physics'
     : '';
-  const levelLabel = mmLevel ? (mmLevel === 'Both' ? 'AS + A2' : mmLevel) : '';
+  const levelLabel = mmLevel ? levelLabelFor(mmLevel) : '';
 
   useEffect(() => {
     if (onboardingStatus !== 'complete') return;

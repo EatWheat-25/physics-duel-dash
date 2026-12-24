@@ -14,7 +14,7 @@ import type { GraphColor, GraphConfig, GraphPoint } from '@/types/question-contr
 // ============================================================================
 
 export type QuestionSubject = 'math' | 'physics' | 'chemistry';
-export type QuestionLevel = 'A1' | 'A2';
+export type QuestionLevel = 'A1' | 'A2' | 'M1' | 'S1';
 export type QuestionDifficulty = 'easy' | 'medium' | 'hard';
 export type RankTier = 'Bronze' | 'Silver' | 'Gold' | 'Diamond' | 'Unbeatable' | 'Pocket Calculator';
 
@@ -285,8 +285,8 @@ export function validateQuestion(question: StepBasedQuestion): string[] {
     errors.push('Question chapter is required');
   }
 
-  if (!['A1', 'A2'].includes(question.level)) {
-    errors.push('Question level must be A1 or A2');
+  if (!['A1', 'A2', 'M1', 'S1'].includes(question.level)) {
+    errors.push('Question level must be A1, A2, M1 or S1');
   }
 
   if (!['easy', 'medium', 'hard'].includes(question.difficulty)) {

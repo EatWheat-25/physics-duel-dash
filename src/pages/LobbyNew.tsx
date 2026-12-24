@@ -19,7 +19,7 @@ import { playMatchStartSound } from '@/utils/matchSounds';
 import { PREMIUM_EASE, SOFT_SPRING, blurCrossfade, tapPress } from '@/lib/motion';
 
 type Subject = 'physics' | 'math' | 'chemistry';
-type Grade = 'A1' | 'A2' | 'Both';
+type Grade = 'A1' | 'A2' | 'M1' | 'S1' | 'Both';
 
 /** Glass card with spring entrance/hover and a cursor-following light sheen. */
 function SheenCard({
@@ -91,6 +91,16 @@ const grades = [
   { id: 'A2' as Grade, name: 'A2 Level', description: 'A2 Level Only' },
   { id: 'Both' as Grade, name: 'AS + A2', description: 'Both Levels' },
 ];
+
+// Maths: A1 is Pure 1, A2 is Pure 3; Mechanics and Statistics are their own categories.
+const mathGrades = [
+  { id: 'A1' as Grade, name: 'AS Level (A1)', description: 'Pure Mathematics 1 (P1)' },
+  { id: 'A2' as Grade, name: 'A2 Level', description: 'Pure Mathematics 3 (P3)' },
+  { id: 'M1' as Grade, name: 'Mechanics', description: 'Mechanics 1 (M1)' },
+  { id: 'S1' as Grade, name: 'Statistics', description: 'Probability & Statistics 1 (S1)' },
+];
+
+const gradesFor = (subject: Subject | null) => (subject === 'math' ? mathGrades : grades);
 
 export default function LobbyNew() {
   const navigate = useNavigate();
@@ -386,8 +396,8 @@ export default function LobbyNew() {
                   </motion.p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {grades.map((grade, index) => (
+                <div className={`grid grid-cols-1 ${selectedSubject === 'math' ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-6`}>
+                  {gradesFor(selectedSubject).map((grade, index) => (
                     <SheenCard
                       key={grade.id}
                       onClick={() => handleGradeSelect(grade.id)}
@@ -486,7 +496,7 @@ export default function LobbyNew() {
                           boxShadow: '0 0 20px rgba(59, 130, 246, 0.5)',
                         }}
                       >
-                        {grades.find(g => g.id === selectedGrade)?.name}
+                        {[...gradesFor(selectedSubject), ...grades].find(g => g.id === selectedGrade)?.name}
                       </motion.div>
                     )}
                   </div>

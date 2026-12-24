@@ -13,7 +13,7 @@ import SpaceBackground from '@/components/SpaceBackground';
 
 type QuestionFilter = {
   subject: 'all' | 'math' | 'physics' | 'chemistry';
-  level: 'all' | 'A1' | 'A2';
+  level: 'all' | 'A1' | 'A2' | 'M1' | 'S1';
   difficulty: 'all' | 'easy' | 'medium' | 'hard';
 };
 
@@ -396,6 +396,8 @@ export default function AdminDashboard() {
                       <SelectItem value="all">All</SelectItem>
                       <SelectItem value="A1">A1</SelectItem>
                       <SelectItem value="A2">A2</SelectItem>
+                      <SelectItem value="M1">M1</SelectItem>
+                      <SelectItem value="S1">S1</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

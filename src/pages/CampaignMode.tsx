@@ -27,6 +27,7 @@ import {
 } from '@/lib/campaignMode'
 import { getRankByPoints, type Rank } from '@/types/ranking'
 import type { QuestionSubject } from '@/types/questions'
+import { isQuestionLevel, levelsForSubject } from '@/lib/levels'
 
 type CampaignPrefillState = Partial<CampaignSelectionState>
 
@@ -79,6 +80,16 @@ const levelOptions: Array<{
     title: 'A2',
     description: 'A2-level campaign questions',
   },
+  {
+    id: 'M1',
+    title: 'Mechanics',
+    description: 'M1 campaign questions',
+  },
+  {
+    id: 'S1',
+    title: 'Statistics',
+    description: 'S1 campaign questions',
+  },
 ]
 
 const makeTopicKey = (option: Pick<CampaignTopicOption, 'kind' | 'value'>) => `${option.kind}:${option.value}`
@@ -109,7 +120,8 @@ export default function CampaignMode() {
     prefill.subject === 'math' || prefill.subject === 'physics' || prefill.subject === 'chemistry'
       ? prefill.subject
       : null
-  const prefilledLevel: CampaignLevel = prefill.level === 'A2' ? 'A2' : 'A1'
+  const prefilledLevel: CampaignLevel = 
+    isQuestionLevel(prefill.level) && levelsForSubject(prefilledSubject).includes(prefill.level) ? prefill.level : 'A1'
   const prefilledTopicKey =
     (prefill.topicKind === 'chapter' || prefill.topicKind === 'topicTag') &&
     typeof prefill.topicValue === 'string' &&
@@ -352,7 +364,10 @@ export default function CampaignMode() {
                       <motion.button
                         key={card.id}
                         type="button"
-                        onClick={() => setSubject(card.id)}
+                        onClick={() => {
+                          setSubject(card.id)
+                          if (!levelsForSubject(card.id).includes(level)) setLevel('A1')
+                        }}
                         className={`relative overflow-hidden rounded-[1.75rem] border p-5 text-left transition-all ${
                           active
                             ? 'border-white/30 bg-white/[0.09]'
@@ -381,7 +396,7 @@ export default function CampaignMode() {
                   2. Choose level
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {levelOptions.map((option) => {
+                  {levelOptions.filter((option) => levelsForSubject(subject).includes(option.id)).map((option) => {
                     const active = option.id === level
                     return (
                       <button

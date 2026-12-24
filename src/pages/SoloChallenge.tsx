@@ -17,6 +17,7 @@ import {
   type CampaignSelectionState,
   type CampaignTopicKind,
 } from '@/lib/campaignMode'
+import { isQuestionLevel } from '@/lib/levels'
 import {
   getSeenCampaignQuestionIds,
   markCampaignQuestionIdsSeen,
@@ -241,7 +242,7 @@ export default function SoloChallenge() {
       !subject ||
       (subject !== 'math' && subject !== 'physics' && subject !== 'chemistry') ||
       !level ||
-      (level !== 'A1' && level !== 'A2') ||
+      !isQuestionLevel(level) ||
       !topicKind ||
       !topicValue
     ) {
@@ -270,7 +271,7 @@ export default function SoloChallenge() {
       userId: user?.id ?? null,
       source: 'solo-challenge',
       subject,
-      level: level === 'A1' || level === 'A2' ? level : null,
+      level: isQuestionLevel(level) ? level : null,
     }
   }, [isCampaignMode, level, subject, user?.id])
 

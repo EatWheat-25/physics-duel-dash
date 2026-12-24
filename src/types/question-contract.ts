@@ -247,7 +247,7 @@ export interface StepBasedQuestion {
     chapter: string;
 
     /** Educational level */
-    level: 'A1' | 'A2';
+    level: 'A1' | 'A2' | 'M1' | 'S1';
 
     /** Difficulty rating */
     difficulty: 'easy' | 'medium' | 'hard';
@@ -517,7 +517,7 @@ export function isValidStepBasedQuestion(obj: any): obj is StepBasedQuestion {
         typeof obj.title === 'string' &&
         ['math', 'physics', 'chemistry'].includes(obj.subject) &&
         typeof obj.chapter === 'string' &&
-        ['A1', 'A2'].includes(obj.level) &&
+        ['A1', 'A2', 'M1', 'S1'].includes(obj.level) &&
         ['easy', 'medium', 'hard'].includes(obj.difficulty) &&
         typeof obj.stem === 'string' &&
         typeof obj.totalMarks === 'number' &&

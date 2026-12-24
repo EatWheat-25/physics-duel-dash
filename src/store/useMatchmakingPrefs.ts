@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 export type MatchmakingSubject = 'physics' | 'math' | 'chemistry';
-export type MatchmakingLevel = 'A1' | 'A2' | 'Both';
+export type MatchmakingLevel = 'A1' | 'A2' | 'M1' | 'S1' | 'Both';
 
 interface MatchmakingPrefsState {
   subject: MatchmakingSubject | null;

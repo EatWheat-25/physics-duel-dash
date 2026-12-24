@@ -58,9 +58,9 @@ export function mapToStepBasedQuestion(payload: any): StepBasedQuestion {
         : (warn(`Question ${id}: missing chapter, defaulting to 'General'`), 'General');
 
     const rawLevel = typeof payload.level === 'string' ? payload.level.toUpperCase() : '';
-    const level = (rawLevel === 'A1' || rawLevel === 'A2'
+    const level = (rawLevel === 'A1' || rawLevel === 'A2' || rawLevel === 'M1' || rawLevel === 'S1'
         ? rawLevel
-        : (warn(`Question ${id}: level "${payload.level}" invalid, defaulting to A1`), 'A1')) as 'A1' | 'A2';
+        : (warn(`Question ${id}: level "${payload.level}" invalid, defaulting to A1`), 'A1')) as 'A1' | 'A2' | 'M1' | 'S1';
 
     const rawDifficulty = typeof payload.difficulty === 'string' ? payload.difficulty.toLowerCase() : '';
     const difficulty = (['easy', 'medium', 'hard'].includes(rawDifficulty)

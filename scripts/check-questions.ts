@@ -102,7 +102,7 @@ async function main() {
     if (stems.has(stemKey)) add('warn', 'repeated stem', `same as ${stems.get(stemKey)}`);
     stems.set(stemKey, q.title);
     if (!['easy', 'medium', 'hard'].includes(q.difficulty)) add('error', 'bad difficulty', q.difficulty);
-    if (!['A1', 'A2'].includes(q.level)) add('error', 'bad level', q.level);
+    if (!['A1', 'A2', 'M1', 'S1'].includes(q.level)) add('error', 'bad level', q.level);
     if ((q.topic_tags ?? []).filter((t: string) => t.startsWith('archetype_')).length !== 1) add('warn', 'needs exactly one archetype tag');
     text('stem', q.stem);
     if (q.image_url?.startsWith('/') && !fs.existsSync(path.join('public', q.image_url))) add('error', 'missing image file', q.image_url);
